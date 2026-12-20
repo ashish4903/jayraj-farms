@@ -80,8 +80,13 @@ e2e/             Playwright tests
 
 ## Deployment
 
-Pushing to `main` runs CI and publishes the site to GitHub Pages. A custom domain can be
-added later in the repository's Pages settings.
+The site is hosted on [Vercel](https://vercel.com), connected to this repository:
+
+- every merge to `main` deploys the live site
+- every pull request gets its own preview link
+- build settings and security headers are in [`vercel.json`](vercel.json)
+
+A custom domain can be added later in the Vercel project's Domains settings.
 
 ## License
 
