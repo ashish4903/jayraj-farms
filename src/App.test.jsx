@@ -302,6 +302,24 @@ describe('App', () => {
     open.mockRestore();
   });
 
+  it('shows social placeholders until links are added', () => {
+    setup('#/contact');
+    expect(screen.getAllByText('Facebook · coming soon')).toHaveLength(2);
+    expect(screen.getAllByText('Instagram · coming soon')).toHaveLength(2);
+    expect(screen.queryByRole('link', { name: /on Facebook/ })).not.toBeInTheDocument();
+  });
+
+  it('turns social placeholders into links once a URL is set', () => {
+    business.social.facebook = 'https://www.facebook.com/example';
+    setup('#/contact');
+    const links = screen.getAllByRole('link', { name: 'JayrajFarms on Facebook' });
+    expect(links).toHaveLength(2);
+    expect(links[0]).toHaveAttribute('href', 'https://www.facebook.com/example');
+    expect(links[0]).toHaveAttribute('target', '_blank');
+    expect(screen.getAllByText('Instagram · coming soon')).toHaveLength(2);
+    business.social.facebook = '';
+  });
+
   it('shows the FSSAI number once it is set', () => {
     business.fssai = '12345678901234';
     setup('#/help');

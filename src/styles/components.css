@@ -1201,3 +1201,51 @@
     font-size: 1rem;
   }
 }
+
+/* ---------- Social ---------- */
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.social__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.4rem 1rem 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  color: var(--green-900);
+  font-weight: 700;
+  text-decoration: none;
+  --social-ink: var(--paper);
+}
+
+a.social__item:hover {
+  border-color: var(--green-700);
+  color: var(--green-900);
+}
+
+.social__item.is-soon {
+  border-style: dashed;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.social--dark .social__item {
+  background: transparent;
+  border-color: rgb(255 255 255 / 30%);
+  color: #fff;
+  --social-ink: var(--green-900);
+}
+
+.social--dark .social__item.is-soon {
+  color: #dfe9da;
+}
+
+.site-footer__title--follow {
+  margin-top: 1.5rem;
+}
