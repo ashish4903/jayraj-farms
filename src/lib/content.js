@@ -3,8 +3,9 @@ import products from '../content/products.json';
 import categories from '../content/categories.json';
 import areas from '../content/areas.json';
 import faq from '../content/faq.json';
+import services from '../content/services.json';
 
-export { business, products, categories, areas, faq };
+export { business, products, categories, areas, faq, services };
 
 const LANGS = ['mr', 'en'];
 const STOCK = ['available', 'limited', 'soldout'];
@@ -18,7 +19,7 @@ function bilingual(value, where, problems) {
 }
 
 /** Checks the editable content files; returns a list of human-readable problems. */
-export function checkContent(data = { business, products, categories, areas, faq }) {
+export function checkContent(data = { business, products, categories, areas, faq, services }) {
   const problems = [];
   const b = data.business;
   bilingual(b.name, 'business.name', problems);
@@ -28,11 +29,17 @@ export function checkContent(data = { business, products, categories, areas, faq
   if (!/^91[6-9]\d{9}$/.test(String(b.whatsapp))) {
     problems.push('business.whatsapp: must be 91 followed by a 10-digit mobile number');
   }
-  if (!Number.isInteger(b.cutoffHour) || b.cutoffHour < 0 || b.cutoffHour > 23) {
-    problems.push('business.cutoffHour: must be an hour from 0 to 23');
+  if (!(b.leadHours >= 0 && b.leadHours <= 24)) {
+    problems.push('business.leadHours: must be between 0 and 24 hours');
   }
+  bilingual(b.owner, 'business.owner', problems);
   if (!Array.isArray(b.slots) || b.slots.length === 0) problems.push('business.slots: add a slot');
-  (b.slots || []).forEach((s, i) => bilingual(s.label, `business.slots[${i}].label`, problems));
+  (b.slots || []).forEach((s, i) => {
+    bilingual(s.label, `business.slots[${i}].label`, problems);
+    if (!(s.start >= 0 && s.end <= 24 && s.start < s.end)) {
+      problems.push(`business.slots[${i}]: start and end must be hours with start before end`);
+    }
+  });
 
   const catIds = new Set(data.categories.map((c) => c.id));
   data.categories.forEach((c) => {
@@ -69,6 +76,13 @@ export function checkContent(data = { business, products, categories, areas, faq
     bilingual(a.name, `area ${a.id}.name`, problems);
     if (!(a.fee >= 0)) problems.push(`area ${a.id}: fee must be 0 or more`);
     if (!(a.minOrder >= 0)) problems.push(`area ${a.id}: minOrder must be 0 or more`);
+  }
+  const serviceIds = new Set();
+  for (const sv of data.services || []) {
+    if (serviceIds.has(sv.id)) problems.push(`service ${sv.id}: duplicate id`);
+    serviceIds.add(sv.id);
+    bilingual(sv.name, `service ${sv.id}.name`, problems);
+    bilingual(sv.desc, `service ${sv.id}.desc`, problems);
   }
   data.faq.forEach((f) => {
     bilingual(f.q, `faq ${f.id}.q`, problems);

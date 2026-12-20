@@ -14,6 +14,7 @@ import HomeView from './views/HomeView.jsx';
 import ShopView from './views/ShopView.jsx';
 import CheckoutView from './views/CheckoutView.jsx';
 import OrderView from './views/OrderView.jsx';
+import EventsView from './views/EventsView.jsx';
 import { AboutView, ContactView, CreditsView, HelpView, NotFoundView } from './views/InfoViews.jsx';
 
 const ROUTES = {
@@ -21,6 +22,7 @@ const ROUTES = {
   '/shop': [ShopView, 'navShop'],
   '/checkout': [CheckoutView, 'checkoutTitle'],
   '/order': [OrderView, 'thanksTitle'],
+  '/events': [EventsView, 'navEvents'],
   '/about': [AboutView, 'navAbout'],
   '/help': [HelpView, 'navHelp'],
   '/contact': [ContactView, 'navContact'],

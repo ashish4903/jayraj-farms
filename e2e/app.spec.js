@@ -19,7 +19,7 @@ async function expectAccessible(page) {
   ).toEqual([]);
 }
 
-const PAGES = ['#/', '#/shop', '#/about', '#/help', '#/contact', '#/credits', '#/nope'];
+const PAGES = ['#/', '#/shop', '#/events', '#/about', '#/help', '#/contact', '#/credits', '#/nope'];
 
 for (const hash of PAGES) {
   test(`page ${hash} is accessible and fits the screen`, async ({ page }) => {
@@ -79,7 +79,7 @@ test('customer can order from shop to WhatsApp preview', async ({ page, isMobile
   await page.getByLabel('Name').fill('Asha Patil');
   await page.getByLabel('Mobile number').fill('98765 43210');
   await page.getByLabel('Full address').fill('House 4, Main road, Village');
-  await page.getByLabel('Area').selectOption('area-2');
+  await page.getByLabel('Area').selectOption('ghatanji');
   await page.getByLabel('Time slot').selectOption({ index: 1 });
   await expect(page.locator('.totals__grand')).toContainText('₹1,510');
   await page.getByRole('button', { name: 'Preview order' }).click();
@@ -98,5 +98,27 @@ test('language switch updates the shop', async ({ page }) => {
   await page.getByRole('button', { name: 'मराठीत पहा' }).click();
   await expect(page.locator('h1')).toHaveText('दुकान');
   await expect(page.locator('html')).toHaveAttribute('lang', 'mr');
+  await expectAccessible(page);
+});
+
+test('customer can send an event enquiry preview', async ({ page }) => {
+  await page.goto('#/');
+  await page.getByRole('link', { name: 'Enquire for your event' }).click();
+  await expect(page.locator('h1')).toContainText('cooked and delivered');
+  await page.getByLabel('Name').fill('Asha Patil');
+  await page.getByLabel('Mobile number').fill('9876543210');
+  await page.getByLabel('Type of event').selectOption('birthday');
+  await page.getByLabel('Number of guests').fill('80');
+  const min = await page.getByLabel('Event date').getAttribute('min');
+  await page.getByLabel('Event date').fill(min);
+  await page.getByRole('checkbox', { name: 'Cooking service (ready curry)' }).check();
+  await page.getByRole('checkbox', { name: 'Cleaned chicken in bulk' }).check();
+  await page.getByLabel('Venue address').fill('Community hall, Ghatanji');
+  await page.getByRole('button', { name: 'Preview enquiry' }).click();
+  await expect(page).toHaveURL(/#\/order/);
+  const message = page.locator('.message-preview pre');
+  await expect(message).toContainText('Event: Birthday');
+  await expect(message).toContainText('Guests: 80');
+  await expect(message).toContainText('Cleaned chicken in bulk, Cooking service (ready curry)');
   await expectAccessible(page);
 });

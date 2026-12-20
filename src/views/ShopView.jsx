@@ -40,6 +40,12 @@ export default function ShopView({ params }) {
             ))}
           </div>
         )}
+        <aside className="shop-events">
+          <p>{t('shopEventsBanner')}</p>
+          <a href="#/events" className="btn btn--ghost">
+            {t('seeEvents')}
+          </a>
+        </aside>
       </div>
     </section>
   );

@@ -36,6 +36,9 @@ export default function Footer() {
               <a href="#/shop">{t('navShop')}</a>
             </li>
             <li>
+              <a href="#/events">{t('navEvents')}</a>
+            </li>
+            <li>
               <a href="#/about">{t('navAbout')}</a>
             </li>
             <li>

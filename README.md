@@ -1,10 +1,15 @@
 # JayrajFarms
 
-Website for **JayrajFarms (जयराज फार्म्स)**, a family poultry farm selling gavran desi
-hens and roosters, Kadaknath, fresh eggs and cleaned chicken with home delivery.
+Website for **JayrajFarms (जयराज फार्म्स)**, a family poultry farm in Kurli (Ghatanji,
+Yavatmal) selling gavran desi hens and roosters, Kadaknath, fresh eggs and cleaned chicken
+with home delivery, plus bulk orders and a cooking service for events.
 
 Customers browse the shop, fill a basket, choose their delivery area, day and time slot,
 and send the finished order on WhatsApp. Payment is cash or UPI on delivery.
+
+For weddings, birthdays and other functions, the Events page collects an enquiry (event
+type, date, guests, services such as bulk birds, bulk cleaned chicken or the cooking
+service with ready curry) and sends it on WhatsApp so the farm can reply with a quote.
 
 - Marathi by default, with English
 - Works well on phones, fully keyboard and screen-reader accessible
@@ -17,13 +22,13 @@ Everything the farm may need to change lives in [`src/content/`](src/content). T
 can be edited directly on GitHub (open the file, click the pencil icon, save). The site
 redeploys automatically after the change is merged into `main`.
 
-| File              | What it holds                                                         |
-| ----------------- | --------------------------------------------------------------------- |
-| `business.json`   | Name, WhatsApp and phone number, address, hours, order cut-off, slots |
-| `products.json`   | Products, sizes and prices, stock (`available`, `limited`, `soldout`) |
-| `areas.json`      | Delivery areas with delivery fee and minimum order                    |
-| `categories.json` | Shop categories                                                       |
-| `faq.json`        | Questions and answers on the Help page                                |
+| File              | What it holds                                                          |
+| ----------------- | ---------------------------------------------------------------------- |
+| `business.json`   | Name, owner, WhatsApp/phone, address, hours, delivery slots, lead time |
+| `products.json`   | Products, sizes and prices, stock (`available`, `limited`, `soldout`)  |
+| `areas.json`      | Delivery areas with delivery fee and minimum order                     |
+| `categories.json` | Shop categories                                                        |
+| `faq.json`        | Questions and answers on the Help page                                 |
 
 Every text has a Marathi (`mr`) and an English (`en`) version. Prices are whole rupees.
 The tests check these files, so a typo such as a missing translation or a zero price
@@ -37,8 +42,12 @@ is caught before it reaches the website.
 - orders are shown as a preview and are **not** sent to WhatsApp
 - search engines are asked not to index the site
 
-To go live, fill in the real WhatsApp number (`91` followed by the 10-digit mobile
-number), phone, address, hours, delivery areas and prices, then set `"placeholder": false`.
+The farm's contact details, delivery areas and slots are already filled in. To go live,
+confirm the real prices in `products.json`, add the FSSAI number to `business.json` when
+available, then set `"placeholder": false`.
+
+Delivery slots have a `start` and `end` hour (24-hour clock). A slot can be booked for
+the same day only if it starts at least `leadHours` from the time of ordering.
 
 ### Product photos
 

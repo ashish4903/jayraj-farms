@@ -8,6 +8,7 @@ export default function OrderView() {
   const { t } = useLang();
   const order = readJSON(LAST_ORDER_KEY, null);
   const tel = `tel:${business.phone.replace(/\s/g, '')}`;
+  const enquiry = order?.kind === 'enquiry';
 
   if (!order) {
     return (
@@ -27,9 +28,15 @@ export default function OrderView() {
       <div className="container narrow">
         <div className="thanks">
           <CheckCircle2 size={64} className="thanks__icon" aria-hidden="true" />
-          <h1>{t('thanksTitle')}</h1>
-          <p className="thanks__id">{t('orderNo', { id: order.id })}</p>
-          <p>{business.placeholder ? t('thanksPreview') : t('thanksText')}</p>
+          <h1>{enquiry ? t('enquiryThanksTitle') : t('thanksTitle')}</h1>
+          <p className="thanks__id">
+            {enquiry ? t('refNo', { id: order.id }) : t('orderNo', { id: order.id })}
+          </p>
+          <p>
+            {business.placeholder
+              ? t(enquiry ? 'enquiryPreview' : 'thanksPreview')
+              : t(enquiry ? 'enquiryThanksText' : 'thanksText')}
+          </p>
         </div>
         <figure className="message-preview">
           <figcaption>{t('messagePreview')}</figcaption>

@@ -1,4 +1,13 @@
-import { Clock, MapPin, MessageCircle, Phone, ShieldCheck, Sprout, Truck } from 'lucide-react';
+import {
+  Clock,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+  Sprout,
+  Truck,
+  UserRound,
+} from 'lucide-react';
 import { useLang } from '../lib/i18n.js';
 import { business, faq } from '../lib/content.js';
 import { whatsappUrl } from '../lib/whatsapp.js';
@@ -15,7 +24,7 @@ function PageHead({ title, lead }) {
 }
 
 export function AboutView() {
-  const { t } = useLang();
+  const { t, pick } = useLang();
   const blocks = [
     [Sprout, 'aboutRaise', 'hen'],
     [ShieldCheck, 'aboutClean', 'cleaned'],
@@ -25,7 +34,13 @@ export function AboutView() {
     <section className="section section--top">
       <div className="container">
         <div className="about-hero">
-          <PageHead title={t('aboutTitle')} lead={t('aboutLead')} />
+          <div>
+            <PageHead title={t('aboutTitle')} lead={t('aboutLead')} />
+            <p className="owner-line">
+              <UserRound size={20} aria-hidden="true" />{' '}
+              {t('ownerLine', { name: pick(business.owner) })}
+            </p>
+          </div>
           <FarmScene className="about-hero__art" />
         </div>
         <div className="story-grid">
@@ -48,7 +63,6 @@ export function AboutView() {
 
 export function HelpView() {
   const { t, pick } = useLang();
-  const cutoff = `${business.cutoffHour}:00`;
   return (
     <section className="section section--top">
       <div className="container narrow">
@@ -64,7 +78,7 @@ export function HelpView() {
         </div>
         <h2 className="sub-title">{t('policiesTitle')}</h2>
         <ul className="policy-list">
-          <li>{t('policyDelivery', { cutoff })}</li>
+          <li>{t('policyDelivery', { hours: business.leadHours })}</li>
           <li>{t('policyFresh')}</li>
           <li>{t('policyPayment')}</li>
           {business.fssai && <li>{t('fssai', { number: business.fssai })}</li>}
@@ -82,6 +96,11 @@ export function ContactView() {
       <div className="container narrow">
         <PageHead title={t('contactTitle')} lead={t('contactText')} />
         <div className="contact-grid">
+          <div className="contact-card">
+            <UserRound size={28} aria-hidden="true" />
+            <span className="contact-card__label">{t('ownerLabel')}</span>
+            <span className="contact-card__value">{pick(business.owner)}</span>
+          </div>
           <a className="contact-card" href={tel}>
             <Phone size={28} aria-hidden="true" />
             <span className="contact-card__label">{t('phoneLabel')}</span>

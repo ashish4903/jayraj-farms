@@ -41,13 +41,13 @@ const LABELS = {
   },
 };
 
-export function makeOrderId(now = new Date(), random = Math.random) {
+export function makeOrderId(now = new Date(), random = Math.random, prefix = 'JF') {
   const ymd = `${String(now.getFullYear()).slice(2)}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
   const suffix = Math.floor(random() * 36 ** 4)
     .toString(36)
     .toUpperCase()
     .padStart(4, '0');
-  return `JF-${ymd}-${suffix}`;
+  return `${prefix}-${ymd}-${suffix}`;
 }
 
 export function buildOrderMessage({ lang, orderId, lines, summary, customer, area, slot }) {
@@ -76,6 +76,64 @@ export function buildOrderMessage({ lang, orderId, lines, summary, customer, are
     `${L.payment}: ${L[customer.payment] || L.cash}`,
   );
   if (customer.notes?.trim()) out.push(`${L.notes}: ${customer.notes.trim()}`);
+  return out.join('\n');
+}
+
+const ENQUIRY = {
+  mr: {
+    greeting: 'नमस्कार! मला कार्यक्रमासाठी कोटेशन हवे आहे:',
+    ref: 'संदर्भ क्र.',
+    name: 'नाव',
+    phone: 'फोन',
+    event: 'कार्यक्रम',
+    date: 'दिनांक',
+    time: 'वेळ',
+    guests: 'पाहुणे',
+    services: 'सेवा',
+    bird: 'पक्षी',
+    venue: 'ठिकाण',
+    notes: 'टीप',
+  },
+  en: {
+    greeting: 'Hello! I would like a quote for an event:',
+    ref: 'Ref. no.',
+    name: 'Name',
+    phone: 'Phone',
+    event: 'Event',
+    date: 'Date',
+    time: 'Time',
+    guests: 'Guests',
+    services: 'Services',
+    bird: 'Bird',
+    venue: 'Venue',
+    notes: 'Notes',
+  },
+};
+
+/**
+ * Builds the WhatsApp text for an event enquiry. `labels` maps option ids
+ * (event type, bird) to display text in the chosen language.
+ */
+export function buildEnquiryMessage({ lang, refId, enquiry, services, labels }) {
+  const L = ENQUIRY[lang] || ENQUIRY.en;
+  const chosen = services
+    .filter((sv) => enquiry.services.includes(sv.id))
+    .map((sv) => sv.name[lang]);
+  const out = [
+    L.greeting,
+    '',
+    `*${L.ref} ${refId}*`,
+    '',
+    `${L.name}: ${enquiry.name.trim()}`,
+    `${L.phone}: ${enquiry.phone.trim()}`,
+    `${L.event}: ${labels.eventType}`,
+    `${L.date}: ${formatDate(enquiry.date, lang)}${enquiry.time ? `, ${L.time} ${enquiry.time}` : ''}`,
+    `${L.guests}: ${Number(enquiry.guests)}`,
+    `${L.services}: ${chosen.join(', ')}`,
+    `${L.bird}: ${labels.bird}`,
+    `${L.venue}: ${enquiry.venue.trim()}`,
+  ];
+  if (enquiry.notes?.trim()) out.push(`${L.notes}: ${enquiry.notes.trim()}`);
   return out.join('\n');
 }
 

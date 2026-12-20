@@ -6,15 +6,20 @@ export function toISODate(date) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-/** Same-day delivery is possible only when the order is placed before the cut-off hour. */
-export function sameDayOpen(now, cutoffHour) {
-  return now.getHours() < cutoffHour;
+function hoursNow(now) {
+  return now.getHours() + now.getMinutes() / 60;
 }
 
-/** Dates a customer can book: today (if before cut-off) and the following days. */
-export function bookableDates(now, cutoffHour, days) {
+/** Slots still open today: a slot must start at least `leadHours` from now. */
+export function openSlotsToday(now, slots, leadHours) {
+  const earliest = hoursNow(now) + leadHours;
+  return slots.filter((s) => s.start >= earliest);
+}
+
+/** Dates a customer can book: today (if a slot is still open) and the following days. */
+export function bookableDates(now, slots, leadHours, days) {
   const dates = [];
-  const start = sameDayOpen(now, cutoffHour) ? 0 : 1;
+  const start = openSlotsToday(now, slots, leadHours).length > 0 ? 0 : 1;
   for (let i = start; dates.length < days; i += 1) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
     dates.push(toISODate(d));
@@ -22,8 +27,15 @@ export function bookableDates(now, cutoffHour, days) {
   return dates;
 }
 
-/** Slots available on a date: only same-day slots are offered for today. */
-export function slotsFor(dateISO, now, slots) {
-  if (dateISO === toISODate(now)) return slots.filter((s) => s.sameDay);
+/** Slots available on a date: today only offers slots that start late enough. */
+export function slotsFor(dateISO, now, slots, leadHours) {
+  if (dateISO === toISODate(now)) return openSlotsToday(now, slots, leadHours);
   return slots;
+}
+
+/** Event dates: from tomorrow up to `months` ahead, as min/max for a date input. */
+export function eventDateRange(now, months = 6) {
+  const min = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const max = new Date(now.getFullYear(), now.getMonth() + months, now.getDate());
+  return { min: toISODate(min), max: toISODate(max) };
 }

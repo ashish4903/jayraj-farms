@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { cartReducer, loadCart, saveCart, MAX_QTY } from './cart.js';
 import { resolveLines, summarize } from './pricing.js';
-import { bookableDates, slotsFor, sameDayOpen, toISODate } from './delivery.js';
-import { buildOrderMessage, makeOrderId, whatsappUrl } from './whatsapp.js';
-import { isMobile, normalisePhone, validateCustomer } from './validate.js';
+import { bookableDates, eventDateRange, openSlotsToday, slotsFor, toISODate } from './delivery.js';
+import { buildEnquiryMessage, buildOrderMessage, makeOrderId, whatsappUrl } from './whatsapp.js';
+import { isMobile, normalisePhone, validateCustomer, validateEnquiry } from './validate.js';
 import { formatDate, formatNumber, formatPrice } from './format.js';
 import { parseHash, href } from './router.js';
 import { translate } from './i18n.js';
-import { checkContent, business, products, categories, areas, faq } from './content.js';
+import { checkContent, business, products, categories, areas, faq, services } from './content.js';
 import { readJSON, writeJSON, remove } from './storage.js';
 
 const catalogue = [
@@ -103,27 +103,48 @@ describe('pricing', () => {
 
 describe('delivery dates', () => {
   const slots = [
-    { id: 'morning', sameDay: false },
-    { id: 'evening', sameDay: true },
+    { id: 'morning', start: 7, end: 11 },
+    { id: 'midday', start: 11, end: 15 },
+    { id: 'night', start: 19, end: 23.5 },
   ];
 
-  it('offers today only before the cut-off', () => {
+  it('opens today only for slots that start after the lead time', () => {
+    expect(openSlotsToday(new Date(2026, 11, 20, 9, 30), slots, 2).map((s) => s.id)).toEqual([
+      'night',
+    ]);
+    expect(openSlotsToday(new Date(2026, 11, 20, 6, 0), slots, 2).map((s) => s.id)).toEqual([
+      'midday',
+      'night',
+    ]);
+    expect(openSlotsToday(new Date(2026, 11, 20, 18, 0), slots, 2)).toEqual([]);
+  });
+
+  it('includes today only while a slot is still open', () => {
     const early = new Date(2026, 11, 20, 8, 0);
-    const late = new Date(2026, 11, 20, 14, 0);
-    expect(sameDayOpen(early, 10)).toBe(true);
-    expect(bookableDates(early, 10, 3)).toEqual(['2026-12-20', '2026-12-21', '2026-12-22']);
-    expect(bookableDates(late, 10, 2)).toEqual(['2026-12-21', '2026-12-22']);
+    const late = new Date(2026, 11, 20, 21, 0);
+    expect(bookableDates(early, slots, 2, 3)).toEqual(['2026-12-20', '2026-12-21', '2026-12-22']);
+    expect(bookableDates(late, slots, 2, 2)).toEqual(['2026-12-21', '2026-12-22']);
   });
 
   it('rolls over month and year ends', () => {
-    expect(bookableDates(new Date(2026, 11, 31, 20), 10, 2)).toEqual(['2027-01-01', '2027-01-02']);
+    expect(bookableDates(new Date(2026, 11, 31, 22), slots, 2, 2)).toEqual([
+      '2027-01-01',
+      '2027-01-02',
+    ]);
     expect(toISODate(new Date(2027, 0, 5))).toBe('2027-01-05');
   });
 
-  it('limits today to same-day slots', () => {
+  it('limits today to open slots and offers all slots on later days', () => {
     const now = new Date(2026, 11, 20, 8);
-    expect(slotsFor('2026-12-20', now, slots).map((s) => s.id)).toEqual(['evening']);
-    expect(slotsFor('2026-12-21', now, slots)).toHaveLength(2);
+    expect(slotsFor('2026-12-20', now, slots, 2).map((s) => s.id)).toEqual(['midday', 'night']);
+    expect(slotsFor('2026-12-21', now, slots, 2)).toHaveLength(3);
+  });
+
+  it('gives an event date range from tomorrow up to six months', () => {
+    expect(eventDateRange(new Date(2026, 11, 20, 9))).toEqual({
+      min: '2026-12-21',
+      max: '2027-06-20',
+    });
   });
 });
 
@@ -184,6 +205,81 @@ describe('whatsapp message', () => {
     expect(makeOrderId(new Date(2026, 0, 5))).toMatch(/^JF-260105-[0-9A-Z]{4}$/);
     expect(whatsappUrl('+91 90000-00000')).toBe('https://wa.me/919000000000');
     expect(whatsappUrl('919000000000', 'a b&c')).toBe('https://wa.me/919000000000?text=a%20b%26c');
+  });
+});
+
+describe('event enquiries', () => {
+  const enquiry = {
+    name: 'Asha Patil',
+    phone: '9876543210',
+    eventType: 'wedding',
+    date: '2027-01-10',
+    time: '12:30',
+    guests: '150',
+    services: ['cooking', 'bulk-live'],
+    bird: 'gavran',
+    venue: 'Hall near bus stand, Ghatanji',
+    notes: 'Medium spicy',
+  };
+  const ctx = {
+    serviceIds: services.map((s) => s.id),
+    minDate: '2026-12-21',
+    maxDate: '2027-06-20',
+  };
+
+  it('validates the enquiry form', () => {
+    expect(validateEnquiry(enquiry, ctx)).toEqual({});
+    const bad = {
+      ...enquiry,
+      name: '',
+      phone: '1',
+      eventType: 'party',
+      date: '2026-12-20',
+      guests: '0',
+      services: ['x'],
+      bird: 'duck',
+      venue: 'abc',
+    };
+    expect(Object.keys(validateEnquiry(bad, ctx)).sort()).toEqual([
+      'bird',
+      'date',
+      'eventType',
+      'guests',
+      'name',
+      'phone',
+      'services',
+      'venue',
+    ]);
+    expect(validateEnquiry({ ...enquiry, date: '2027-07-01' }, ctx)).toHaveProperty('date');
+    expect(validateEnquiry({ ...enquiry, guests: '2.5' }, ctx)).toHaveProperty('guests');
+  });
+
+  it('builds the enquiry message in English and Marathi', () => {
+    const en = buildEnquiryMessage({
+      lang: 'en',
+      refId: 'JF-EV-261220-AB12',
+      enquiry,
+      services,
+      labels: { eventType: 'Wedding', bird: 'Gavran desi' },
+    });
+    expect(en).toContain('*Ref. no. JF-EV-261220-AB12*');
+    expect(en).toContain('Event: Wedding');
+    expect(en).toMatch(/Date: .*10.*Jan.*, Time 12:30/);
+    expect(en).toContain('Guests: 150');
+    expect(en).toContain('Services: Live birds in bulk, Cooking service (ready curry)');
+    expect(en).toContain('Notes: Medium spicy');
+    const mr = buildEnquiryMessage({
+      lang: 'mr',
+      refId: 'R',
+      enquiry: { ...enquiry, time: '', notes: '' },
+      services,
+      labels: { eventType: 'लग्न', bird: 'गावरान' },
+    });
+    expect(mr).toContain('कार्यक्रम: लग्न');
+    expect(mr).toContain('स्वयंपाक सेवा');
+    expect(mr).not.toContain('वेळ');
+    expect(mr).not.toContain('टीप');
+    expect(makeOrderId(new Date(2026, 0, 5), () => 0, 'JF-EV')).toBe('JF-EV-260105-0000');
   });
 });
 
@@ -276,10 +372,11 @@ describe('content files', () => {
       business: {
         ...business,
         whatsapp: '12345',
-        cutoffHour: 30,
-        slots: [],
+        leadHours: 30,
+        slots: [{ id: 'x', start: 12, end: 9, label: { mr: 'x', en: 'x' } }],
         name: { mr: '', en: 'X' },
       },
+      services: [...services, { ...services[0], name: { mr: '', en: 'x' } }],
       categories,
       products: [
         ...products,
@@ -300,8 +397,10 @@ describe('content files', () => {
     const problems = checkContent(broken).join('\n');
     for (const expected of [
       'business.whatsapp',
-      'business.cutoffHour',
-      'business.slots',
+      'business.leadHours',
+      'start and end must be hours',
+      'service bulk-live: duplicate id',
+      'service bulk-live.name: missing "mr"',
       'business.name: missing "mr"',
       'unknown category "fish"',
       'stock must be one of',

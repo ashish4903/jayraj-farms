@@ -336,3 +336,105 @@ export function LogoMark({ size = 40 }) {
     </svg>
   );
 }
+
+/** Clay handi of curry on a wood fire, with steam and spices. Used for events and catering. */
+export function CookingPot({ className }) {
+  return (
+    <svg viewBox="0 0 320 240" className={className} aria-hidden="true" focusable="false">
+      <rect width="320" height="240" rx="28" fill="#fbe3c4" />
+      <circle cx="262" cy="46" r="70" fill="#fff" opacity="0.3" />
+      <circle cx="40" cy="214" r="60" fill="#fff" opacity="0.25" />
+      {/* steam */}
+      <g fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity="0.85">
+        <path className="steam" d="M134 70 C124 56 144 46 134 30" />
+        <path className="steam steam--2" d="M162 64 C152 48 172 38 162 20" />
+        <path className="steam steam--3" d="M190 70 C180 56 200 46 190 30" />
+      </g>
+      {/* fire */}
+      <ellipse cx="162" cy="214" rx="92" ry="10" fill="#000" opacity="0.12" />
+      <g>
+        <rect
+          x="96"
+          y="196"
+          width="132"
+          height="12"
+          rx="6"
+          fill="#7a4a2a"
+          transform="rotate(-6 162 202)"
+        />
+        <rect
+          x="96"
+          y="196"
+          width="132"
+          height="12"
+          rx="6"
+          fill="#8d5733"
+          transform="rotate(6 162 202)"
+        />
+        <path d="M128 198 C124 182 136 176 138 164 C146 176 150 186 146 198 Z" fill="#f08a24" />
+        <path d="M156 198 C150 178 164 170 164 154 C176 170 180 184 172 198 Z" fill="#f6b73c" />
+        <path d="M184 198 C180 184 190 178 192 168 C200 180 202 190 198 198 Z" fill="#f08a24" />
+      </g>
+      {/* stones */}
+      <ellipse cx="102" cy="186" rx="16" ry="12" fill="#9b8f84" />
+      <ellipse cx="222" cy="186" rx="16" ry="12" fill="#8a7f75" />
+      {/* handi */}
+      <path
+        d="M98 96 C84 118 86 160 112 176 C140 192 184 192 212 176 C238 160 240 118 226 96 Z"
+        fill="#b5502e"
+      />
+      <path
+        d="M212 176 C238 160 240 118 226 96 L214 96 C224 122 222 156 200 172 Z"
+        fill="#94401f"
+        opacity="0.6"
+      />
+      <path
+        d="M112 132 C150 144 176 144 212 132"
+        stroke="#f6b73c"
+        strokeWidth="5"
+        fill="none"
+        strokeLinecap="round"
+      />
+      <g fill="#f6b73c">
+        <circle cx="132" cy="150" r="3" />
+        <circle cx="162" cy="154" r="3" />
+        <circle cx="192" cy="150" r="3" />
+      </g>
+      {/* rim and curry */}
+      <ellipse cx="162" cy="96" rx="70" ry="16" fill="#94401f" />
+      <ellipse cx="162" cy="94" rx="62" ry="12" fill="#c2491d" />
+      <ellipse cx="150" cy="92" rx="22" ry="5" fill="#e0662c" opacity="0.8" />
+      {/* drumstick in the curry */}
+      <g transform="rotate(-28 176 86)">
+        <path
+          d="M156 90 C156 78 176 76 184 86 C188 92 184 98 176 98 C166 100 156 98 156 90 Z"
+          fill="#8a3a1c"
+        />
+        <rect x="182" y="84" width="18" height="7" rx="3" fill="#f4ead8" />
+        <circle cx="202" cy="84" r="5" fill="#f4ead8" />
+        <circle cx="202" cy="92" r="5" fill="#f4ead8" />
+      </g>
+      <g fill="#3d8a4a">
+        <path d="M130 90 C126 82 134 80 136 86 C140 80 146 84 142 90 Z" />
+        <path d="M188 98 C186 92 192 90 194 94 C198 90 202 96 198 100 Z" />
+      </g>
+      {/* chillies and spice bowl */}
+      <g transform="translate(244 150)">
+        <path d="M0 30 C10 10 30 6 44 12 C34 16 20 22 8 36 Z" fill="#d63a2f" />
+        <path
+          d="M44 12 C48 8 52 8 54 4"
+          stroke="#3d8a4a"
+          strokeWidth="4"
+          strokeLinecap="round"
+          fill="none"
+        />
+        <path d="M6 46 C18 30 36 28 48 34 C38 38 24 42 12 52 Z" fill="#c22a22" />
+      </g>
+      <g transform="translate(26 150)">
+        <path d="M0 18 C4 42 56 42 60 18 Z" fill="#e7c08a" />
+        <ellipse cx="30" cy="18" rx="30" ry="8" fill="#d8a85e" />
+        <ellipse cx="30" cy="15" rx="22" ry="5" fill="#e3a21a" />
+      </g>
+    </svg>
+  );
+}

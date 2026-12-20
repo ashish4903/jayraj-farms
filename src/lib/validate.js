@@ -22,3 +22,21 @@ export function validateCustomer(form, { areaIds, dates, slotIds }) {
   if (!['cash', 'upi'].includes(form.payment)) errors.payment = 'errPayment';
   return errors;
 }
+
+export const EVENT_TYPES = ['wedding', 'birthday', 'family', 'religious', 'other'];
+export const BIRD_CHOICES = ['gavran', 'kadaknath', 'any'];
+
+/** Validates the event enquiry form; dates are YYYY-MM-DD strings compared within range. */
+export function validateEnquiry(form, { serviceIds, minDate, maxDate }) {
+  const errors = {};
+  if (form.name.trim().length < 2) errors.name = 'errName';
+  if (!isMobile(form.phone)) errors.phone = 'errPhone';
+  if (!EVENT_TYPES.includes(form.eventType)) errors.eventType = 'errEventType';
+  if (!form.date || form.date < minDate || form.date > maxDate) errors.date = 'errEventDate';
+  const guests = Number(form.guests);
+  if (!Number.isInteger(guests) || guests < 1 || guests > 5000) errors.guests = 'errGuests';
+  if (!form.services.some((id) => serviceIds.includes(id))) errors.services = 'errServices';
+  if (!BIRD_CHOICES.includes(form.bird)) errors.bird = 'errBird';
+  if (form.venue.trim().length < 5) errors.venue = 'errVenue';
+  return errors;
+}

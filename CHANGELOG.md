@@ -16,6 +16,10 @@ All notable changes to this project are documented here. The format follows
 - Checkout with delivery area fees, minimum order checks, delivery day and slot, and
   cash or UPI on delivery.
 - Order sent as a ready-made WhatsApp message, with a confirmation page.
+- Events page for bulk orders and the cooking service (ready curry), with an enquiry form
+  sent on WhatsApp for a quote.
+- Farm contact details for Kurli, Ghatanji, delivery areas for Kurli and Ghatanji, and
+  delivery slots from 7 am to 11:30 pm with a two-hour lead time.
 - Marathi (default) and English.
 - About, Help and policies, Contact and Credits pages.
 - Preview mode that keeps ordering switched off until real business details are added.

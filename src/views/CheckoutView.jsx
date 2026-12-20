@@ -33,7 +33,7 @@ function initialForm(dates) {
   };
 }
 
-function Field({ id, label, error, hint, children }) {
+export function Field({ id, label, error, hint, children }) {
   const { t } = useLang();
   return (
     <div className={`field${error ? ' has-error' : ''}`}>
@@ -57,14 +57,17 @@ export default function CheckoutView({ now: nowProp }) {
   const { t, pick, lang } = useLang();
   const { lines, dispatch, openCart } = useStore();
   const [now] = useState(() => nowProp || new Date());
-  const dates = useMemo(() => bookableDates(now, business.cutoffHour, business.bookingDays), [now]);
+  const dates = useMemo(
+    () => bookableDates(now, business.slots, business.leadHours, business.bookingDays),
+    [now],
+  );
   const [form, setForm] = useState(() => initialForm(dates));
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const formRef = useRef(null);
 
   const area = areas.find((a) => a.id === form.area);
-  const slots = slotsFor(form.date, now, business.slots);
+  const slots = slotsFor(form.date, now, business.slots, business.leadHours);
   const summary = summarize(lines, area);
   const hasSoldOut = lines.some((l) => l.soldOut);
   const today = toISODate(now);
@@ -88,7 +91,10 @@ export default function CheckoutView({ now: nowProp }) {
     const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
     setForm((f) => {
       const next = { ...f, [key]: value };
-      if (key === 'date' && !slotsFor(value, now, business.slots).some((s) => s.id === f.slot)) {
+      if (
+        key === 'date' &&
+        !slotsFor(value, now, business.slots, business.leadHours).some((s) => s.id === f.slot)
+      ) {
         next.slot = '';
       }
       return next;

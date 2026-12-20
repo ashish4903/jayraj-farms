@@ -1,6 +1,8 @@
 import {
   ArrowRight,
   Bike,
+  Bird,
+  ChefHat,
   ChevronRight,
   Clock,
   HandCoins,
@@ -17,7 +19,7 @@ import {
 import { useLang } from '../lib/i18n.js';
 import { areas, business, categories, faq } from '../lib/content.js';
 import { formatPrice } from '../lib/format.js';
-import { FarmScene, ProductArt } from '../components/Art.jsx';
+import { CookingPot, FarmScene, ProductArt } from '../components/Art.jsx';
 import { SectionHeading } from '../components/ui.jsx';
 
 const WHY = [
@@ -137,6 +139,31 @@ export default function HomeView() {
               {t('orderNow')} <ArrowRight size={20} aria-hidden="true" />
             </a>
           </div>
+        </div>
+      </section>
+
+      <section className="section events-band" aria-labelledby="events-band-title">
+        <div className="container events-band__grid">
+          <div>
+            <p className="kicker">{t('eventsKicker')}</p>
+            <h2 id="events-band-title">{t('homeEventsTitle')}</h2>
+            <p className="events-band__text">{t('homeEventsText')}</p>
+            <ul className="events-band__points">
+              <li>
+                <Bird size={18} aria-hidden="true" /> {t('homeEventsPoint1')}
+              </li>
+              <li>
+                <Truck size={18} aria-hidden="true" /> {t('homeEventsPoint2')}
+              </li>
+              <li>
+                <ChefHat size={18} aria-hidden="true" /> {t('homeEventsPoint3')}
+              </li>
+            </ul>
+            <a href="#/events" className="btn btn--primary btn--lg">
+              {t('eventsCta')} <ArrowRight size={20} aria-hidden="true" />
+            </a>
+          </div>
+          <CookingPot className="events-band__art" />
         </div>
       </section>
 
