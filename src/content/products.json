@@ -1,0 +1,135 @@
+[
+  {
+    "id": "desi-hen",
+    "category": "live",
+    "art": "hen",
+    "photo": "",
+    "stock": "available",
+    "name": { "mr": "गावरान कोंबडी (जिवंत)", "en": "Gavran desi hen (live)" },
+    "desc": {
+      "mr": "मोकळ्या अंगणात वाढलेली, नैसर्गिक धान्यावर पोसलेली गावरान कोंबडी.",
+      "en": "Raised free in the farmyard on natural grain, the way village hens should be."
+    },
+    "variants": [
+      { "id": "1-1.5kg", "label": { "mr": "१ ते १.५ किलो", "en": "1 to 1.5 kg" }, "price": 550 },
+      { "id": "1.5-2kg", "label": { "mr": "१.५ ते २ किलो", "en": "1.5 to 2 kg" }, "price": 750 }
+    ]
+  },
+  {
+    "id": "desi-rooster",
+    "category": "live",
+    "art": "rooster",
+    "photo": "",
+    "stock": "available",
+    "name": { "mr": "गावरान कोंबडा (जिवंत)", "en": "Gavran desi rooster (live)" },
+    "desc": {
+      "mr": "दमदार गावरान कोंबडा, खास रश्श्यासाठी.",
+      "en": "A sturdy country rooster, the classic choice for a rich rassa."
+    },
+    "variants": [
+      { "id": "1.5-2kg", "label": { "mr": "१.५ ते २ किलो", "en": "1.5 to 2 kg" }, "price": 800 },
+      { "id": "2-2.5kg", "label": { "mr": "२ ते २.५ किलो", "en": "2 to 2.5 kg" }, "price": 1000 }
+    ]
+  },
+  {
+    "id": "kadaknath-bird",
+    "category": "kadaknath",
+    "art": "kadaknath",
+    "photo": "",
+    "stock": "limited",
+    "name": { "mr": "कडकनाथ (जिवंत)", "en": "Kadaknath (live)" },
+    "desc": {
+      "mr": "काळ्या मांसाची प्रसिद्ध देशी जात. मर्यादित संख्येत उपलब्ध.",
+      "en": "The famous black-meat Indian breed. Available in limited numbers."
+    },
+    "variants": [
+      { "id": "1-1.5kg", "label": { "mr": "१ ते १.५ किलो", "en": "1 to 1.5 kg" }, "price": 950 },
+      { "id": "1.5-2kg", "label": { "mr": "१.५ ते २ किलो", "en": "1.5 to 2 kg" }, "price": 1250 }
+    ]
+  },
+  {
+    "id": "kadaknath-eggs",
+    "category": "kadaknath",
+    "art": "dark-eggs",
+    "photo": "",
+    "stock": "available",
+    "name": { "mr": "कडकनाथ अंडी", "en": "Kadaknath eggs" },
+    "desc": {
+      "mr": "कडकनाथ कोंबड्यांची ताजी अंडी.",
+      "en": "Fresh eggs from our Kadaknath hens."
+    },
+    "variants": [
+      { "id": "6", "label": { "mr": "६ अंडी", "en": "6 eggs" }, "price": 150 },
+      { "id": "12", "label": { "mr": "१२ अंडी", "en": "12 eggs" }, "price": 280 }
+    ]
+  },
+  {
+    "id": "desi-eggs",
+    "category": "eggs",
+    "art": "eggs",
+    "photo": "",
+    "stock": "available",
+    "name": { "mr": "गावरान अंडी", "en": "Gavran desi eggs" },
+    "desc": {
+      "mr": "रोज गोळा केलेली ताजी गावरान अंडी.",
+      "en": "Collected fresh every morning from our desi hens."
+    },
+    "variants": [
+      { "id": "12", "label": { "mr": "१ डझन", "en": "1 dozen" }, "price": 150 },
+      { "id": "30", "label": { "mr": "१ ट्रे (३० अंडी)", "en": "1 tray (30 eggs)" }, "price": 360 }
+    ]
+  },
+  {
+    "id": "desi-chicken-cut",
+    "category": "cleaned",
+    "art": "cleaned",
+    "photo": "",
+    "stock": "available",
+    "name": { "mr": "गावरान चिकन (साफ केलेले)", "en": "Cleaned desi chicken" },
+    "desc": {
+      "mr": "ऑर्डरनंतरच स्वच्छ कापून, तुमच्या पसंतीच्या कटमध्ये.",
+      "en": "Cleaned and cut only after you order, in the cut you choose."
+    },
+    "variants": [
+      {
+        "id": "curry-500g",
+        "label": { "mr": "करी कट, ५०० ग्रॅम", "en": "Curry cut, 500 g" },
+        "price": 330
+      },
+      {
+        "id": "curry-1kg",
+        "label": { "mr": "करी कट, १ किलो", "en": "Curry cut, 1 kg" },
+        "price": 620
+      },
+      {
+        "id": "whole-1kg",
+        "label": { "mr": "अख्खी, सुमारे १ किलो", "en": "Whole bird, about 1 kg" },
+        "price": 600
+      }
+    ]
+  },
+  {
+    "id": "kadaknath-cut",
+    "category": "cleaned",
+    "art": "cleaned-dark",
+    "photo": "",
+    "stock": "limited",
+    "name": { "mr": "कडकनाथ चिकन (साफ केलेले)", "en": "Cleaned Kadaknath chicken" },
+    "desc": {
+      "mr": "कडकनाथचे साफ केलेले करी कट मांस.",
+      "en": "Kadaknath meat, cleaned and curry cut."
+    },
+    "variants": [
+      {
+        "id": "curry-500g",
+        "label": { "mr": "करी कट, ५०० ग्रॅम", "en": "Curry cut, 500 g" },
+        "price": 600
+      },
+      {
+        "id": "curry-1kg",
+        "label": { "mr": "करी कट, १ किलो", "en": "Curry cut, 1 kg" },
+        "price": 1150
+      }
+    ]
+  }
+]

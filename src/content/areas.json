@@ -1,0 +1,20 @@
+[
+  {
+    "id": "area-1",
+    "name": { "mr": "गाव परिसर (५ किमी)", "en": "Village area (within 5 km)" },
+    "fee": 0,
+    "minOrder": 300
+  },
+  {
+    "id": "area-2",
+    "name": { "mr": "तालुका ठिकाण (१५ किमी)", "en": "Taluka town (within 15 km)" },
+    "fee": 40,
+    "minOrder": 500
+  },
+  {
+    "id": "area-3",
+    "name": { "mr": "जिल्हा शहर (३० किमी)", "en": "District city (within 30 km)" },
+    "fee": 80,
+    "minOrder": 800
+  }
+]

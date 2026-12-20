@@ -1,0 +1,47 @@
+{
+  "placeholder": true,
+  "name": {
+    "mr": "जयराज फार्म्स",
+    "en": "JayrajFarms"
+  },
+  "tagline": {
+    "mr": "शेतातून थेट तुमच्या दारी",
+    "en": "From our farm straight to your door"
+  },
+  "whatsapp": "919000000000",
+  "phone": "+91 90000 00000",
+  "address": {
+    "mr": "गाव, तालुका, जिल्हा, महाराष्ट्र",
+    "en": "Village, Taluka, District, Maharashtra"
+  },
+  "mapsQuery": "Maharashtra, India",
+  "hours": {
+    "mr": "रोज सकाळी ७ ते संध्याकाळी ८",
+    "en": "Every day, 7 am to 8 pm"
+  },
+  "cutoffHour": 10,
+  "slots": [
+    {
+      "id": "morning",
+      "sameDay": false,
+      "label": {
+        "mr": "सकाळी ८ ते ११",
+        "en": "Morning, 8 to 11 am"
+      }
+    },
+    {
+      "id": "evening",
+      "sameDay": true,
+      "label": {
+        "mr": "संध्याकाळी ५ ते ८",
+        "en": "Evening, 5 to 8 pm"
+      }
+    }
+  ],
+  "bookingDays": 5,
+  "fssai": "",
+  "social": {
+    "instagram": "",
+    "facebook": ""
+  }
+}

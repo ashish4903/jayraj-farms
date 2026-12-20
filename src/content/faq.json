@@ -1,0 +1,50 @@
+[
+  {
+    "id": "how-order",
+    "q": { "mr": "ऑर्डर कशी करायची?", "en": "How do I order?" },
+    "a": {
+      "mr": "दुकानातून वस्तू निवडा, पत्ता आणि वेळ भरा आणि 'WhatsApp वर ऑर्डर पाठवा' दाबा. आम्ही WhatsApp वरच ऑर्डर निश्चित करतो.",
+      "en": "Pick items in the shop, add your address and a delivery slot, then tap 'Send order on WhatsApp'. We confirm every order on WhatsApp."
+    }
+  },
+  {
+    "id": "payment",
+    "q": { "mr": "पैसे कसे भरायचे?", "en": "How do I pay?" },
+    "a": {
+      "mr": "डिलिव्हरीच्या वेळी रोख किंवा UPI ने. आधी पैसे भरण्याची गरज नाही.",
+      "en": "Cash or UPI when your order arrives. Nothing to pay in advance."
+    }
+  },
+  {
+    "id": "when",
+    "q": { "mr": "डिलिव्हरी कधी मिळेल?", "en": "When will my order arrive?" },
+    "a": {
+      "mr": "कट-ऑफ वेळेआधी ऑर्डर केल्यास त्याच दिवशी संध्याकाळी, नाहीतर तुम्ही निवडलेल्या दिवशी आणि वेळेत.",
+      "en": "Order before the daily cut-off for same-day evening delivery. Otherwise we deliver on the day and slot you choose."
+    }
+  },
+  {
+    "id": "areas",
+    "q": { "mr": "तुम्ही कुठे डिलिव्हरी करता?", "en": "Where do you deliver?" },
+    "a": {
+      "mr": "डिलिव्हरी परिसर आणि शुल्क ऑर्डर पानावर दिलेले आहेत. तुमचा भाग यादीत नसल्यास आम्हाला कॉल करा.",
+      "en": "Delivery areas and fees are listed at checkout. If your area is not listed, call us and we will try to help."
+    }
+  },
+  {
+    "id": "live-birds",
+    "q": { "mr": "जिवंत पक्षी कसे पोहोचवता?", "en": "How are live birds delivered?" },
+    "a": {
+      "mr": "हवेशीर टोपलीत, काळजीपूर्वक आणि थेट शेतातून. वाहतुकीचा वेळ आम्ही कमीत कमी ठेवतो.",
+      "en": "In airy baskets, handled with care and brought straight from the farm. We keep travel time as short as we can."
+    }
+  },
+  {
+    "id": "cancel",
+    "q": { "mr": "ऑर्डर बदलता किंवा रद्द करता येईल का?", "en": "Can I change or cancel an order?" },
+    "a": {
+      "mr": "हो, डिलिव्हरीच्या आधी WhatsApp किंवा फोनवर कळवा. साफ केलेले चिकन कापल्यानंतर रद्द करता येत नाही.",
+      "en": "Yes, just tell us on WhatsApp or by phone before delivery. Cleaned chicken cannot be cancelled once it has been cut."
+    }
+  }
+]

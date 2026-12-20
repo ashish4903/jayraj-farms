@@ -1,0 +1,253 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import App from './App.jsx';
+import { business } from './lib/content.js';
+import { isActive } from './components/Header.jsx';
+
+function go(hash) {
+  act(() => {
+    window.location.hash = hash;
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  });
+}
+
+function setup(hash = '') {
+  window.location.hash = hash;
+  const user = userEvent.setup();
+  render(<App />);
+  return user;
+}
+
+async function addFirstHen(user) {
+  go('#/shop');
+  const card = screen.getByRole('heading', { name: 'Gavran desi hen (live)' }).closest('article');
+  await user.click(within(card).getByRole('radio', { name: '1.5 to 2 kg' }));
+  await user.click(within(card).getByRole('button', { name: 'Increase' }));
+  await user.click(within(card).getByRole('button', { name: 'Add to basket' }));
+  return card;
+}
+
+async function fillCheckout(user, overrides = {}) {
+  const v = {
+    name: 'Asha Patil',
+    phone: '98765 43210',
+    address: 'House 4, Main road, Village',
+    ...overrides,
+  };
+  await user.type(screen.getByLabelText('Name'), v.name);
+  await user.type(screen.getByLabelText('Mobile number'), v.phone);
+  await user.type(screen.getByLabelText('Full address'), v.address);
+  await user.selectOptions(screen.getByLabelText('Area'), 'area-1');
+  await user.selectOptions(screen.getByLabelText('Time slot'), 'evening');
+}
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 20, 8, 0));
+  localStorage.setItem('jf-lang', '"en"');
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  business.placeholder = true;
+});
+
+describe('App', () => {
+  it('defaults to Marathi and switches language', async () => {
+    localStorage.clear();
+    const user = setup();
+    expect(document.documentElement.lang).toBe('mr');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('शेतातून थेट तुमच्या दारी');
+    await user.click(screen.getByRole('button', { name: 'Switch to English' }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'From our farm straight to your door',
+    );
+    expect(document.documentElement.lang).toBe('en');
+    expect(localStorage.getItem('jf-lang')).toBe('"en"');
+    expect(document.title).toContain('JayrajFarms');
+  });
+
+  it('shows the preview banner while business details are placeholders', () => {
+    setup();
+    expect(screen.getByRole('note')).toHaveTextContent('This is a preview');
+    expect(screen.queryByRole('link', { name: 'Chat on WhatsApp' })).not.toBeInTheDocument();
+  });
+
+  it('filters the shop by category', () => {
+    setup('#/shop?cat=eggs');
+    expect(screen.getByRole('heading', { name: 'Gavran desi eggs' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Kadaknath (live)' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Desi eggs' })).toHaveAttribute('aria-current', 'true');
+    go('#/shop?cat=unknown');
+    expect(screen.getByRole('heading', { name: 'Kadaknath (live)' })).toBeInTheDocument();
+  });
+
+  it('adds products to the basket and edits it in the drawer', async () => {
+    const user = setup();
+    const card = await addFirstHen(user);
+    expect(within(card).getByText('2 in basket')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Basket, 2 items' }));
+    const drawer = screen.getByRole('dialog', { name: 'Your basket' });
+    expect(within(drawer).getAllByText('₹1,500')).toHaveLength(2);
+    await user.click(within(drawer).getByRole('button', { name: 'Increase' }));
+    expect(within(drawer).getAllByText('₹2,250')).not.toHaveLength(0);
+    await user.click(within(drawer).getByRole('button', { name: 'Remove Gavran desi hen (live)' }));
+    expect(within(drawer).getByText('Your basket is empty.')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('keeps the basket across reloads', async () => {
+    const user = setup();
+    await addFirstHen(user);
+    expect(JSON.parse(localStorage.getItem('jf-cart'))).toEqual([
+      { productId: 'desi-hen', variantId: '1.5-2kg', qty: 2 },
+    ]);
+  });
+
+  it('asks for an empty basket to be filled before checkout', () => {
+    setup('#/checkout');
+    expect(
+      screen.getByText('Add something to your basket before checking out.'),
+    ).toBeInTheDocument();
+  });
+
+  it('validates the checkout form', async () => {
+    const user = setup();
+    await addFirstHen(user);
+    go('#/checkout');
+    await user.click(screen.getByRole('button', { name: 'Preview order' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('Please check the highlighted fields.');
+    expect(screen.getByText('Please enter your name.')).toBeInTheDocument();
+    expect(screen.getByText('Enter a valid 10-digit mobile number.')).toBeInTheDocument();
+    expect(screen.getByLabelText('Name')).toHaveFocus();
+    await user.type(screen.getByLabelText('Name'), 'A');
+    expect(screen.queryByText('Please enter your name.')).not.toBeInTheDocument();
+  });
+
+  it('offers only same-day slots for today and all slots for later days', async () => {
+    const user = setup();
+    await addFirstHen(user);
+    go('#/checkout');
+    const slot = screen.getByLabelText('Time slot');
+    expect(within(slot).queryByRole('option', { name: /Morning/ })).not.toBeInTheDocument();
+    const day = screen.getByLabelText('Day');
+    expect(within(day).getAllByRole('option')[0]).toHaveTextContent('Today');
+    await user.selectOptions(slot, 'evening');
+    await user.selectOptions(day, within(day).getAllByRole('option')[1]);
+    expect(within(slot).getByRole('option', { name: /Morning/ })).toBeInTheDocument();
+    expect(slot).toHaveValue('evening');
+  });
+
+  it('warns when the order is below the area minimum', async () => {
+    const user = setup();
+    go('#/shop?cat=eggs');
+    const card = screen.getByRole('heading', { name: 'Gavran desi eggs' }).closest('article');
+    await user.click(within(card).getByRole('button', { name: 'Add to basket' }));
+    go('#/checkout');
+    await user.selectOptions(screen.getByLabelText('Area'), 'area-3');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Minimum order for this area is ₹800. Add ₹650 more.',
+    );
+    expect(screen.getByRole('button', { name: 'Preview order' })).toBeDisabled();
+  });
+
+  it('builds the order preview without contacting WhatsApp in preview mode', async () => {
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+    const user = setup();
+    await addFirstHen(user);
+    go('#/checkout');
+    await fillCheckout(user);
+    await user.click(screen.getByRole('checkbox', { name: 'Remember my details on this device' }));
+    await user.click(screen.getByRole('button', { name: 'Preview order' }));
+    expect(open).not.toHaveBeenCalled();
+    expect(window.location.hash).toBe('#/order');
+    expect(screen.getByText(/This is a preview, so the order was not sent/)).toBeInTheDocument();
+    const message = screen.getByText(/Hello! I would like to place this order/);
+    expect(message).toHaveTextContent('Gavran desi hen (live) (1.5 to 2 kg) × 2 = ₹1,500');
+    expect(message).toHaveTextContent('Name: Asha Patil');
+    expect(localStorage.getItem('jf-customer')).toBeNull();
+    expect(JSON.parse(localStorage.getItem('jf-cart'))).toEqual([]);
+    open.mockRestore();
+  });
+
+  it('opens WhatsApp with the order and remembers the customer when live', async () => {
+    business.placeholder = false;
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+    const user = setup();
+    await addFirstHen(user);
+    go('#/checkout');
+    await fillCheckout(user);
+    await user.click(screen.getByRole('radio', { name: 'UPI on delivery' }));
+    await user.click(screen.getByRole('button', { name: 'Send order on WhatsApp' }));
+    expect(open).toHaveBeenCalledTimes(1);
+    const url = open.mock.calls[0][0];
+    expect(url).toMatch(/^https:\/\/wa\.me\/919000000000\?text=/);
+    expect(decodeURIComponent(url)).toContain('Payment: UPI on delivery');
+    expect(screen.getByRole('link', { name: 'Send again on WhatsApp' })).toHaveAttribute(
+      'href',
+      url,
+    );
+    expect(JSON.parse(localStorage.getItem('jf-customer'))).toMatchObject({
+      name: 'Asha Patil',
+      area: 'area-1',
+    });
+    expect(screen.getByRole('link', { name: 'Chat on WhatsApp' })).toBeInTheDocument();
+    open.mockRestore();
+  });
+
+  it('prefills saved customer details', async () => {
+    localStorage.setItem(
+      'jf-customer',
+      JSON.stringify({
+        name: 'Asha',
+        phone: '9876543210',
+        address: 'House 4, Main road',
+        area: 'area-2',
+      }),
+    );
+    const user = setup();
+    await addFirstHen(user);
+    go('#/checkout');
+    expect(screen.getByLabelText('Name')).toHaveValue('Asha');
+    expect(screen.getByLabelText('Area')).toHaveValue('area-2');
+  });
+
+  it('renders info pages, empty order page and 404', () => {
+    setup('#/about');
+    expect(screen.getByRole('heading', { level: 1, name: 'Our story' })).toBeInTheDocument();
+    go('#/help');
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Help and policies' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/orders placed before 10:00/)).toBeInTheDocument();
+    go('#/contact');
+    expect(screen.getByRole('heading', { level: 1, name: 'Contact us' })).toBeInTheDocument();
+    go('#/credits');
+    expect(screen.getByRole('link', { name: 'Lucide icons' })).toBeInTheDocument();
+    go('#/order');
+    expect(screen.getByText('No recent order found.')).toBeInTheDocument();
+    go('#/nowhere');
+    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+  });
+
+  it('toggles the mobile menu and marks the current page', async () => {
+    const user = setup('#/shop');
+    const toggle = screen.getByRole('button', { name: 'Menu' });
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(
+      within(screen.getByRole('navigation', { name: 'Menu' })).getByRole('link', { name: 'Shop' }),
+    ).toHaveAttribute('aria-current', 'page');
+    expect(isActive('/', '/')).toBe(true);
+    expect(isActive('/shop', '/')).toBe(false);
+  });
+
+  it('shows the FSSAI number once it is set', () => {
+    business.fssai = '12345678901234';
+    setup('#/help');
+    expect(screen.getAllByText(/12345678901234/)).toHaveLength(2);
+    business.fssai = '';
+  });
+});

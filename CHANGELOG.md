@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-20
+
+### Added
+
+- Home page with farm story, product categories, ordering steps, delivery areas and FAQ.
+- Shop with category filters, size options, stock badges and quantity controls.
+- Basket drawer that is kept on the customer's device.
+- Checkout with delivery area fees, minimum order checks, delivery day and slot, and
+  cash or UPI on delivery.
+- Order sent as a ready-made WhatsApp message, with a confirmation page.
+- Marathi (default) and English.
+- About, Help and policies, Contact and Credits pages.
+- Preview mode that keeps ordering switched off until real business details are added.
+- Content files for prices, stock, areas and FAQ, checked automatically in tests.
+- Unit, component, end-to-end and accessibility tests; CI and GitHub Pages deployment.
