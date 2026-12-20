@@ -4,37 +4,64 @@
     "mr": "जयराज फार्म्स",
     "en": "JayrajFarms"
   },
+  "owner": {
+    "mr": "शुभम खोडे",
+    "en": "Shubham Khode"
+  },
   "tagline": {
     "mr": "शेतातून थेट तुमच्या दारी",
     "en": "From our farm straight to your door"
   },
-  "whatsapp": "919000000000",
-  "phone": "+91 90000 00000",
+  "whatsapp": "919689961968",
+  "phone": "+91 96899 61968",
   "address": {
-    "mr": "गाव, तालुका, जिल्हा, महाराष्ट्र",
-    "en": "Village, Taluka, District, Maharashtra"
+    "mr": "मु. पो. कुर्ली, ता. घाटंजी, जि. यवतमाळ, महाराष्ट्र ४४५३०६",
+    "en": "At Post Kurli, Tq. Ghatanji, Dist. Yavatmal, Maharashtra 445306"
   },
-  "mapsQuery": "Maharashtra, India",
+  "locality": "Kurli",
+  "region": "Maharashtra",
+  "postalCode": "445306",
+  "mapsQuery": "Kurli, Ghatanji, Yavatmal",
   "hours": {
-    "mr": "रोज सकाळी ७ ते संध्याकाळी ८",
-    "en": "Every day, 7 am to 8 pm"
+    "mr": "रोज सकाळी ६ ते रात्री १२",
+    "en": "Every day, 6 am to 12 midnight"
   },
-  "cutoffHour": 10,
+  "leadHours": 2,
   "slots": [
     {
       "id": "morning",
-      "sameDay": false,
+      "start": 7,
+      "end": 11,
       "label": {
-        "mr": "सकाळी ८ ते ११",
-        "en": "Morning, 8 to 11 am"
+        "mr": "सकाळी ७ ते ११",
+        "en": "7 to 11 am"
+      }
+    },
+    {
+      "id": "midday",
+      "start": 11,
+      "end": 15,
+      "label": {
+        "mr": "सकाळी ११ ते दुपारी ३",
+        "en": "11 am to 3 pm"
       }
     },
     {
       "id": "evening",
-      "sameDay": true,
+      "start": 15,
+      "end": 19,
       "label": {
-        "mr": "संध्याकाळी ५ ते ८",
-        "en": "Evening, 5 to 8 pm"
+        "mr": "दुपारी ३ ते संध्याकाळी ७",
+        "en": "3 to 7 pm"
+      }
+    },
+    {
+      "id": "night",
+      "start": 19,
+      "end": 23.5,
+      "label": {
+        "mr": "संध्याकाळी ७ ते रात्री ११:३०",
+        "en": "7 to 11:30 pm"
       }
     }
   ],
