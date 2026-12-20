@@ -2,6 +2,7 @@ import { Clock, MapPin, Phone } from 'lucide-react';
 import { useLang } from '../lib/i18n.js';
 import { business } from '../lib/content.js';
 import { Logo } from './Header.jsx';
+import SocialLinks from './Social.jsx';
 
 export default function Footer() {
   const { t, pick } = useLang();
@@ -28,6 +29,8 @@ export default function Footer() {
               <span>{pick(business.hours)}</span>
             </li>
           </ul>
+          <h2 className="site-footer__title site-footer__title--follow">{t('followUs')}</h2>
+          <SocialLinks variant="dark" />
         </div>
         <div>
           <h2 className="site-footer__title">{t('quickLinks')}</h2>

@@ -203,5 +203,8 @@
   "homeEventsPoint2": "ठिकाणी डिलिव्हरी",
   "homeEventsPoint3": "तयार गावरान रस्सा",
   "shopEventsBanner": "कार्यक्रमासाठी ऑर्डर करताय? मोठ्या ऑर्डरसाठी कोटेशन मागा.",
-  "seeEvents": "कार्यक्रम सेवा पाहा"
+  "seeEvents": "कार्यक्रम सेवा पाहा",
+  "followUs": "आम्हाला फॉलो करा",
+  "comingSoon": "लवकरच",
+  "onSocial": "{network} वर {name}"
 }

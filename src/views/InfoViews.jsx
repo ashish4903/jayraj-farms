@@ -13,6 +13,7 @@ import { business, faq } from '../lib/content.js';
 import { whatsappUrl } from '../lib/whatsapp.js';
 import { FarmScene, ProductArt } from '../components/Art.jsx';
 import { directionsUrl } from './HomeView.jsx';
+import SocialLinks from '../components/Social.jsx';
 
 function PageHead({ title, lead }) {
   return (
@@ -140,6 +141,8 @@ export function ContactView() {
             <span className="contact-card__value">{pick(business.hours)}</span>
           </div>
         </div>
+        <h2 className="sub-title">{t('followUs')}</h2>
+        <SocialLinks />
       </div>
     </section>
   );

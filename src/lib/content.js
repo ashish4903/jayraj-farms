@@ -33,6 +33,12 @@ export function checkContent(data = { business, products, categories, areas, faq
     problems.push('business.leadHours: must be between 0 and 24 hours');
   }
   bilingual(b.owner, 'business.owner', problems);
+  for (const network of ['facebook', 'instagram']) {
+    const url = b.social?.[network] ?? '';
+    if (url && !/^https:\/\/\S+$/.test(url)) {
+      problems.push(`business.social.${network}: use a full https:// link or leave it empty`);
+    }
+  }
   if (!Array.isArray(b.slots) || b.slots.length === 0) problems.push('business.slots: add a slot');
   (b.slots || []).forEach((s, i) => {
     bilingual(s.label, `business.slots[${i}].label`, problems);

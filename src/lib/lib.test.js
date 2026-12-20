@@ -372,6 +372,7 @@ describe('content files', () => {
       business: {
         ...business,
         whatsapp: '12345',
+        social: { facebook: 'fb.com/x', instagram: 'https://www.instagram.com/example' },
         leadHours: 30,
         slots: [{ id: 'x', start: 12, end: 9, label: { mr: 'x', en: 'x' } }],
         name: { mr: '', en: 'X' },
@@ -397,6 +398,7 @@ describe('content files', () => {
     const problems = checkContent(broken).join('\n');
     for (const expected of [
       'business.whatsapp',
+      'business.social.facebook',
       'business.leadHours',
       'start and end must be hours',
       'service bulk-live: duplicate id',

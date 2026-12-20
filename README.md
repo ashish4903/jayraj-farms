@@ -22,13 +22,13 @@ Everything the farm may need to change lives in [`src/content/`](src/content). T
 can be edited directly on GitHub (open the file, click the pencil icon, save). The site
 redeploys automatically after the change is merged into `main`.
 
-| File              | What it holds                                                          |
-| ----------------- | ---------------------------------------------------------------------- |
-| `business.json`   | Name, owner, WhatsApp/phone, address, hours, delivery slots, lead time |
-| `products.json`   | Products, sizes and prices, stock (`available`, `limited`, `soldout`)  |
-| `areas.json`      | Delivery areas with delivery fee and minimum order                     |
-| `categories.json` | Shop categories                                                        |
-| `faq.json`        | Questions and answers on the Help page                                 |
+| File              | What it holds                                                                                                        |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `business.json`   | Name, owner, WhatsApp/phone, address, hours, delivery slots, lead time, Facebook and Instagram page links (`social`) |
+| `products.json`   | Products, sizes and prices, stock (`available`, `limited`, `soldout`)                                                |
+| `areas.json`      | Delivery areas with delivery fee and minimum order                                                                   |
+| `categories.json` | Shop categories                                                                                                      |
+| `faq.json`        | Questions and answers on the Help page                                                                               |
 
 Every text has a Marathi (`mr`) and an English (`en`) version. Prices are whole rupees.
 The tests check these files, so a typo such as a missing translation or a zero price

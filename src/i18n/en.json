@@ -203,5 +203,8 @@
   "homeEventsPoint2": "Delivered to your venue",
   "homeEventsPoint3": "Ready gavran curry",
   "shopEventsBanner": "Ordering for a function? Ask us for a bulk quote.",
-  "seeEvents": "See event services"
+  "seeEvents": "See event services",
+  "followUs": "Follow us",
+  "comingSoon": "coming soon",
+  "onSocial": "{name} on {network}"
 }

@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- "Follow us" Facebook and Instagram links in the footer and on the Contact page, shown as
+  "coming soon" until the page links are added to `business.json`.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added
