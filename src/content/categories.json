@@ -1,0 +1,26 @@
+[
+  {
+    "id": "live",
+    "art": "hen",
+    "name": { "mr": "जिवंत गावरान पक्षी", "en": "Live desi birds" },
+    "blurb": { "mr": "कोंबडी आणि कोंबडा, वजनानुसार", "en": "Hens and roosters, by weight" }
+  },
+  {
+    "id": "kadaknath",
+    "art": "kadaknath",
+    "name": { "mr": "कडकनाथ", "en": "Kadaknath" },
+    "blurb": { "mr": "जिवंत पक्षी आणि अंडी", "en": "Live birds and eggs" }
+  },
+  {
+    "id": "eggs",
+    "art": "eggs",
+    "name": { "mr": "गावरान अंडी", "en": "Desi eggs" },
+    "blurb": { "mr": "डझन किंवा ट्रे", "en": "By the dozen or tray" }
+  },
+  {
+    "id": "cleaned",
+    "art": "cleaned",
+    "name": { "mr": "साफ केलेले चिकन", "en": "Cleaned chicken" },
+    "blurb": { "mr": "ऑर्डरनंतर ताजे कापलेले", "en": "Cut fresh after you order" }
+  }
+]

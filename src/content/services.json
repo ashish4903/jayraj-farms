@@ -1,0 +1,29 @@
+[
+  {
+    "id": "bulk-live",
+    "icon": "bird",
+    "name": { "mr": "जिवंत पक्षी, मोठ्या प्रमाणात", "en": "Live birds in bulk" },
+    "desc": {
+      "mr": "कार्यक्रमासाठी हवे तितके गावरान कोंबडी, कोंबडे किंवा कडकनाथ, थेट शेतातून.",
+      "en": "Any number of desi hens, roosters or Kadaknath for your function, straight from the farm."
+    }
+  },
+  {
+    "id": "bulk-cleaned",
+    "icon": "knife",
+    "name": { "mr": "साफ केलेले चिकन, मोठ्या प्रमाणात", "en": "Cleaned chicken in bulk" },
+    "desc": {
+      "mr": "कार्यक्रमाच्या दिवशीच स्वच्छ कापून, तुमच्या ठिकाणी पोहोचवतो.",
+      "en": "Cleaned and cut on the day of your event and delivered to your venue."
+    }
+  },
+  {
+    "id": "cooking",
+    "icon": "pot",
+    "name": { "mr": "स्वयंपाक सेवा (तयार रस्सा)", "en": "Cooking service (ready curry)" },
+    "desc": {
+      "mr": "चिकन, मसाले आणि सर्व साहित्य आमचे. आम्ही गावरान रस्सा बनवून गरमागरम, वाढायला तयार पोहोचवतो.",
+      "en": "We bring the chicken, spices and every ingredient, cook gavran curry and deliver it hot and ready to serve."
+    }
+  }
+]

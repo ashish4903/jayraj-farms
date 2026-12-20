@@ -1,0 +1,20 @@
+[
+  {
+    "id": "kurli",
+    "name": {
+      "mr": "कुर्ली व जवळची गावे",
+      "en": "Kurli and nearby villages"
+    },
+    "fee": 0,
+    "minOrder": 300
+  },
+  {
+    "id": "ghatanji",
+    "name": {
+      "mr": "घाटंजी शहर",
+      "en": "Ghatanji town"
+    },
+    "fee": 40,
+    "minOrder": 500
+  }
+]

@@ -19,7 +19,15 @@ function businessMeta() {
         alternateName: business.name.mr,
         description: business.tagline.en,
         telephone: business.phone,
-        address: business.address.en,
+        founder: business.owner?.en,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: business.address.en,
+          addressLocality: business.locality,
+          addressRegion: business.region,
+          postalCode: business.postalCode,
+          addressCountry: 'IN',
+        },
         openingHours: business.hours.en,
       };
       const json = JSON.stringify(data).replace(/</g, '\\u003c');

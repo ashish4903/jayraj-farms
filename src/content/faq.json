@@ -1,0 +1,112 @@
+[
+  {
+    "id": "how-order",
+    "q": {
+      "mr": "ऑर्डर कशी करायची?",
+      "en": "How do I order?"
+    },
+    "a": {
+      "mr": "दुकानातून वस्तू निवडा, पत्ता आणि वेळ भरा आणि 'WhatsApp वर ऑर्डर पाठवा' दाबा. आम्ही WhatsApp वरच ऑर्डर निश्चित करतो.",
+      "en": "Pick items in the shop, add your address and a delivery slot, then tap 'Send order on WhatsApp'. We confirm every order on WhatsApp."
+    }
+  },
+  {
+    "id": "payment",
+    "q": {
+      "mr": "पैसे कसे भरायचे?",
+      "en": "How do I pay?"
+    },
+    "a": {
+      "mr": "डिलिव्हरीच्या वेळी रोख किंवा UPI ने. आधी पैसे भरण्याची गरज नाही.",
+      "en": "Cash or UPI when your order arrives. Nothing to pay in advance."
+    }
+  },
+  {
+    "id": "when",
+    "q": {
+      "mr": "डिलिव्हरी कधी मिळेल?",
+      "en": "When will my order arrive?"
+    },
+    "a": {
+      "mr": "आम्ही रोज सकाळी ७ ते रात्री ११:३० पर्यंत डिलिव्हरी करतो. निवडलेल्या वेळेच्या किमान २ तास आधी ऑर्डर करा.",
+      "en": "We deliver every day from 7 am to 11:30 pm. Order at least 2 hours before the slot you choose."
+    }
+  },
+  {
+    "id": "areas",
+    "q": {
+      "mr": "तुम्ही कुठे डिलिव्हरी करता?",
+      "en": "Where do you deliver?"
+    },
+    "a": {
+      "mr": "डिलिव्हरी परिसर आणि शुल्क ऑर्डर पानावर दिलेले आहेत. तुमचा भाग यादीत नसल्यास आम्हाला कॉल करा.",
+      "en": "Delivery areas and fees are listed at checkout. If your area is not listed, call us and we will try to help."
+    }
+  },
+  {
+    "id": "live-birds",
+    "q": {
+      "mr": "जिवंत पक्षी कसे पोहोचवता?",
+      "en": "How are live birds delivered?"
+    },
+    "a": {
+      "mr": "हवेशीर टोपलीत, काळजीपूर्वक आणि थेट शेतातून. वाहतुकीचा वेळ आम्ही कमीत कमी ठेवतो.",
+      "en": "In airy baskets, handled with care and brought straight from the farm. We keep travel time as short as we can."
+    }
+  },
+  {
+    "id": "cancel",
+    "q": {
+      "mr": "ऑर्डर बदलता किंवा रद्द करता येईल का?",
+      "en": "Can I change or cancel an order?"
+    },
+    "a": {
+      "mr": "हो, डिलिव्हरीच्या आधी WhatsApp किंवा फोनवर कळवा. साफ केलेले चिकन कापल्यानंतर रद्द करता येत नाही.",
+      "en": "Yes, just tell us on WhatsApp or by phone before delivery. Cleaned chicken cannot be cancelled once it has been cut."
+    }
+  },
+  {
+    "id": "bulk",
+    "q": {
+      "mr": "कार्यक्रमासाठी मोठी ऑर्डर घेता का?",
+      "en": "Do you take bulk orders for functions?"
+    },
+    "a": {
+      "mr": "हो. लग्न, वाढदिवस, जागरण किंवा कोणत्याही कार्यक्रमासाठी जिवंत पक्षी किंवा साफ केलेले चिकन मोठ्या प्रमाणात देतो. कार्यक्रम पानावरून चौकशी पाठवा.",
+      "en": "Yes. For weddings, birthdays, jagran or any function we supply live birds or cleaned chicken in bulk. Send an enquiry from the Events page."
+    }
+  },
+  {
+    "id": "cooking",
+    "q": {
+      "mr": "तुम्ही स्वयंपाकही करून देता का?",
+      "en": "Can you cook for our event?"
+    },
+    "a": {
+      "mr": "हो. चिकन, मसाले आणि सर्व साहित्य आमचे असते. आम्ही गावरान रस्सा बनवून गरमागरम, वाढायला तयार पोहोचवतो.",
+      "en": "Yes. We bring the chicken, spices and all ingredients, cook gavran curry and deliver it hot and ready to serve."
+    }
+  },
+  {
+    "id": "book-early",
+    "q": {
+      "mr": "कार्यक्रमासाठी किती आधी कळवायचे?",
+      "en": "How early should we book for an event?"
+    },
+    "a": {
+      "mr": "शक्य तितक्या लवकर, किमान २-३ दिवस आधी. मोठ्या कार्यक्रमांसाठी एक आठवडा आधी कळवल्यास उत्तम.",
+      "en": "As early as you can, at least 2 to 3 days before. For large events, a week ahead is best."
+    }
+  },
+  {
+    "id": "far-events",
+    "q": {
+      "mr": "डिलिव्हरी परिसराबाहेरील कार्यक्रमांसाठी येता का?",
+      "en": "Do you serve events outside your delivery areas?"
+    },
+    "a": {
+      "mr": "बऱ्याचदा हो. चौकशीत ठिकाण लिहा, आम्ही अंतरानुसार कोटेशन देऊ.",
+      "en": "Often, yes. Add the venue to your enquiry and we will include travel in the quote."
+    }
+  }
+]
