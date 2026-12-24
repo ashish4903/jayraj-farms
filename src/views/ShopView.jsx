@@ -2,6 +2,7 @@ import { useLang } from '../lib/i18n.js';
 import { categories, products } from '../lib/content.js';
 import { href } from '../lib/router.js';
 import ProductCard from '../components/ProductCard.jsx';
+import OrderAgain from '../components/OrderAgain.jsx';
 
 export default function ShopView({ params }) {
   const { t, pick } = useLang();
@@ -19,6 +20,7 @@ export default function ShopView({ params }) {
           <h1>{t('shopTitle')}</h1>
           <p>{t('shopIntro')}</p>
         </header>
+        <OrderAgain />
         <nav className="filter-bar" aria-label={t('filterLabel')}>
           {tabs.map((tab) => (
             <a

@@ -4,8 +4,11 @@ import categories from '../content/categories.json';
 import areas from '../content/areas.json';
 import faq from '../content/faq.json';
 import services from '../content/services.json';
+import festivals from '../content/festivals.json';
+import notices from '../content/notices.json';
+import chicks from '../content/chicks.json';
 
-export { business, products, categories, areas, faq, services };
+export { business, products, categories, areas, faq, services, festivals, notices, chicks };
 
 const LANGS = ['mr', 'hi', 'en'];
 const STOCK = ['available', 'limited', 'soldout'];
@@ -19,7 +22,12 @@ function bilingual(value, where, problems) {
 }
 
 /** Checks the editable content files; returns a list of human-readable problems. */
-export function checkContent(data = { business, products, categories, areas, faq, services }) {
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const optionalDate = (v) => v === '' || v === undefined || ISO_DATE.test(v);
+
+export function checkContent(
+  data = { business, products, categories, areas, faq, services, festivals, notices, chicks },
+) {
   const problems = [];
   const b = data.business;
   bilingual(b.name, 'business.name', problems);
@@ -89,6 +97,29 @@ export function checkContent(data = { business, products, categories, areas, faq
     serviceIds.add(sv.id);
     bilingual(sv.name, `service ${sv.id}.name`, problems);
     bilingual(sv.desc, `service ${sv.id}.desc`, problems);
+  }
+  for (const fe of data.festivals || []) {
+    bilingual(fe.name, `festival ${fe.id}.name`, problems);
+    bilingual(fe.note, `festival ${fe.id}.note`, problems);
+    if (!optionalDate(fe.date) || !optionalDate(fe.bookBy)) {
+      problems.push(`festival ${fe.id}: dates must look like 2027-08-01 or be empty`);
+    }
+    if (fe.date && fe.bookBy && fe.bookBy > fe.date) {
+      problems.push(`festival ${fe.id}: bookBy must be on or before the festival date`);
+    }
+  }
+  for (const n of data.notices || []) {
+    bilingual(n.text, `notice ${n.id}.text`, problems);
+    if (!optionalDate(n.from) || !optionalDate(n.to)) {
+      problems.push(`notice ${n.id}: from/to must look like 2027-08-01 or be empty`);
+    }
+  }
+  const chickIds = new Set();
+  for (const c of data.chicks || []) {
+    if (chickIds.has(c.id)) problems.push(`chick item ${c.id}: duplicate id`);
+    chickIds.add(c.id);
+    bilingual(c.name, `chick item ${c.id}.name`, problems);
+    bilingual(c.desc, `chick item ${c.id}.desc`, problems);
   }
   data.faq.forEach((f) => {
     bilingual(f.q, `faq ${f.id}.q`, problems);

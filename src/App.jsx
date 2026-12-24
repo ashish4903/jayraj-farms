@@ -15,6 +15,9 @@ import ShopView from './views/ShopView.jsx';
 import CheckoutView from './views/CheckoutView.jsx';
 import OrderView from './views/OrderView.jsx';
 import EventsView from './views/EventsView.jsx';
+import EggPlanView from './views/EggPlanView.jsx';
+import FarmersView from './views/FarmersView.jsx';
+import NoticeBar from './components/NoticeBar.jsx';
 import { AboutView, ContactView, CreditsView, HelpView, NotFoundView } from './views/InfoViews.jsx';
 
 const ROUTES = {
@@ -23,6 +26,8 @@ const ROUTES = {
   '/checkout': [CheckoutView, 'checkoutTitle'],
   '/order': [OrderView, 'thanksTitle'],
   '/events': [EventsView, 'navEvents'],
+  '/egg-plan': [EggPlanView, 'navEggPlan'],
+  '/farmers': [FarmersView, 'navFarmers'],
   '/about': [AboutView, 'navAbout'],
   '/help': [HelpView, 'navHelp'],
   '/contact': [ContactView, 'navContact'],
@@ -106,6 +111,7 @@ export default function App() {
         </a>
         <PreviewBanner />
         <Header path={route.path} />
+        <NoticeBar />
         <main id="main" tabIndex={-1} ref={mainRef} className={onCheckout ? '' : 'has-sticky'}>
           <View params={route.params} />
         </main>

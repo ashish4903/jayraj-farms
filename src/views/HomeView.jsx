@@ -3,8 +3,10 @@ import {
   Bike,
   Bird,
   ChefHat,
+  CalendarHeart,
   ChevronRight,
   Clock,
+  Egg,
   HandCoins,
   Leaf,
   MapPin,
@@ -14,11 +16,14 @@ import {
   ShoppingBasket,
   Sprout,
   Sun,
+  Tractor,
   Truck,
 } from 'lucide-react';
 import { useLang } from '../lib/i18n.js';
-import { areas, business, categories, faq } from '../lib/content.js';
-import { formatPrice } from '../lib/format.js';
+import { areas, business, categories, faq, festivals } from '../lib/content.js';
+import { formatDate, formatPrice } from '../lib/format.js';
+import { upcomingFestivals } from '../lib/calendar.js';
+import OrderAgain from '../components/OrderAgain.jsx';
 import { CookingPot, FarmScene, ProductArt } from '../components/Art.jsx';
 import { SectionHeading } from '../components/ui.jsx';
 
@@ -39,8 +44,9 @@ export function directionsUrl() {
   return `https://www.openstreetmap.org/search?query=${encodeURIComponent(business.mapsQuery)}`;
 }
 
-export default function HomeView() {
+export default function HomeView({ now }) {
   const { t, pick, lang } = useLang();
+  const festival = upcomingFestivals(festivals, now || new Date())[0];
   const tel = `tel:${business.phone.replace(/\s/g, '')}`;
   return (
     <>
@@ -78,8 +84,32 @@ export default function HomeView() {
         </div>
       </section>
 
+      {festival && (
+        <section className="prebook" aria-labelledby="prebook-title">
+          <div className="container prebook__inner">
+            <span className="prebook__icon">
+              <CalendarHeart size={28} aria-hidden="true" />
+            </span>
+            <div className="prebook__body">
+              <p className="kicker">{t('prebookKicker')}</p>
+              <h2 id="prebook-title">{t('prebookTitle', { name: pick(festival.name) })}</h2>
+              <p>
+                {pick(festival.note)}{' '}
+                {festival.bookBy && (
+                  <strong>{t('prebookBy', { date: formatDate(festival.bookBy, lang) })}</strong>
+                )}
+              </p>
+            </div>
+            <a href="#/shop" className="btn btn--primary btn--lg">
+              {t('prebookCta')} <ArrowRight size={20} aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+      )}
+
       <section className="section" aria-labelledby="offer-title">
         <div className="container">
+          <OrderAgain />
           <SectionHeading id="offer-title" title={t('whatWeOffer')} text={t('whatWeOfferText')} />
           <ul className="category-grid">
             {categories.map((c) => (
@@ -164,6 +194,34 @@ export default function HomeView() {
             </a>
           </div>
           <CookingPot className="events-band__art" />
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="more-title">
+        <div className="container">
+          <SectionHeading id="more-title" title={t('moreTitle')} align="center" />
+          <ul className="more-grid">
+            <li className="more-card more-card--eggs">
+              <span className="more-card__icon">
+                <Egg size={28} aria-hidden="true" />
+              </span>
+              <h3>{t('navEggPlan')}</h3>
+              <p>{t('eggPlanCardText')}</p>
+              <a href="#/egg-plan" className="btn btn--primary">
+                {t('eggPlanCta')} <ArrowRight size={18} aria-hidden="true" />
+              </a>
+            </li>
+            <li className="more-card more-card--farmers">
+              <span className="more-card__icon">
+                <Tractor size={28} aria-hidden="true" />
+              </span>
+              <h3>{t('navFarmers')}</h3>
+              <p>{t('farmersCardText')}</p>
+              <a href="#/farmers" className="btn btn--ghost">
+                {t('farmersCta')} <ArrowRight size={18} aria-hidden="true" />
+              </a>
+            </li>
+          </ul>
         </div>
       </section>
 

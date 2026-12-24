@@ -1,7 +1,11 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+// A fixed date keeps the seasonal notice and New Year pre-booking on screen in every run.
+const TODAY = new Date(2026, 11, 24, 10, 0);
+
 test.beforeEach(async ({ page }) => {
+  await page.clock.setFixedTime(TODAY);
   await page.addInitScript(() => {
     if (!sessionStorage.getItem('seeded')) {
       localStorage.setItem('jf-lang', '"en"');
@@ -25,7 +29,18 @@ async function expectAccessible(page) {
   ).toEqual([]);
 }
 
-const PAGES = ['#/', '#/shop', '#/events', '#/about', '#/help', '#/contact', '#/credits', '#/nope'];
+const PAGES = [
+  '#/',
+  '#/shop',
+  '#/egg-plan',
+  '#/events',
+  '#/farmers',
+  '#/about',
+  '#/help',
+  '#/contact',
+  '#/credits',
+  '#/nope',
+];
 
 for (const hash of PAGES) {
   test(`page ${hash} is accessible and fits the screen`, async ({ page }) => {
@@ -132,7 +147,7 @@ test('customer can send an event enquiry preview', async ({ page }) => {
 for (const lang of ['mr', 'hi', 'en']) {
   test(`key pages are accessible and fit the screen in ${lang}`, async ({ page }) => {
     await page.addInitScript((l) => localStorage.setItem('jf-lang', JSON.stringify(l)), lang);
-    for (const hash of ['#/', '#/shop', '#/events', '#/checkout']) {
+    for (const hash of ['#/', '#/shop', '#/egg-plan', '#/events', '#/farmers', '#/checkout']) {
       await page.goto(hash);
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       await expectAccessible(page);
@@ -150,7 +165,7 @@ test('header fits a 320px screen in every language', async ({ page }) => {
   for (const lang of ['mr', 'hi', 'en']) {
     await page.evaluate((l) => localStorage.setItem('jf-lang', JSON.stringify(l)), lang);
     await page.reload();
-    for (const hash of ['#/', '#/shop', '#/events', '#/contact']) {
+    for (const hash of ['#/', '#/shop', '#/egg-plan', '#/events', '#/farmers', '#/contact']) {
       await page.goto(hash);
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       const overflow = await page.evaluate(
@@ -159,4 +174,75 @@ test('header fits a 320px screen in every language', async ({ page }) => {
       expect(overflow, `${lang} ${hash}`).toBeLessThanOrEqual(0);
     }
   }
+});
+
+test("customer can pre-book New Year's Eve and order the same basket again", async ({ page }) => {
+  await page.goto('#/');
+  await expect(page.getByRole('heading', { name: /Pre-book for New Year/ })).toBeVisible();
+  await page.getByRole('link', { name: 'Pre-book now' }).click();
+  const hen = page.locator('article', {
+    has: page.getByRole('heading', { name: 'Gavran desi hen (live)' }),
+  });
+  await hen.getByRole('button', { name: 'Add to basket' }).click();
+  await page.goto('#/checkout');
+  await page.getByLabel('Name').fill('Asha Patil');
+  await page.getByLabel('Mobile number').fill('9876543210');
+  await page.getByLabel('Full address').fill('House 4, Main road, Village');
+  await page.getByLabel('Area').selectOption('kurli');
+  await expect(page.getByRole('option', { name: /pre-booking/ })).toHaveCount(1);
+  await page.getByLabel('Day').selectOption('2026-12-31');
+  await page.getByLabel('Time slot').selectOption('evening');
+  await page.getByRole('button', { name: 'Preview order' }).click();
+  await expect(page.locator('.message-preview pre')).toContainText("Pre-booking: New Year's Eve");
+
+  await page.goto('#/shop');
+  const again = page.getByRole('complementary', { name: 'Order again?' });
+  await expect(again).toContainText('Gavran desi hen (live)');
+  await expectAccessible(page);
+  await again.getByRole('button', { name: 'Add to basket' }).click();
+  await expect(page.getByRole('dialog', { name: 'Your basket' })).toBeVisible();
+});
+
+test('customer can preview a weekly egg plan', async ({ page }) => {
+  await page.goto('#/shop');
+  const eggs = page.locator('article', {
+    has: page.getByRole('heading', { name: 'Gavran desi eggs' }),
+  });
+  await eggs.getByRole('link', { name: 'Start an egg plan' }).click();
+  await expect(page.locator('h1')).toContainText('Fresh desi eggs');
+  await page.getByLabel('Which eggs').selectOption('desi-eggs');
+  await page.getByLabel('Pack', { exact: true }).selectOption('30');
+  await pick(page.getByRole('radio', { name: 'Every week' }));
+  await page.getByLabel('Delivery day').selectOption({ label: 'Sunday' });
+  await page.getByLabel('Time slot').selectOption('morning');
+  const min = await page.getByLabel('Start from').getAttribute('min');
+  await page.getByLabel('Start from').fill(min);
+  await page.getByLabel('Area').selectOption('kurli');
+  await page.getByLabel('Name').fill('Asha Patil');
+  await page.getByLabel('Mobile number').fill('9876543210');
+  await page.getByLabel('Full address').fill('House 4, Main road, Kurli');
+  await expect(page.locator('.plan-estimate strong')).toHaveText('₹360');
+  await page.getByRole('button', { name: 'Preview plan' }).click();
+  await expect(page).toHaveURL(/#\/order/);
+  const message = page.locator('.message-preview pre');
+  await expect(message).toContainText('How often: Every week');
+  await expect(message).toContainText('Per delivery (estimate): ₹360');
+  await expectAccessible(page);
+});
+
+test('farmer can preview a chicks enquiry', async ({ page }) => {
+  await page.goto('#/');
+  await page.getByRole('link', { name: 'See chicks and eggs' }).click();
+  await expect(page.locator('h1')).toHaveText('Start your own poultry flock');
+  await page.getByLabel('Name').fill('Ravi');
+  await page.getByLabel('Mobile number').fill('9876543210');
+  await page.getByLabel('What you need').selectOption('gavran-chicks');
+  await page.getByLabel('Quantity').fill('25');
+  const min = await page.getByLabel('Needed by').getAttribute('min');
+  await page.getByLabel('Needed by').fill(min);
+  await page.getByLabel('Village and taluka').fill('Kurli, Ghatanji');
+  await page.getByRole('button', { name: 'Preview enquiry' }).click();
+  const message = page.locator('.message-preview pre');
+  await expect(message).toContainText('Item: Gavran chicks (day-old)');
+  await expect(message).toContainText('JF-FM-');
 });

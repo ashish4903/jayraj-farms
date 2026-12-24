@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { Check, ShoppingBasket } from 'lucide-react';
+import { Check, Repeat, ShoppingBasket } from 'lucide-react';
 import { useLang } from '../lib/i18n.js';
 import { useStore } from '../lib/store.js';
 import { formatPrice } from '../lib/format.js';
@@ -79,6 +79,11 @@ export default function ProductCard({ product }) {
         <p className="product-card__status" aria-live="polite">
           {inBasket > 0 ? t('inBasket', { count: inBasket }) : ''}
         </p>
+        {product.eggPlan && !soldOut && (
+          <a href="#/egg-plan" className="product-card__plan">
+            <Repeat size={16} aria-hidden="true" /> {t('eggPlanCta')}
+          </a>
+        )}
       </div>
     </article>
   );
