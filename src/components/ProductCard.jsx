@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Check, Repeat, ShoppingBasket } from 'lucide-react';
 import { useLang } from '../lib/i18n.js';
 import { useStore } from '../lib/store.js';
@@ -13,6 +13,9 @@ export default function ProductCard({ product }) {
   const [qty, setQty] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
   const groupId = useId();
+  const timer = useRef(0);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   const variant = product.variants.find((v) => v.id === variantId) || product.variants[0];
   const soldOut = product.stock === 'soldout';
   const inBasket = items
@@ -24,7 +27,8 @@ export default function ProductCard({ product }) {
     dispatch({ type: 'add', productId: product.id, variantId: variant.id, qty });
     setQty(1);
     setJustAdded(true);
-    window.setTimeout(() => setJustAdded(false), 1800);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setJustAdded(false), 1800);
   };
 
   return (
