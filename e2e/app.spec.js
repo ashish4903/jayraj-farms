@@ -10,6 +10,12 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+/** Scrolls a control to the middle of the screen (clear of the sticky basket bar) and checks it. */
+async function pick(locator) {
+  await locator.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await locator.check();
+}
+
 async function expectAccessible(page) {
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
@@ -49,14 +55,14 @@ test('customer can order from shop to WhatsApp preview', async ({ page, isMobile
   const hen = page.locator('article', {
     has: page.getByRole('heading', { name: 'Gavran desi hen (live)' }),
   });
-  await hen.getByRole('radio', { name: '1.5 to 2 kg' }).check();
+  await pick(hen.getByRole('radio', { name: '1.5 to 2 kg' }));
   await hen.getByRole('button', { name: 'Add to basket' }).click();
   await expect(hen.getByText('1 in basket')).toBeVisible();
 
   const eggs = page.locator('article', {
     has: page.getByRole('heading', { name: 'Gavran desi eggs' }),
   });
-  await eggs.getByRole('radio', { name: '1 tray (30 eggs)' }).check();
+  await pick(eggs.getByRole('radio', { name: '1 tray (30 eggs)' }));
   await eggs.getByRole('button', { name: 'Increase' }).click();
   await eggs.getByRole('button', { name: 'Add to basket' }).click();
 

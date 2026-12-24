@@ -1277,3 +1277,10 @@ a.social__item:hover {
     max-width: 5rem;
   }
 }
+
+/* Keep focused or scrolled-to controls clear of the sticky basket bar on phones. */
+@media (max-width: 760px) {
+  html {
+    scroll-padding-bottom: 6rem;
+  }
+}
