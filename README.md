@@ -80,7 +80,7 @@ e2e/             Playwright tests
 
 ## Deployment
 
-The site is hosted on [Vercel](https://vercel.com), connected to this repository:
+The site is hosted on [Vercel](https://vercel.com) at https://jayraj-farms.vercel.app, connected to this repository:
 
 - every merge to `main` deploys the live site
 - every pull request gets its own preview link

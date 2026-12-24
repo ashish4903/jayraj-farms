@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The site is now hosted on Vercel at https://jayraj-farms.vercel.app; the GitHub Pages
+  deployment has been removed.
+
 ### Added
 
 - Hindi, with a language menu for Marathi, Hindi and English across the site, content and
