@@ -25,10 +25,13 @@ redeploys automatically after the change is merged into `main`.
 | File              | What it holds                                                                                                        |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `business.json`   | Name, owner, WhatsApp/phone, address, hours, delivery slots, lead time, Facebook and Instagram page links (`social`) |
-| `products.json`   | Products, sizes and prices, stock (`available`, `limited`, `soldout`)                                                |
+| `products.json`   | Products, sizes and prices, stock (`available`, `limited`, `soldout`); `eggPlan: true` offers it in the egg plan     |
 | `areas.json`      | Delivery areas with delivery fee and minimum order                                                                   |
 | `categories.json` | Shop categories                                                                                                      |
 | `faq.json`        | Questions and answers on the Help page                                                                               |
+| `festivals.json`  | Festivals open for pre-booking: `date` and `bookBy` (`YYYY-MM-DD`); entries with an empty date are hidden            |
+| `notices.json`    | Short notices shown under the header between `from` and `to`, with an optional link                                  |
+| `chicks.json`     | Chicks and hatching eggs listed on the For farmers page (prices are given on enquiry)                                |
 
 Every text has a Marathi (`mr`), Hindi (`hi`) and English (`en`) version. Prices are whole rupees.
 The tests check these files, so a typo such as a missing translation or a zero price
@@ -45,6 +48,12 @@ is caught before it reaches the website.
 The farm's contact details, delivery areas and slots are already filled in. To go live,
 confirm the real prices in `products.json`, add the FSSAI number to `business.json` when
 available, then set `"placeholder": false`.
+
+Before going live, also check with the farm:
+
+- the dates for Gatari Amavasya and Dussehra in `festivals.json` (left empty until confirmed)
+- that the chicks and hatching eggs in `chicks.json` are really sold, and remove any that are not
+- that the notices in `notices.json` are still current
 
 Delivery slots have a `start` and `end` hour (24-hour clock). A slot can be booked for
 the same day only if it starts at least `leadHours` from the time of ordering.

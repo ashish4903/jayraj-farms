@@ -13,6 +13,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Weekly egg plan page: customers choose eggs, pack, frequency, day and slot and send the
+  plan to WhatsApp for the farm to confirm.
+- Festival pre-booking: upcoming festivals appear on the Home page and their dates can be
+  chosen at checkout beyond the usual booking window.
+- Dismissible seasonal notice bar under the header.
+- "Order again" card on Home and Shop that refills the basket from the last order.
+- For farmers page listing chicks and hatching eggs, with an enquiry form.
 - Hindi, with a language menu for Marathi, Hindi and English across the site, content and
   WhatsApp messages.
 - Vercel hosting configuration with security and caching headers.

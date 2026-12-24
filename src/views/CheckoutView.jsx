@@ -2,10 +2,12 @@ import { useMemo, useRef, useState } from 'react';
 import { AlertCircle, Lock, MessageCircle, Pencil, ShoppingBasket } from 'lucide-react';
 import { useLang } from '../lib/i18n.js';
 import { useStore } from '../lib/store.js';
-import { areas, business } from '../lib/content.js';
+import { areas, business, festivals } from '../lib/content.js';
 import { formatDate, formatPrice } from '../lib/format.js';
 import { bookableDates, slotsFor, toISODate } from '../lib/delivery.js';
 import { summarize } from '../lib/pricing.js';
+import { upcomingFestivals } from '../lib/calendar.js';
+import { saveReorder } from '../lib/reorder.js';
 import { validateCustomer } from '../lib/validate.js';
 import { buildOrderMessage, makeOrderId, whatsappUrl } from '../lib/whatsapp.js';
 import { readJSON, remove, writeJSON } from '../lib/storage.js';
@@ -61,6 +63,12 @@ export default function CheckoutView({ now: nowProp }) {
     () => bookableDates(now, business.slots, business.leadHours, business.bookingDays),
     [now],
   );
+  // Festival dates beyond the normal booking window can be pre-booked.
+  const prebook = useMemo(
+    () => upcomingFestivals(festivals, now).filter((f) => !dates.includes(f.date)),
+    [now, dates],
+  );
+  const allDates = useMemo(() => [...dates, ...prebook.map((f) => f.date)], [dates, prebook]);
   const [form, setForm] = useState(() => initialForm(dates));
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
@@ -109,7 +117,7 @@ export default function CheckoutView({ now: nowProp }) {
     setSubmitted(true);
     const found = validateCustomer(form, {
       areaIds: areas.map((a) => a.id),
-      dates,
+      dates: allDates,
       slotIds: slots.map((s) => s.id),
     });
     setErrors(found);
@@ -122,6 +130,7 @@ export default function CheckoutView({ now: nowProp }) {
     if (summary.belowMin || hasSoldOut) return;
 
     const slot = slots.find((s) => s.id === form.slot);
+    const festival = prebook.find((f) => f.date === form.date);
     const orderId = makeOrderId(now);
     const message = buildOrderMessage({
       lang,
@@ -131,6 +140,7 @@ export default function CheckoutView({ now: nowProp }) {
       customer: form,
       area,
       slot,
+      festival,
     });
     const url = whatsappUrl(business.whatsapp, message);
     writeJSON(LAST_ORDER_KEY, { id: orderId, message, url, total: summary.total, lang });
@@ -140,6 +150,7 @@ export default function CheckoutView({ now: nowProp }) {
     } else {
       remove(CUSTOMER_KEY);
     }
+    saveReorder(lines);
     dispatch({ type: 'clear' });
     if (!business.placeholder) window.open(url, '_blank', 'noopener');
     navigate('/order');
@@ -243,6 +254,11 @@ export default function CheckoutView({ now: nowProp }) {
                       <option key={d} value={d}>
                         {d === today ? `${t('today')}, ` : ''}
                         {formatDate(d, lang)}
+                      </option>
+                    ))}
+                    {prebook.map((f) => (
+                      <option key={f.id} value={f.date}>
+                        {formatDate(f.date, lang)} · {t('prebookOption', { name: pick(f.name) })}
                       </option>
                     ))}
                   </select>

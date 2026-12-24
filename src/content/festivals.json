@@ -1,0 +1,39 @@
+[
+  {
+    "id": "new-year-eve",
+    "date": "2026-12-31",
+    "bookBy": "2026-12-30",
+    "name": {
+      "mr": "थर्टी फर्स्ट (३१ डिसेंबर)",
+      "hi": "थर्टी फ़र्स्ट (31 दिसंबर)",
+      "en": "New Year's Eve (31 December)"
+    },
+    "note": {
+      "mr": "पार्टीसाठी गावरान आणि कडकनाथ आधीच बुक करा. मर्यादित साठा.",
+      "hi": "पार्टी के लिए देसी और कड़कनाथ पहले से बुक करें। सीमित स्टॉक।",
+      "en": "Book gavran and Kadaknath ahead for your party. Limited stock."
+    }
+  },
+  {
+    "id": "gatari",
+    "date": "",
+    "bookBy": "",
+    "name": { "mr": "गटारी अमावस्या", "hi": "गटारी अमावस्या", "en": "Gatari Amavasya" },
+    "note": {
+      "mr": "गटारीसाठी आधीच बुकिंग करा, त्या दिवशी मोठी मागणी असते.",
+      "hi": "गटारी के लिए पहले से बुकिंग करें, उस दिन माँग बहुत ज़्यादा होती है।",
+      "en": "Book ahead for Gatari; demand is very high on the day."
+    }
+  },
+  {
+    "id": "dussehra",
+    "date": "",
+    "bookBy": "",
+    "name": { "mr": "दसरा", "hi": "दशहरा", "en": "Dussehra" },
+    "note": {
+      "mr": "दसऱ्याच्या जेवणासाठी आधीच बुक करा.",
+      "hi": "दशहरे के खाने के लिए पहले से बुक करें।",
+      "en": "Book ahead for your Dussehra meal."
+    }
+  }
+]

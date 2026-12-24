@@ -19,6 +19,7 @@ const LABELS = {
     notes: 'टीप',
     cash: 'डिलिव्हरीवेळी रोख',
     upi: 'डिलिव्हरीवेळी UPI',
+    prebook: 'आगाऊ बुकिंग',
   },
   hi: {
     greeting: 'नमस्ते! मुझे यह ऑर्डर देना है:',
@@ -38,6 +39,7 @@ const LABELS = {
     notes: 'नोट',
     cash: 'डिलीवरी पर नकद',
     upi: 'डिलीवरी पर UPI',
+    prebook: 'पहले से बुकिंग',
   },
   en: {
     greeting: 'Hello! I would like to place this order:',
@@ -57,6 +59,7 @@ const LABELS = {
     notes: 'Notes',
     cash: 'Cash on delivery',
     upi: 'UPI on delivery',
+    prebook: 'Pre-booking',
   },
 };
 
@@ -69,7 +72,16 @@ export function makeOrderId(now = new Date(), random = Math.random, prefix = 'JF
   return `${prefix}-${ymd}-${suffix}`;
 }
 
-export function buildOrderMessage({ lang, orderId, lines, summary, customer, area, slot }) {
+export function buildOrderMessage({
+  lang,
+  orderId,
+  lines,
+  summary,
+  customer,
+  area,
+  slot,
+  festival,
+}) {
   const L = LABELS[lang] || LABELS.en;
   const price = (n) => formatPrice(n, lang);
   const out = [L.greeting, '', `*${L.order} ${orderId}*`, '', `*${L.items}*`];
@@ -92,6 +104,7 @@ export function buildOrderMessage({ lang, orderId, lines, summary, customer, are
   out.push(
     `${L.area}: ${area.name[lang]}`,
     `${L.when}: ${formatDate(customer.date, lang)}, ${slot.label[lang]}`,
+    ...(festival ? [`${L.prebook}: ${festival.name[lang]}`] : []),
     `${L.payment}: ${L[customer.payment] || L.cash}`,
   );
   if (customer.notes?.trim()) out.push(`${L.notes}: ${customer.notes.trim()}`);

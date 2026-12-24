@@ -1,0 +1,50 @@
+[
+  {
+    "id": "gavran-chicks",
+    "name": {
+      "mr": "गावरान पिल्ले (एक दिवसाची)",
+      "hi": "देसी चूज़े (एक दिन के)",
+      "en": "Gavran chicks (day-old)"
+    },
+    "desc": {
+      "mr": "आमच्या गावरान कोंबड्यांच्या अंड्यांतून उबवलेली पिल्ले.",
+      "hi": "हमारी देसी मुर्गियों के अंडों से निकले चूज़े।",
+      "en": "Hatched from our own gavran hens' eggs."
+    }
+  },
+  {
+    "id": "kadaknath-chicks",
+    "name": {
+      "mr": "कडकनाथ पिल्ले (एक दिवसाची)",
+      "hi": "कड़कनाथ चूज़े (एक दिन के)",
+      "en": "Kadaknath chicks (day-old)"
+    },
+    "desc": {
+      "mr": "कडकनाथ पालन सुरू करण्यासाठी.",
+      "hi": "कड़कनाथ पालन शुरू करने के लिए।",
+      "en": "To start your own Kadaknath flock."
+    }
+  },
+  {
+    "id": "kadaknath-grown",
+    "name": {
+      "mr": "कडकनाथ पिल्ले (एक महिन्याची)",
+      "hi": "कड़कनाथ चूज़े (एक महीने के)",
+      "en": "Kadaknath chicks (1 month old)"
+    },
+    "desc": {
+      "mr": "थोडी मोठी, सांभाळायला सोपी पिल्ले.",
+      "hi": "थोड़े बड़े, सँभालने में आसान चूज़े।",
+      "en": "A little older and easier to raise."
+    }
+  },
+  {
+    "id": "hatching-eggs",
+    "name": { "mr": "उबवणीची अंडी", "hi": "सेने वाले अंडे", "en": "Hatching eggs" },
+    "desc": {
+      "mr": "गावरान किंवा कडकनाथ, उबवणीसाठी निवडलेली अंडी.",
+      "hi": "देसी या कड़कनाथ, सेने के लिए चुने गए अंडे।",
+      "en": "Gavran or Kadaknath eggs selected for hatching."
+    }
+  }
+]

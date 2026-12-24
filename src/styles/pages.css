@@ -936,3 +936,312 @@ a.contact-card:hover {
   font-weight: 700;
   color: var(--green-900);
 }
+
+/* ---------- Notice bar ---------- */
+.notice-bar {
+  background: var(--yolk-100);
+  border-bottom: 1px solid #e8c77c;
+  color: var(--ink);
+}
+
+.notice-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.5rem;
+}
+
+.notice-bar__icon {
+  flex: none;
+  color: var(--terracotta);
+}
+
+.notice-bar__text {
+  flex: 1;
+  margin: 0;
+  font-weight: 600;
+}
+
+.notice-bar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.notice-bar__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.notice-bar__close:hover {
+  background: rgb(0 0 0 / 6%);
+}
+
+/* ---------- Festival pre-booking band ---------- */
+.prebook {
+  background: linear-gradient(120deg, var(--plum), #4d3d5c);
+  color: #f1ecf6;
+  padding-block: 1.75rem;
+}
+
+.prebook__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.75rem;
+}
+
+.prebook__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 12%);
+  color: var(--yolk);
+}
+
+.prebook__body {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+
+.prebook__body h2 {
+  margin: 0 0 0.25rem;
+  color: #fff;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+
+.prebook__body p {
+  margin: 0;
+}
+
+.prebook .kicker {
+  margin: 0;
+  color: var(--yolk);
+}
+
+/* ---------- Order again ---------- */
+.order-again {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  margin-bottom: 2rem;
+  padding: 1.1rem 1.4rem;
+  border-radius: var(--radius);
+  background: var(--green-100);
+  border: 2px solid #c6dcbc;
+}
+
+.order-again__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--green-700);
+}
+
+.order-again__body {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.order-again__title {
+  margin: 0 0 0.15rem;
+  font-size: 1.25rem;
+}
+
+.order-again__body p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.order-again__skipped {
+  margin-top: 0.25rem !important;
+  font-size: 0.92rem;
+}
+
+/* ---------- More from our farm ---------- */
+.more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 760px) {
+  .more-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.more-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.75rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  border-top: 5px solid var(--cat-eggs);
+}
+
+.more-card--farmers {
+  border-top-color: var(--green-700);
+}
+
+.more-card p {
+  flex: 1;
+  color: var(--ink-2);
+}
+
+.more-card__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1rem;
+  border-radius: 16px;
+  background: var(--yolk-100);
+  color: var(--cat-eggs);
+}
+
+.more-card--farmers .more-card__icon {
+  background: var(--green-100);
+  color: var(--green-700);
+}
+
+/* ---------- Egg plan ---------- */
+.plan-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.plan-points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--yolk-100);
+  font-weight: 700;
+}
+
+.plan-points svg {
+  color: var(--cat-eggs);
+}
+
+.plan-art {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.plan-art__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 340px;
+  object-fit: cover;
+}
+
+.plan-form {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.plan-estimate {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 1rem;
+  align-items: baseline;
+  margin: 0.5rem 0 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--cream-2);
+}
+
+.plan-estimate span {
+  font-weight: 700;
+}
+
+.plan-estimate strong {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--green-900);
+}
+
+.plan-estimate small {
+  grid-column: 1 / -1;
+  color: var(--ink-2);
+}
+
+/* ---------- Farmers ---------- */
+.chick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+  margin-bottom: 3.5rem;
+}
+
+.chick-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  border-top: 5px solid var(--green-700);
+}
+
+.chick-card h3 {
+  font-size: 1.15rem;
+}
+
+.chick-card p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.chick-card__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 0.9rem;
+  border-radius: 14px;
+  background: var(--green-100);
+  color: var(--green-700);
+}
+
+.chick-card .chick-card__price {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  font-weight: 700;
+  color: var(--green-900);
+}
+
+.product-card__plan {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}

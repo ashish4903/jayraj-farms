@@ -342,4 +342,101 @@ describe('App', () => {
     expect(screen.getAllByText(/12345678901234/)).toHaveLength(2);
     business.fssai = '';
   });
+
+  it('shows the seasonal notice until it is dismissed', async () => {
+    const user = setup();
+    const notice = screen.getByRole('region', { name: 'Notice' });
+    expect(notice).toHaveTextContent("New Year's Eve booking is open!");
+    await user.click(within(notice).getByRole('button', { name: 'Dismiss notice' }));
+    expect(screen.queryByRole('region', { name: 'Notice' })).not.toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem('jf-notices-dismissed'))).toEqual(['new-year-2026']);
+  });
+
+  it('offers festival pre-booking on Home and at checkout', async () => {
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+    const user = setup();
+    expect(
+      screen.getByRole('heading', { name: /Pre-book for New Year's Eve/ }),
+    ).toBeInTheDocument();
+    await addFirstHen(user);
+    go('#/checkout');
+    await fillCheckout(user);
+    const option = screen.getByRole('option', { name: /New Year's Eve .*\(pre-booking\)/ });
+    await user.selectOptions(screen.getByLabelText('Day'), option);
+    await user.selectOptions(screen.getByLabelText('Time slot'), 'morning');
+    await user.click(screen.getByRole('button', { name: 'Preview order' }));
+    expect(screen.getByText(/Hello! I would like to place this order/)).toHaveTextContent(
+      "Pre-booking: New Year's Eve",
+    );
+    open.mockRestore();
+  });
+
+  it('refills the basket from the last order', async () => {
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+    const user = setup();
+    expect(screen.queryByRole('heading', { name: 'Order again?' })).not.toBeInTheDocument();
+    await addFirstHen(user);
+    go('#/checkout');
+    await fillCheckout(user);
+    await user.click(screen.getByRole('button', { name: 'Preview order' }));
+    go('#/');
+    const card = screen.getByRole('heading', { name: 'Order again?' }).closest('aside');
+    expect(card).toHaveTextContent('Gavran desi hen (live) (1.5 to 2 kg) × 2');
+    await user.click(within(card).getByRole('button', { name: 'Add to basket' }));
+    expect(screen.getByRole('button', { name: 'Basket, 2 items' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Order again?' })).not.toBeInTheDocument();
+    open.mockRestore();
+  });
+
+  it('validates and previews a weekly egg plan', async () => {
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+    const user = setup('#/egg-plan');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Fresh desi eggs');
+    await user.click(screen.getByRole('button', { name: 'Preview plan' }));
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByLabelText('Delivery day')).toHaveFocus();
+    await user.selectOptions(screen.getByLabelText('Which eggs'), 'desi-eggs');
+    await user.selectOptions(screen.getByLabelText('Pack'), '30');
+    await user.clear(screen.getByLabelText('Packs per delivery'));
+    await user.type(screen.getByLabelText('Packs per delivery'), '2');
+    await user.click(screen.getByRole('radio', { name: 'Every two weeks' }));
+    await user.selectOptions(screen.getByLabelText('Delivery day'), 'Sunday');
+    await user.selectOptions(screen.getByLabelText('Time slot'), 'morning');
+    await user.type(screen.getByLabelText('Start from'), '2026-12-27');
+    await user.selectOptions(screen.getByLabelText('Area'), 'ghatanji');
+    await user.type(screen.getByLabelText('Name'), 'Asha Patil');
+    await user.type(screen.getByLabelText('Mobile number'), '9876543210');
+    await user.type(screen.getByLabelText('Full address'), 'House 4, Main road, Ghatanji');
+    await user.click(screen.getByRole('button', { name: 'Preview plan' }));
+    expect(open).not.toHaveBeenCalled();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Your egg plan is ready');
+    expect(screen.getByText(/Reference JF-EP-/)).toBeInTheDocument();
+    const message = screen.getByText(/I would like to start an egg plan/);
+    expect(message).toHaveTextContent('How often: Every two weeks');
+    expect(message).toHaveTextContent('Day: Sunday');
+    expect(message).toHaveTextContent('To be confirmed by the farm');
+    open.mockRestore();
+  });
+
+  it('sends a farmers enquiry for chicks when live', async () => {
+    business.placeholder = false;
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+    const user = setup('#/farmers');
+    expect(screen.getAllByText('Price on enquiry').length).toBeGreaterThan(0);
+    await user.click(screen.getByRole('button', { name: 'Send enquiry on WhatsApp' }));
+    expect(screen.getByLabelText('Name')).toHaveFocus();
+    await user.type(screen.getByLabelText('Name'), 'Ravi');
+    await user.type(screen.getByLabelText('Mobile number'), '9876543210');
+    await user.selectOptions(screen.getByLabelText('What you need'), 'kadaknath-chicks');
+    await user.type(screen.getByLabelText('Quantity'), '50');
+    await user.type(screen.getByLabelText('Needed by'), '2027-01-15');
+    await user.type(screen.getByLabelText('Village and taluka'), 'Kurli, Ghatanji');
+    await user.click(screen.getByRole('button', { name: 'Send enquiry on WhatsApp' }));
+    const url = decodeURIComponent(open.mock.calls[0][0]);
+    expect(url).toContain('Item: Kadaknath chicks (day-old)');
+    expect(url).toContain('Quantity: 50');
+    expect(url).toMatch(/JF-FM-/);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Your enquiry is ready');
+    open.mockRestore();
+  });
 });

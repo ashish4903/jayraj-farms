@@ -145,7 +145,8 @@
         },
         "price": 280
       }
-    ]
+    ],
+    "eggPlan": true
   },
   {
     "id": "desi-eggs",
@@ -182,7 +183,8 @@
         },
         "price": 360
       }
-    ]
+    ],
+    "eggPlan": true
   },
   {
     "id": "desi-chicken-cut",

@@ -8,9 +8,9 @@ import { LogoMark } from './Art.jsx';
 const NAV = [
   ['/', 'navHome'],
   ['/shop', 'navShop'],
+  ['/egg-plan', 'navEggPlan'],
   ['/events', 'navEvents'],
   ['/about', 'navAbout'],
-  ['/help', 'navHelp'],
   ['/contact', 'navContact'],
 ];
 
