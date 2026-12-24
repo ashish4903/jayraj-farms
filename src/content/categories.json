@@ -2,25 +2,57 @@
   {
     "id": "live",
     "art": "hen",
-    "name": { "mr": "जिवंत गावरान पक्षी", "en": "Live desi birds" },
-    "blurb": { "mr": "कोंबडी आणि कोंबडा, वजनानुसार", "en": "Hens and roosters, by weight" }
+    "name": {
+      "mr": "जिवंत गावरान पक्षी",
+      "en": "Live desi birds",
+      "hi": "ज़िंदा देसी पक्षी"
+    },
+    "blurb": {
+      "mr": "कोंबडी आणि कोंबडा, वजनानुसार",
+      "en": "Hens and roosters, by weight",
+      "hi": "मुर्गी और मुर्गा, वज़न के अनुसार"
+    }
   },
   {
     "id": "kadaknath",
     "art": "kadaknath",
-    "name": { "mr": "कडकनाथ", "en": "Kadaknath" },
-    "blurb": { "mr": "जिवंत पक्षी आणि अंडी", "en": "Live birds and eggs" }
+    "name": {
+      "mr": "कडकनाथ",
+      "en": "Kadaknath",
+      "hi": "कड़कनाथ"
+    },
+    "blurb": {
+      "mr": "जिवंत पक्षी आणि अंडी",
+      "en": "Live birds and eggs",
+      "hi": "ज़िंदा पक्षी और अंडे"
+    }
   },
   {
     "id": "eggs",
     "art": "eggs",
-    "name": { "mr": "गावरान अंडी", "en": "Desi eggs" },
-    "blurb": { "mr": "डझन किंवा ट्रे", "en": "By the dozen or tray" }
+    "name": {
+      "mr": "गावरान अंडी",
+      "en": "Desi eggs",
+      "hi": "देसी अंडे"
+    },
+    "blurb": {
+      "mr": "डझन किंवा ट्रे",
+      "en": "By the dozen or tray",
+      "hi": "दर्जन या ट्रे में"
+    }
   },
   {
     "id": "cleaned",
     "art": "cleaned",
-    "name": { "mr": "साफ केलेले चिकन", "en": "Cleaned chicken" },
-    "blurb": { "mr": "ऑर्डरनंतर ताजे कापलेले", "en": "Cut fresh after you order" }
+    "name": {
+      "mr": "साफ केलेले चिकन",
+      "en": "Cleaned chicken",
+      "hi": "साफ़ किया चिकन"
+    },
+    "blurb": {
+      "mr": "ऑर्डरनंतर ताजे कापलेले",
+      "en": "Cut fresh after you order",
+      "hi": "ऑर्डर के बाद ताज़ा काटा गया"
+    }
   }
 ]

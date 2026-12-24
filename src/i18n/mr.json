@@ -7,8 +7,6 @@
   "navContact": "संपर्क",
   "menu": "मेनू",
   "closeMenu": "मेनू बंद करा",
-  "langSwitch": "English",
-  "langSwitchLabel": "Switch to English",
   "cart": "बास्केट",
   "cartCount": "बास्केट, {count} वस्तू",
   "previewBanner": "ही पूर्वावलोकन आवृत्ती आहे. ऑनलाइन ऑर्डर लवकरच सुरू होईल. किमती नमुना आहेत.",
@@ -206,5 +204,6 @@
   "seeEvents": "कार्यक्रम सेवा पाहा",
   "followUs": "आम्हाला फॉलो करा",
   "comingSoon": "लवकरच",
-  "onSocial": "{network} वर {name}"
+  "onSocial": "{network} वर {name}",
+  "language": "भाषा"
 }

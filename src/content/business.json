@@ -2,21 +2,25 @@
   "placeholder": true,
   "name": {
     "mr": "जयराज फार्म्स",
-    "en": "JayrajFarms"
+    "en": "JayrajFarms",
+    "hi": "जयराज फ़ार्म्स"
   },
   "owner": {
     "mr": "शुभम खोडे",
-    "en": "Shubham Khode"
+    "en": "Shubham Khode",
+    "hi": "शुभम खोडे"
   },
   "tagline": {
     "mr": "शेतातून थेट तुमच्या दारी",
-    "en": "From our farm straight to your door"
+    "en": "From our farm straight to your door",
+    "hi": "फ़ार्म से सीधे आपके दरवाज़े तक"
   },
   "whatsapp": "919689961968",
   "phone": "+91 96899 61968",
   "address": {
     "mr": "मु. पो. कुर्ली, ता. घाटंजी, जि. यवतमाळ, महाराष्ट्र ४४५३०६",
-    "en": "At Post Kurli, Tq. Ghatanji, Dist. Yavatmal, Maharashtra 445306"
+    "en": "At Post Kurli, Tq. Ghatanji, Dist. Yavatmal, Maharashtra 445306",
+    "hi": "मु. पो. कुर्ली, तह. घाटंजी, ज़ि. यवतमाल, महाराष्ट्र 445306"
   },
   "locality": "Kurli",
   "region": "Maharashtra",
@@ -24,7 +28,8 @@
   "mapsQuery": "Kurli, Ghatanji, Yavatmal",
   "hours": {
     "mr": "रोज सकाळी ६ ते रात्री १२",
-    "en": "Every day, 6 am to 12 midnight"
+    "en": "Every day, 6 am to 12 midnight",
+    "hi": "रोज़ सुबह 6 से रात 12 बजे तक"
   },
   "leadHours": 2,
   "slots": [
@@ -34,7 +39,8 @@
       "end": 11,
       "label": {
         "mr": "सकाळी ७ ते ११",
-        "en": "7 to 11 am"
+        "en": "7 to 11 am",
+        "hi": "सुबह 7 से 11"
       }
     },
     {
@@ -43,7 +49,8 @@
       "end": 15,
       "label": {
         "mr": "सकाळी ११ ते दुपारी ३",
-        "en": "11 am to 3 pm"
+        "en": "11 am to 3 pm",
+        "hi": "सुबह 11 से दोपहर 3"
       }
     },
     {
@@ -52,7 +59,8 @@
       "end": 19,
       "label": {
         "mr": "दुपारी ३ ते संध्याकाळी ७",
-        "en": "3 to 7 pm"
+        "en": "3 to 7 pm",
+        "hi": "दोपहर 3 से शाम 7"
       }
     },
     {
@@ -61,7 +69,8 @@
       "end": 23.5,
       "label": {
         "mr": "संध्याकाळी ७ ते रात्री ११:३०",
-        "en": "7 to 11:30 pm"
+        "en": "7 to 11:30 pm",
+        "hi": "शाम 7 से रात 11:30"
       }
     }
   ],

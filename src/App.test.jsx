@@ -59,13 +59,29 @@ describe('App', () => {
     const user = setup();
     expect(document.documentElement.lang).toBe('mr');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('शेतातून थेट तुमच्या दारी');
-    await user.click(screen.getByRole('button', { name: 'Switch to English' }));
+    await user.selectOptions(screen.getByRole('combobox', { name: 'भाषा' }), 'en');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'From our farm straight to your door',
     );
     expect(document.documentElement.lang).toBe('en');
     expect(localStorage.getItem('jf-lang')).toBe('"en"');
     expect(document.title).toContain('JayrajFarms');
+  });
+
+  it('switches to Hindi across interface and content', async () => {
+    const user = setup('#/shop');
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Language' }), 'hi');
+    expect(document.documentElement.lang).toBe('hi');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('दुकान');
+    expect(screen.getByRole('heading', { name: 'देसी मुर्गी (ज़िंदा)' })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /टोकरी में डालें/ }).length).toBeGreaterThan(0);
+    expect(localStorage.getItem('jf-lang')).toBe('"hi"');
+  });
+
+  it('falls back to Marathi for an unknown saved language', () => {
+    localStorage.setItem('jf-lang', '"fr"');
+    setup();
+    expect(document.documentElement.lang).toBe('mr');
   });
 
   it('shows the preview banner while business details are placeholders', () => {

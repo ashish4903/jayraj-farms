@@ -2,28 +2,43 @@
   {
     "id": "bulk-live",
     "icon": "bird",
-    "name": { "mr": "जिवंत पक्षी, मोठ्या प्रमाणात", "en": "Live birds in bulk" },
+    "name": {
+      "mr": "जिवंत पक्षी, मोठ्या प्रमाणात",
+      "en": "Live birds in bulk",
+      "hi": "ज़िंदा पक्षी, बड़ी मात्रा में"
+    },
     "desc": {
       "mr": "कार्यक्रमासाठी हवे तितके गावरान कोंबडी, कोंबडे किंवा कडकनाथ, थेट शेतातून.",
-      "en": "Any number of desi hens, roosters or Kadaknath for your function, straight from the farm."
+      "en": "Any number of desi hens, roosters or Kadaknath for your function, straight from the farm.",
+      "hi": "कार्यक्रम के लिए जितनी चाहिए उतनी देसी मुर्गियाँ, मुर्गे या कड़कनाथ, सीधे फ़ार्म से।"
     }
   },
   {
     "id": "bulk-cleaned",
     "icon": "knife",
-    "name": { "mr": "साफ केलेले चिकन, मोठ्या प्रमाणात", "en": "Cleaned chicken in bulk" },
+    "name": {
+      "mr": "साफ केलेले चिकन, मोठ्या प्रमाणात",
+      "en": "Cleaned chicken in bulk",
+      "hi": "साफ़ किया चिकन, बड़ी मात्रा में"
+    },
     "desc": {
       "mr": "कार्यक्रमाच्या दिवशीच स्वच्छ कापून, तुमच्या ठिकाणी पोहोचवतो.",
-      "en": "Cleaned and cut on the day of your event and delivered to your venue."
+      "en": "Cleaned and cut on the day of your event and delivered to your venue.",
+      "hi": "कार्यक्रम के दिन ही साफ़ करके काटा और आपके स्थल तक पहुँचाया जाता है।"
     }
   },
   {
     "id": "cooking",
     "icon": "pot",
-    "name": { "mr": "स्वयंपाक सेवा (तयार रस्सा)", "en": "Cooking service (ready curry)" },
+    "name": {
+      "mr": "स्वयंपाक सेवा (तयार रस्सा)",
+      "en": "Cooking service (ready curry)",
+      "hi": "खाना पकाने की सेवा (तैयार करी)"
+    },
     "desc": {
       "mr": "चिकन, मसाले आणि सर्व साहित्य आमचे. आम्ही गावरान रस्सा बनवून गरमागरम, वाढायला तयार पोहोचवतो.",
-      "en": "We bring the chicken, spices and every ingredient, cook gavran curry and deliver it hot and ready to serve."
+      "en": "We bring the chicken, spices and every ingredient, cook gavran curry and deliver it hot and ready to serve.",
+      "hi": "चिकन, मसाले और सारी सामग्री हमारी। हम देसी करी बनाकर गरमागरम, परोसने के लिए तैयार पहुँचाते हैं।"
     }
   }
 ]

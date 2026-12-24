@@ -7,7 +7,7 @@ import services from '../content/services.json';
 
 export { business, products, categories, areas, faq, services };
 
-const LANGS = ['mr', 'en'];
+const LANGS = ['mr', 'hi', 'en'];
 const STOCK = ['available', 'limited', 'soldout'];
 
 function bilingual(value, where, problems) {

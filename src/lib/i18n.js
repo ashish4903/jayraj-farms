@@ -1,8 +1,15 @@
 import { createContext, useContext } from 'react';
 import mr from '../i18n/mr.json';
 import en from '../i18n/en.json';
+import hi from '../i18n/hi.json';
 
-export const STRINGS = { mr, en };
+export const STRINGS = { mr, hi, en };
+export const LANGUAGES = [
+  { code: 'mr', label: 'मराठी' },
+  { code: 'hi', label: 'हिन्दी' },
+  { code: 'en', label: 'English' },
+];
+export const LANG_CODES = LANGUAGES.map((l) => l.code);
 export const LANG_KEY = 'jf-lang';
 export const LangContext = createContext({ lang: 'mr', setLang: () => {} });
 

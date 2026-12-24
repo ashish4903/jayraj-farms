@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Menu, ShoppingBasket, X } from 'lucide-react';
-import { useLang } from '../lib/i18n.js';
+import { Languages, Menu, ShoppingBasket, X } from 'lucide-react';
+import { LANGUAGES, useLang } from '../lib/i18n.js';
 import { useStore } from '../lib/store.js';
 import { business } from '../lib/content.js';
 import { LogoMark } from './Art.jsx';
@@ -56,18 +56,17 @@ export default function Header({ path }) {
           </ul>
         </nav>
         <div className="site-header__actions">
-          <button
-            type="button"
-            className="lang-btn"
-            onClick={() => setLang(lang === 'mr' ? 'en' : 'mr')}
-            aria-label={t('langSwitchLabel')}
-            lang={lang === 'mr' ? 'en' : 'mr'}
-          >
-            <span className="lang-btn__long">{t('langSwitch')}</span>
-            <span className="lang-btn__short" aria-hidden="true">
-              {lang === 'mr' ? 'EN' : 'म'}
-            </span>
-          </button>
+          <label className="lang-select">
+            <Languages size={18} aria-hidden="true" className="lang-select__icon" />
+            <span className="sr-only">{t('language')}</span>
+            <select value={lang} onChange={(e) => setLang(e.target.value)}>
+              {LANGUAGES.map((l) => (
+                <option key={l.code} value={l.code} lang={l.code}>
+                  {l.label}
+                </option>
+              ))}
+            </select>
+          </label>
           <button
             type="button"
             className="cart-btn"
