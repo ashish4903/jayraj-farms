@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Hindi, with a language menu for Marathi, Hindi and English across the site, content and
+  WhatsApp messages.
 - Vercel hosting configuration with security and caching headers.
 - "Follow us" Facebook and Instagram links in the footer and on the Contact page, shown as
   "coming soon" until the page links are added to `business.json`.

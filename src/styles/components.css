@@ -191,20 +191,6 @@
   gap: 0.5rem;
 }
 
-.lang-btn {
-  min-height: 40px;
-  padding: 0.3rem 0.9rem;
-  border-radius: 999px;
-  border: 2px solid var(--line);
-  background: var(--paper);
-  font-weight: 700;
-  color: var(--green-900);
-}
-
-.lang-btn:hover {
-  border-color: var(--green-700);
-}
-
 .cart-btn {
   position: relative;
   display: inline-flex;
@@ -313,10 +299,6 @@
 
   .cart-btn {
     padding: 0.3rem 0.8rem;
-  }
-
-  .lang-btn {
-    padding: 0.3rem 0.7rem;
   }
 }
 
@@ -1169,11 +1151,6 @@
     height: 32px;
   }
 
-  .lang-btn {
-    padding: 0.25rem 0.55rem;
-    font-size: 0.9rem;
-  }
-
   .cart-btn {
     padding: 0.3rem 0.65rem;
   }
@@ -1184,19 +1161,7 @@
   }
 }
 
-.lang-btn__short {
-  display: none;
-}
-
 @media (max-width: 380px) {
-  .lang-btn__long {
-    display: none;
-  }
-
-  .lang-btn__short {
-    display: inline;
-  }
-
   .logo__text {
     font-size: 1rem;
   }
@@ -1248,4 +1213,67 @@ a.social__item:hover {
 
 .site-footer__title--follow {
   margin-top: 1.5rem;
+}
+
+/* ---------- Language menu ---------- */
+.lang-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.lang-select__icon {
+  position: absolute;
+  left: 0.7rem;
+  color: var(--green-700);
+  pointer-events: none;
+}
+
+.lang-select select {
+  appearance: none;
+  min-height: 40px;
+  padding: 0.3rem 1.9rem 0.3rem 2.2rem;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231d4526' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 0.7rem center,
+    var(--paper);
+  font-weight: 700;
+  color: var(--green-900);
+  cursor: pointer;
+}
+
+.lang-select select:hover {
+  border-color: var(--green-700);
+}
+
+@media (max-width: 480px) {
+  .lang-select select {
+    padding-left: 0.8rem;
+    padding-right: 1.6rem;
+  }
+
+  .lang-select__icon {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .lang-select select {
+    max-width: 5.6rem;
+    font-size: 0.9rem;
+    padding-left: 0.6rem;
+    background-position: right 0.5rem center;
+  }
+}
+
+@media (max-width: 340px) {
+  .logo__text {
+    font-size: 0.92rem;
+  }
+
+  .lang-select select {
+    max-width: 5rem;
+  }
 }

@@ -200,6 +200,35 @@ describe('whatsapp message', () => {
     expect(text).not.toContain('टीप');
   });
 
+  it('builds a Hindi order message', () => {
+    const hiLines = resolveLines(
+      [{ productId: 'hen', variantId: 'a', qty: 1 }],
+      [
+        {
+          ...catalogue[0],
+          name: { ...catalogue[0].name, hi: 'मुर्गी' },
+          variants: [
+            { ...catalogue[0].variants[0], label: { mr: '१ किलो', en: '1 kg', hi: '1 किलो' } },
+          ],
+        },
+      ],
+    );
+    const hiArea = { name: { hi: 'गाँव' }, fee: 0, minOrder: 0 };
+    const text = buildOrderMessage({
+      lang: 'hi',
+      orderId: 'JF-1',
+      lines: hiLines,
+      summary: summarize(hiLines, hiArea),
+      customer: { ...customer, payment: 'cash' },
+      area: hiArea,
+      slot: { label: { hi: 'शाम' } },
+    });
+    expect(text).toContain('नमस्ते! मुझे यह ऑर्डर देना है:');
+    expect(text).toContain('मुर्गी (1 किलो) × 1');
+    expect(text).toContain('डिलीवरी शुल्क: मुफ़्त');
+    expect(text).toContain('भुगतान: डिलीवरी पर नकद');
+  });
+
   it('makes order ids and wa.me links', () => {
     expect(makeOrderId(new Date(2026, 0, 5), () => 0)).toBe('JF-260105-0000');
     expect(makeOrderId(new Date(2026, 0, 5))).toMatch(/^JF-260105-[0-9A-Z]{4}$/);
@@ -347,11 +376,18 @@ describe('format, router, i18n, storage', () => {
     expect(translate('mr', 'no-such-key')).toBe('no-such-key');
   });
 
-  it('has every UI string in both languages', async () => {
+  it('has every UI string in all three languages with matching placeholders', async () => {
     const mr = (await import('../i18n/mr.json')).default;
+    const hi = (await import('../i18n/hi.json')).default;
     const en = (await import('../i18n/en.json')).default;
-    expect(Object.keys(mr).sort()).toEqual(Object.keys(en).sort());
-    for (const v of [...Object.values(mr), ...Object.values(en)]) expect(v.trim()).not.toBe('');
+    const vars = (s) => (s.match(/\{\w+\}/g) || []).sort().join();
+    for (const other of [mr, hi]) {
+      expect(Object.keys(other).sort()).toEqual(Object.keys(en).sort());
+      for (const [k, v] of Object.entries(other)) {
+        expect(v.trim(), k).not.toBe('');
+        expect(vars(v), k).toBe(vars(en[k]));
+      }
+    }
   });
 
   it('reads and writes storage safely', () => {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import { LANG_KEY, LangContext, translate } from './lib/i18n.js';
+import { LANG_CODES, LANG_KEY, LangContext, translate } from './lib/i18n.js';
 import { StoreContext } from './lib/store.js';
 import { cartReducer, loadCart, saveCart } from './lib/cart.js';
 import { resolveLines } from './lib/pricing.js';
@@ -31,7 +31,7 @@ const ROUTES = {
 
 function initialLang() {
   const saved = readJSON(LANG_KEY, null);
-  return saved === 'en' || saved === 'mr' ? saved : 'mr';
+  return LANG_CODES.includes(saved) ? saved : 'mr';
 }
 
 export default function App() {

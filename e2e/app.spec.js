@@ -95,7 +95,7 @@ test('customer can order from shop to WhatsApp preview', async ({ page, isMobile
 
 test('language switch updates the shop', async ({ page }) => {
   await page.goto('#/shop');
-  await page.getByRole('button', { name: 'मराठीत पहा' }).click();
+  await page.getByRole('combobox', { name: 'Language' }).selectOption('mr');
   await expect(page.locator('h1')).toHaveText('दुकान');
   await expect(page.locator('html')).toHaveAttribute('lang', 'mr');
   await expectAccessible(page);
@@ -121,4 +121,36 @@ test('customer can send an event enquiry preview', async ({ page }) => {
   await expect(message).toContainText('Guests: 80');
   await expect(message).toContainText('Cleaned chicken in bulk, Cooking service (ready curry)');
   await expectAccessible(page);
+});
+
+for (const lang of ['mr', 'hi', 'en']) {
+  test(`key pages are accessible and fit the screen in ${lang}`, async ({ page }) => {
+    await page.addInitScript((l) => localStorage.setItem('jf-lang', JSON.stringify(l)), lang);
+    for (const hash of ['#/', '#/shop', '#/events', '#/checkout']) {
+      await page.goto(hash);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expectAccessible(page);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow, hash).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
+test('header fits a 320px screen in every language', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('#/');
+  for (const lang of ['mr', 'hi', 'en']) {
+    await page.evaluate((l) => localStorage.setItem('jf-lang', JSON.stringify(l)), lang);
+    await page.reload();
+    for (const hash of ['#/', '#/shop', '#/events', '#/contact']) {
+      await page.goto(hash);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow, `${lang} ${hash}`).toBeLessThanOrEqual(0);
+    }
+  }
 });

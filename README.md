@@ -11,7 +11,7 @@ For weddings, birthdays and other functions, the Events page collects an enquiry
 type, date, guests, services such as bulk birds, bulk cleaned chicken or the cooking
 service with ready curry) and sends it on WhatsApp so the farm can reply with a quote.
 
-- Marathi by default, with English
+- Marathi by default, with Hindi and English
 - Works well on phones, fully keyboard and screen-reader accessible
 - No server, accounts, payment gateway or tracking: it is a static site
 - Customer details stay on the customer's device and go only into the WhatsApp message
@@ -30,7 +30,7 @@ redeploys automatically after the change is merged into `main`.
 | `categories.json` | Shop categories                                                                                                      |
 | `faq.json`        | Questions and answers on the Help page                                                                               |
 
-Every text has a Marathi (`mr`) and an English (`en`) version. Prices are whole rupees.
+Every text has a Marathi (`mr`), Hindi (`hi`) and English (`en`) version. Prices are whole rupees.
 The tests check these files, so a typo such as a missing translation or a zero price
 is caught before it reaches the website.
 
@@ -70,7 +70,7 @@ npm run format       # format all files
 
 ```
 src/content/     editable business data
-src/i18n/        interface text in Marathi and English
+src/i18n/        interface text in Marathi, Hindi and English
 src/lib/         cart, pricing, delivery dates, WhatsApp message, validation, routing
 src/components/  shared UI and illustrations
 src/views/       pages

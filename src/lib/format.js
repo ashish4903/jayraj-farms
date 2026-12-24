@@ -1,4 +1,4 @@
-const LOCALES = { mr: 'mr-IN', en: 'en-IN' };
+const LOCALES = { mr: 'mr-IN', hi: 'hi-IN', en: 'en-IN' };
 
 export function locale(lang) {
   return LOCALES[lang] || LOCALES.en;

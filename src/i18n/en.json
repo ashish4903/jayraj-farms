@@ -7,8 +7,6 @@
   "navContact": "Contact",
   "menu": "Menu",
   "closeMenu": "Close menu",
-  "langSwitch": "मराठी",
-  "langSwitchLabel": "मराठीत पहा",
   "cart": "Basket",
   "cartCount": "Basket, {count} items",
   "previewBanner": "This is a preview. Online ordering starts soon and prices shown are samples.",
@@ -206,5 +204,6 @@
   "seeEvents": "See event services",
   "followUs": "Follow us",
   "comingSoon": "coming soon",
-  "onSocial": "{name} on {network}"
+  "onSocial": "{name} on {network}",
+  "language": "Language"
 }

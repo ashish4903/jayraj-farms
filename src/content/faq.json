@@ -3,110 +3,130 @@
     "id": "how-order",
     "q": {
       "mr": "ऑर्डर कशी करायची?",
-      "en": "How do I order?"
+      "en": "How do I order?",
+      "hi": "ऑर्डर कैसे करें?"
     },
     "a": {
       "mr": "दुकानातून वस्तू निवडा, पत्ता आणि वेळ भरा आणि 'WhatsApp वर ऑर्डर पाठवा' दाबा. आम्ही WhatsApp वरच ऑर्डर निश्चित करतो.",
-      "en": "Pick items in the shop, add your address and a delivery slot, then tap 'Send order on WhatsApp'. We confirm every order on WhatsApp."
+      "en": "Pick items in the shop, add your address and a delivery slot, then tap 'Send order on WhatsApp'. We confirm every order on WhatsApp.",
+      "hi": "दुकान से सामान चुनें, पता और समय भरें और 'WhatsApp पर ऑर्डर भेजें' दबाएँ। हम हर ऑर्डर WhatsApp पर ही पक्का करते हैं।"
     }
   },
   {
     "id": "payment",
     "q": {
       "mr": "पैसे कसे भरायचे?",
-      "en": "How do I pay?"
+      "en": "How do I pay?",
+      "hi": "भुगतान कैसे करें?"
     },
     "a": {
       "mr": "डिलिव्हरीच्या वेळी रोख किंवा UPI ने. आधी पैसे भरण्याची गरज नाही.",
-      "en": "Cash or UPI when your order arrives. Nothing to pay in advance."
+      "en": "Cash or UPI when your order arrives. Nothing to pay in advance.",
+      "hi": "ऑर्डर पहुँचने पर नकद या UPI से। पहले कुछ भी नहीं देना है।"
     }
   },
   {
     "id": "when",
     "q": {
       "mr": "डिलिव्हरी कधी मिळेल?",
-      "en": "When will my order arrive?"
+      "en": "When will my order arrive?",
+      "hi": "डिलीवरी कब होगी?"
     },
     "a": {
       "mr": "आम्ही रोज सकाळी ७ ते रात्री ११:३० पर्यंत डिलिव्हरी करतो. निवडलेल्या वेळेच्या किमान २ तास आधी ऑर्डर करा.",
-      "en": "We deliver every day from 7 am to 11:30 pm. Order at least 2 hours before the slot you choose."
+      "en": "We deliver every day from 7 am to 11:30 pm. Order at least 2 hours before the slot you choose.",
+      "hi": "हम रोज़ सुबह 7 से रात 11:30 तक डिलीवरी करते हैं। चुने गए समय से कम से कम 2 घंटे पहले ऑर्डर करें।"
     }
   },
   {
     "id": "areas",
     "q": {
       "mr": "तुम्ही कुठे डिलिव्हरी करता?",
-      "en": "Where do you deliver?"
+      "en": "Where do you deliver?",
+      "hi": "आप कहाँ डिलीवरी करते हैं?"
     },
     "a": {
       "mr": "डिलिव्हरी परिसर आणि शुल्क ऑर्डर पानावर दिलेले आहेत. तुमचा भाग यादीत नसल्यास आम्हाला कॉल करा.",
-      "en": "Delivery areas and fees are listed at checkout. If your area is not listed, call us and we will try to help."
+      "en": "Delivery areas and fees are listed at checkout. If your area is not listed, call us and we will try to help.",
+      "hi": "डिलीवरी इलाक़े और शुल्क ऑर्डर पेज पर दिए हैं। आपका इलाक़ा सूची में नहीं है तो हमें कॉल करें, हम मदद की कोशिश करेंगे।"
     }
   },
   {
     "id": "live-birds",
     "q": {
       "mr": "जिवंत पक्षी कसे पोहोचवता?",
-      "en": "How are live birds delivered?"
+      "en": "How are live birds delivered?",
+      "hi": "ज़िंदा पक्षी कैसे पहुँचाते हैं?"
     },
     "a": {
       "mr": "हवेशीर टोपलीत, काळजीपूर्वक आणि थेट शेतातून. वाहतुकीचा वेळ आम्ही कमीत कमी ठेवतो.",
-      "en": "In airy baskets, handled with care and brought straight from the farm. We keep travel time as short as we can."
+      "en": "In airy baskets, handled with care and brought straight from the farm. We keep travel time as short as we can.",
+      "hi": "हवादार टोकरियों में, सावधानी से और सीधे फ़ार्म से। सफ़र का समय हम जितना हो सके कम रखते हैं।"
     }
   },
   {
     "id": "cancel",
     "q": {
       "mr": "ऑर्डर बदलता किंवा रद्द करता येईल का?",
-      "en": "Can I change or cancel an order?"
+      "en": "Can I change or cancel an order?",
+      "hi": "क्या ऑर्डर बदल या रद्द कर सकते हैं?"
     },
     "a": {
       "mr": "हो, डिलिव्हरीच्या आधी WhatsApp किंवा फोनवर कळवा. साफ केलेले चिकन कापल्यानंतर रद्द करता येत नाही.",
-      "en": "Yes, just tell us on WhatsApp or by phone before delivery. Cleaned chicken cannot be cancelled once it has been cut."
+      "en": "Yes, just tell us on WhatsApp or by phone before delivery. Cleaned chicken cannot be cancelled once it has been cut.",
+      "hi": "हाँ, डिलीवरी से पहले WhatsApp या फ़ोन पर बताएँ। साफ़ किया चिकन कटने के बाद रद्द नहीं होता।"
     }
   },
   {
     "id": "bulk",
     "q": {
       "mr": "कार्यक्रमासाठी मोठी ऑर्डर घेता का?",
-      "en": "Do you take bulk orders for functions?"
+      "en": "Do you take bulk orders for functions?",
+      "hi": "क्या आप कार्यक्रमों के लिए बड़े ऑर्डर लेते हैं?"
     },
     "a": {
       "mr": "हो. लग्न, वाढदिवस, जागरण किंवा कोणत्याही कार्यक्रमासाठी जिवंत पक्षी किंवा साफ केलेले चिकन मोठ्या प्रमाणात देतो. कार्यक्रम पानावरून चौकशी पाठवा.",
-      "en": "Yes. For weddings, birthdays, jagran or any function we supply live birds or cleaned chicken in bulk. Send an enquiry from the Events page."
+      "en": "Yes. For weddings, birthdays, jagran or any function we supply live birds or cleaned chicken in bulk. Send an enquiry from the Events page.",
+      "hi": "हाँ। शादी, जन्मदिन, जागरण या किसी भी कार्यक्रम के लिए हम बड़ी मात्रा में ज़िंदा पक्षी या साफ़ किया चिकन देते हैं। कार्यक्रम पेज से पूछताछ भेजें।"
     }
   },
   {
     "id": "cooking",
     "q": {
       "mr": "तुम्ही स्वयंपाकही करून देता का?",
-      "en": "Can you cook for our event?"
+      "en": "Can you cook for our event?",
+      "hi": "क्या आप हमारे कार्यक्रम के लिए खाना भी बनाते हैं?"
     },
     "a": {
       "mr": "हो. चिकन, मसाले आणि सर्व साहित्य आमचे असते. आम्ही गावरान रस्सा बनवून गरमागरम, वाढायला तयार पोहोचवतो.",
-      "en": "Yes. We bring the chicken, spices and all ingredients, cook gavran curry and deliver it hot and ready to serve."
+      "en": "Yes. We bring the chicken, spices and all ingredients, cook gavran curry and deliver it hot and ready to serve.",
+      "hi": "हाँ। चिकन, मसाले और सारी सामग्री हमारी होती है। हम देसी करी बनाकर गरमागरम, परोसने के लिए तैयार पहुँचाते हैं।"
     }
   },
   {
     "id": "book-early",
     "q": {
       "mr": "कार्यक्रमासाठी किती आधी कळवायचे?",
-      "en": "How early should we book for an event?"
+      "en": "How early should we book for an event?",
+      "hi": "कार्यक्रम के लिए कितने पहले बताना चाहिए?"
     },
     "a": {
       "mr": "शक्य तितक्या लवकर, किमान २-३ दिवस आधी. मोठ्या कार्यक्रमांसाठी एक आठवडा आधी कळवल्यास उत्तम.",
-      "en": "As early as you can, at least 2 to 3 days before. For large events, a week ahead is best."
+      "en": "As early as you can, at least 2 to 3 days before. For large events, a week ahead is best.",
+      "hi": "जितना जल्दी हो सके, कम से कम 2-3 दिन पहले। बड़े कार्यक्रमों के लिए एक हफ़्ता पहले बताना सबसे अच्छा है।"
     }
   },
   {
     "id": "far-events",
     "q": {
       "mr": "डिलिव्हरी परिसराबाहेरील कार्यक्रमांसाठी येता का?",
-      "en": "Do you serve events outside your delivery areas?"
+      "en": "Do you serve events outside your delivery areas?",
+      "hi": "क्या आप डिलीवरी इलाक़े से बाहर के कार्यक्रमों में आते हैं?"
     },
     "a": {
       "mr": "बऱ्याचदा हो. चौकशीत ठिकाण लिहा, आम्ही अंतरानुसार कोटेशन देऊ.",
-      "en": "Often, yes. Add the venue to your enquiry and we will include travel in the quote."
+      "en": "Often, yes. Add the venue to your enquiry and we will include travel in the quote.",
+      "hi": "अक्सर हाँ। पूछताछ में स्थल का पता लिखें, हम दूरी के हिसाब से कोटेशन देंगे।"
     }
   }
 ]
