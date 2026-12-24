@@ -37,7 +37,7 @@ function businessMeta() {
 }
 
 export default defineConfig({
-  base: process.env.VITE_BASE || '/',
+  base: '/',
   plugins: [react(), businessMeta()],
   test: {
     environment: 'jsdom',
