@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Performance
+
+- Pages other than Home and Shop now load when first opened, so the first download is smaller.
+- The site works offline after the first visit and can be installed on a phone's home screen.
+
 ### Fixed
 
 - Link previews on WhatsApp and Facebook now use the full site address for the image.

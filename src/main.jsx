@@ -12,6 +12,15 @@ import './styles/components.css';
 import './styles/pages.css';
 import App from './App.jsx';
 
+// Offline support in production builds only (the dev server serves files differently).
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // The site works without it.
+    });
+  });
+}
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />

@@ -88,6 +88,7 @@ src/lib/         cart, pricing, delivery dates, WhatsApp message, validation, ro
 src/components/  shared UI and illustrations
 src/views/       pages
 src/styles/      design tokens and styles
+src/sw/          service worker template (filled in at build time)
 e2e/             Playwright tests
 ```
 
@@ -98,6 +99,14 @@ The site is hosted on [Vercel](https://vercel.com) at https://jayraj-farms.verce
 - every merge to `main` deploys the live site
 - every pull request gets its own preview link
 - build settings and security headers are in [`vercel.json`](vercel.json)
+
+### Offline and install
+
+Production builds include a service worker (`sw.js`, generated from [`src/sw/sw.js`](src/sw/sw.js)).
+It stores the site's scripts and styles on the first visit, so the shop and other pages still
+open on a weak or missing connection, and customers can add the site to their home screen.
+Pages are always fetched fresh when online, so a new deployment shows on the next visit.
+Orders are still sent through WhatsApp, which needs a connection.
 
 A custom domain can be added later in the Vercel project's Domains settings.
 
