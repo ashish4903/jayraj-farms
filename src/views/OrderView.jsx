@@ -2,7 +2,7 @@ import { CheckCircle2, MessageCircle, Phone } from 'lucide-react';
 import { useLang } from '../lib/i18n.js';
 import { business } from '../lib/content.js';
 import { readJSON } from '../lib/storage.js';
-import { LAST_ORDER_KEY } from './CheckoutView.jsx';
+import { LAST_ORDER_KEY } from '../lib/keys.js';
 
 const KINDS = {
   order: { title: 'thanksTitle', ref: 'orderNo', text: 'thanksText', preview: 'thanksPreview' },

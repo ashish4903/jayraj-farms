@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App.jsx';
 import { business } from './lib/content.js';
@@ -41,6 +41,30 @@ async function fillCheckout(user, overrides = {}) {
   await user.selectOptions(screen.getByLabelText('Area'), 'kurli');
   await user.selectOptions(screen.getByLabelText('Time slot'), 'evening');
 }
+
+// Pages other than Home and Shop load on demand. Open each once so the tests below
+// see them straight away, and check the loading state while they download.
+beforeAll(async () => {
+  for (const hash of [
+    '#/checkout',
+    '#/order',
+    '#/events',
+    '#/egg-plan',
+    '#/farmers',
+    '#/about',
+    '#/help',
+    '#/contact',
+    '#/credits',
+    '#/nope',
+  ]) {
+    window.location.hash = hash;
+    render(<App />);
+    await waitFor(() => expect(document.querySelector('[data-loading]')).toBeNull());
+    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+    cleanup();
+  }
+  window.location.hash = '';
+});
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });

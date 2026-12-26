@@ -20,7 +20,8 @@ import { writeJSON } from '../lib/storage.js';
 import { navigate } from '../lib/router.js';
 import { CookingPot } from '../components/Art.jsx';
 import { SectionHeading } from '../components/ui.jsx';
-import { Field, LAST_ORDER_KEY } from './CheckoutView.jsx';
+import Field from '../components/Field.jsx';
+import { LAST_ORDER_KEY } from '../lib/keys.js';
 
 const SERVICE_ICONS = { bird: Bird, knife: Scissors, pot: PotIcon };
 const FIELD_ORDER = ['name', 'phone', 'eventType', 'date', 'guests', 'services', 'bird', 'venue'];

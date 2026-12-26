@@ -295,5 +295,6 @@
   "noticeMore": "See more",
   "errorTitle": "Something went wrong",
   "errorText": "This page could not be shown. Please reload the page or give us a call.",
-  "reload": "Reload page"
+  "reload": "Reload page",
+  "loading": "Loading…"
 }

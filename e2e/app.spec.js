@@ -246,3 +246,24 @@ test('farmer can preview a chicks enquiry', async ({ page }) => {
   await expect(message).toContainText('Item: Gavran chicks (day-old)');
   await expect(message).toContainText('JF-FM-');
 });
+
+test('site keeps working offline after the first visit', async ({ page, context }) => {
+  await page.goto('#/');
+  await expect(page.locator('h1')).toBeVisible();
+  await page.waitForFunction(() => navigator.serviceWorker?.controller !== null);
+
+  const manifest = await page.evaluate(() => fetch('/manifest.webmanifest').then((r) => r.json()));
+  expect(manifest.icons.map((i) => i.sizes)).toEqual(
+    expect.arrayContaining(['192x192', '512x512']),
+  );
+
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('h1')).toBeVisible();
+  await page.goto('#/shop');
+  await expect(page.getByRole('heading', { name: 'Gavran desi hen (live)' })).toBeVisible();
+  // Pages that load on demand were stored during the first visit too.
+  await page.goto('#/about');
+  await expect(page.locator('h1')).toBeVisible();
+  await context.setOffline(false);
+});

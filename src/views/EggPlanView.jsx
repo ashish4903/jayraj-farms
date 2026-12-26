@@ -18,7 +18,8 @@ import { makeOrderId, whatsappUrl } from '../lib/whatsapp.js';
 import { readJSON, writeJSON } from '../lib/storage.js';
 import { navigate } from '../lib/router.js';
 import { ProductArt } from '../components/Art.jsx';
-import { CUSTOMER_KEY, Field, LAST_ORDER_KEY } from './CheckoutView.jsx';
+import Field from '../components/Field.jsx';
+import { CUSTOMER_KEY, LAST_ORDER_KEY } from '../lib/keys.js';
 
 const FIELD_ORDER = [
   'product',

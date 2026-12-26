@@ -29,4 +29,9 @@ export default [
     files: ['**/*.test.{js,jsx,mjs}', 'src/test/**'],
     languageOptions: { globals: { ...globals.vitest } },
   },
+  {
+    // Template filled in at build time by the service-worker plugin in vite.config.js.
+    files: ['src/sw/**'],
+    languageOptions: { globals: { ...globals.serviceworker, __PRECACHE__: 'readonly' } },
+  },
 ];

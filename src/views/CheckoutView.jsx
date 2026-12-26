@@ -13,11 +13,8 @@ import { buildOrderMessage, makeOrderId, whatsappUrl } from '../lib/whatsapp.js'
 import { readJSON, readSession, remove, writeJSON } from '../lib/storage.js';
 import { navigate } from '../lib/router.js';
 import { CartLines } from '../components/CartDrawer.jsx';
-
-export const CUSTOMER_KEY = 'jf-customer';
-export const LAST_ORDER_KEY = 'jf-last-order';
-/** Festival chosen with "Pre-book now" on Home, kept for the open tab. */
-export const PREBOOK_KEY = 'jf-prebook';
+import Field from '../components/Field.jsx';
+import { CUSTOMER_KEY, LAST_ORDER_KEY, PREBOOK_KEY } from '../lib/keys.js';
 
 const FIELD_ORDER = ['name', 'phone', 'address', 'area', 'date', 'slot', 'payment'];
 
@@ -35,26 +32,6 @@ function initialForm(dates, chosenDate) {
     notes: '',
     remember: true,
   };
-}
-
-export function Field({ id, label, error, hint, children }) {
-  const { t } = useLang();
-  return (
-    <div className={`field${error ? ' has-error' : ''}`}>
-      <label htmlFor={id}>{label}</label>
-      {children}
-      {hint && !error && (
-        <p className="field__hint" id={`${id}-hint`}>
-          {hint}
-        </p>
-      )}
-      {error && (
-        <p className="field__error" id={`${id}-error`}>
-          <AlertCircle size={16} aria-hidden="true" /> {t(error)}
-        </p>
-      )}
-    </div>
-  );
 }
 
 export default function CheckoutView({ now: nowProp }) {

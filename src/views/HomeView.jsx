@@ -25,7 +25,7 @@ import { formatDate, formatPrice } from '../lib/format.js';
 import { upcomingFestivals } from '../lib/calendar.js';
 import OrderAgain from '../components/OrderAgain.jsx';
 import { writeSession } from '../lib/storage.js';
-import { PREBOOK_KEY } from './CheckoutView.jsx';
+import { PREBOOK_KEY } from '../lib/keys.js';
 import { CookingPot, FarmScene, ProductArt } from '../components/Art.jsx';
 import { SectionHeading } from '../components/ui.jsx';
 

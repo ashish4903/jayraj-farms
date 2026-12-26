@@ -1,4 +1,13 @@
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from 'react';
 import { LANG_CODES, LANG_KEY, LangContext, translate } from './lib/i18n.js';
 import { StoreContext } from './lib/store.js';
 import { cartReducer, loadCart, saveCart } from './lib/cart.js';
@@ -12,14 +21,23 @@ import CartDrawer from './components/CartDrawer.jsx';
 import { PreviewBanner, StickyCartBar, WhatsAppFab } from './components/Floating.jsx';
 import HomeView from './views/HomeView.jsx';
 import ShopView from './views/ShopView.jsx';
-import CheckoutView from './views/CheckoutView.jsx';
-import OrderView from './views/OrderView.jsx';
-import EventsView from './views/EventsView.jsx';
-import EggPlanView from './views/EggPlanView.jsx';
-import FarmersView from './views/FarmersView.jsx';
 import NoticeBar from './components/NoticeBar.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
-import { AboutView, ContactView, CreditsView, HelpView, NotFoundView } from './views/InfoViews.jsx';
+import PageLoading from './components/PageLoading.jsx';
+
+// Home and Shop are in the first download; other pages load when first opened.
+const CheckoutView = lazy(() => import('./views/CheckoutView.jsx'));
+const OrderView = lazy(() => import('./views/OrderView.jsx'));
+const EventsView = lazy(() => import('./views/EventsView.jsx'));
+const EggPlanView = lazy(() => import('./views/EggPlanView.jsx'));
+const FarmersView = lazy(() => import('./views/FarmersView.jsx'));
+const info = (name) =>
+  lazy(() => import('./views/InfoViews.jsx').then((m) => ({ default: m[name] })));
+const AboutView = info('AboutView');
+const ContactView = info('ContactView');
+const CreditsView = info('CreditsView');
+const HelpView = info('HelpView');
+const NotFoundView = info('NotFoundView');
 
 const ROUTES = {
   '/': [HomeView, null],
@@ -115,7 +133,9 @@ export default function App() {
         <NoticeBar />
         <main id="main" tabIndex={-1} ref={mainRef} className={onCheckout ? '' : 'has-sticky'}>
           <ErrorBoundary key={route.path}>
-            <View params={route.params} />
+            <Suspense fallback={<PageLoading />}>
+              <View params={route.params} />
+            </Suspense>
           </ErrorBoundary>
         </main>
         <Footer />
