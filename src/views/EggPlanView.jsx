@@ -11,6 +11,7 @@ import {
 import { useLang } from '../lib/i18n.js';
 import { areas, business, products } from '../lib/content.js';
 import { formatDate, formatPrice, locale } from '../lib/format.js';
+import { summarize } from '../lib/pricing.js';
 import { addDays, weekdayName } from '../lib/calendar.js';
 import { buildRequestMessage, FREQUENCIES, validateEggPlan, WEEKDAYS } from '../lib/requests.js';
 import { makeOrderId, whatsappUrl } from '../lib/whatsapp.js';
@@ -75,8 +76,11 @@ export default function EggPlanView({ now: nowProp }) {
   const variant = product?.variants.find((v) => v.id === form.variant);
   const area = areas.find((a) => a.id === form.area);
   const qty = Number(form.qty);
-  const estimate =
-    variant && Number.isInteger(qty) && qty > 0 ? variant.price * qty + (area ? area.fee : 0) : 0;
+  const itemsTotal = variant && Number.isInteger(qty) && qty > 0 ? variant.price * qty : 0;
+  // Each delivery must meet the area's minimum order, the same rule as a normal order.
+  const summary = summarize(itemsTotal ? [{ total: itemsTotal, qty }] : [], area);
+  const estimate = itemsTotal ? summary.total : 0;
+  const blocked = Boolean(area) && itemsTotal > 0 && summary.belowMin;
 
   const update = (key) => (e) => {
     const { value } = e.target;
@@ -109,6 +113,7 @@ export default function EggPlanView({ now: nowProp }) {
       formRef.current?.querySelector(`[name="${firstBad}"]`)?.focus();
       return;
     }
+    if (blocked) return;
     const slot = business.slots.find((s) => s.id === form.slot);
     const refId = makeOrderId(now, Math.random, 'JF-EP');
     const message = buildRequestMessage({
@@ -366,7 +371,15 @@ export default function EggPlanView({ now: nowProp }) {
             <strong>{formatPrice(estimate, lang)}</strong>
             <small>{t('perDeliveryNote')}</small>
           </div>
-          <button type="submit" className="btn btn--whatsapp btn--block btn--lg">
+          {blocked && (
+            <p className="alert alert--warn" role="status">
+              {t('shortBy', {
+                min: formatPrice(summary.minOrder, lang),
+                amount: formatPrice(summary.shortBy, lang),
+              })}
+            </p>
+          )}
+          <button type="submit" className="btn btn--whatsapp btn--block btn--lg" disabled={blocked}>
             <MessageCircle size={20} aria-hidden="true" />
             {business.placeholder ? t('previewEggPlan') : t('sendEggPlan')}
           </button>

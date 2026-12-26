@@ -292,5 +292,8 @@
   "orderAgainCta": "Add to basket",
   "orderAgainSkipped": "Not available right now: {names}",
   "noticeLabel": "Notice",
-  "noticeMore": "See more"
+  "noticeMore": "See more",
+  "errorTitle": "Something went wrong",
+  "errorText": "This page could not be shown. Please reload the page or give us a call.",
+  "reload": "Reload page"
 }

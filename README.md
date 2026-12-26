@@ -49,6 +49,10 @@ The farm's contact details, delivery areas and slots are already filled in. To g
 confirm the real prices in `products.json`, add the FSSAI number to `business.json` when
 available, then set `"placeholder": false`.
 
+`siteUrl` in `business.json` is the public address of the site. It is used for the link preview
+shown when the site is shared on WhatsApp or Facebook, so update it if the site moves to its
+own domain.
+
 Before going live, also check with the farm:
 
 - the dates for Gatari Amavasya and Dussehra in `festivals.json` (left empty until confirmed)

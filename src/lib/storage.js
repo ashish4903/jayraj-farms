@@ -22,3 +22,20 @@ export function remove(key) {
     // ignore
   }
 }
+
+/** Session storage lasts only for the open tab, e.g. to carry a choice from one page to another. */
+export function readSession(key) {
+  try {
+    return window.sessionStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+export function writeSession(key, value) {
+  try {
+    window.sessionStorage.setItem(key, value);
+  } catch {
+    // ignore
+  }
+}

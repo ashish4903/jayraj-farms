@@ -18,6 +18,7 @@ import EventsView from './views/EventsView.jsx';
 import EggPlanView from './views/EggPlanView.jsx';
 import FarmersView from './views/FarmersView.jsx';
 import NoticeBar from './components/NoticeBar.jsx';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { AboutView, ContactView, CreditsView, HelpView, NotFoundView } from './views/InfoViews.jsx';
 
 const ROUTES = {
@@ -113,7 +114,9 @@ export default function App() {
         <Header path={route.path} />
         <NoticeBar />
         <main id="main" tabIndex={-1} ref={mainRef} className={onCheckout ? '' : 'has-sticky'}>
-          <View params={route.params} />
+          <ErrorBoundary key={route.path}>
+            <View params={route.params} />
+          </ErrorBoundary>
         </main>
         <Footer />
         <StickyCartBar hidden={onCheckout} />

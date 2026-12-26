@@ -24,6 +24,8 @@ import { areas, business, categories, faq, festivals } from '../lib/content.js';
 import { formatDate, formatPrice } from '../lib/format.js';
 import { upcomingFestivals } from '../lib/calendar.js';
 import OrderAgain from '../components/OrderAgain.jsx';
+import { writeSession } from '../lib/storage.js';
+import { PREBOOK_KEY } from './CheckoutView.jsx';
 import { CookingPot, FarmScene, ProductArt } from '../components/Art.jsx';
 import { SectionHeading } from '../components/ui.jsx';
 
@@ -100,7 +102,11 @@ export default function HomeView({ now }) {
                 )}
               </p>
             </div>
-            <a href="#/shop" className="btn btn--primary btn--lg">
+            <a
+              href="#/shop"
+              className="btn btn--primary btn--lg"
+              onClick={() => writeSession(PREBOOK_KEY, festival.id)}
+            >
               {t('prebookCta')} <ArrowRight size={20} aria-hidden="true" />
             </a>
           </div>

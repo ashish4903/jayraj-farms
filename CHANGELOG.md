@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Link previews on WhatsApp and Facebook now use the full site address for the image.
+- Egg plans now follow the delivery area's minimum order.
+- "Pre-book now" on the Home page now selects the festival date at checkout.
+- A friendly error page with reload and call buttons replaces a blank screen if a page fails.
+
 ### Changed
 
 - The site is now hosted on Vercel at https://jayraj-farms.vercel.app; the GitHub Pages
