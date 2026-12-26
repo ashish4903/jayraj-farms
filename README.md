@@ -31,6 +31,9 @@ redeploys automatically after the change is merged into `main`.
 | `faq.json`        | Questions and answers on the Help page                                                                               |
 | `festivals.json`  | Festivals open for pre-booking: `date` and `bookBy` (`YYYY-MM-DD`); entries with an empty date are hidden            |
 | `notices.json`    | Short notices shown under the header between `from` and `to`, with an optional link                                  |
+| `recipes.json`    | Recipes with ingredients and steps in each language, and the product the "Buy" button adds                           |
+| `breeds.json`     | Breed guide comparing gavran, Kadaknath and broiler (`sold: false` marks a breed the farm does not sell)             |
+| `gallery.json`    | Farm photos (`photos/<file>` in `public/photos/`) with alt text in each language                                     |
 | `chicks.json`     | Chicks and hatching eggs listed on the For farmers page (prices are given on enquiry)                                |
 
 Every text has a Marathi (`mr`), Hindi (`hi`) and English (`en`) version. Prices are whole rupees.
@@ -58,6 +61,9 @@ Before going live, also check with the farm:
 - the dates for Gatari Amavasya and Dussehra in `festivals.json` (left empty until confirmed)
 - that the chicks and hatching eggs in `chicks.json` are really sold, and remove any that are not
 - that the notices in `notices.json` are still current
+- farm photos for `gallery.json` (the gallery shows "coming soon" tiles until they are added)
+- the Google Business Profile links for `business.json` → `google` (`reviewUrl` for writing a review,
+  `profileUrl` for reading them); the buttons show "coming soon" until they are set
 
 Delivery slots have a `start` and `end` hour (24-hour clock). A slot can be booked for
 the same day only if it starts at least `leadHours` from the time of ordering.

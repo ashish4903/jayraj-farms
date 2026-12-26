@@ -253,3 +253,41 @@ describe('sell-more content', () => {
     }
   });
 });
+
+describe('trust content', () => {
+  it('catches broken recipes, breeds, gallery items and Google links', () => {
+    const recipe = content.recipes[0];
+    const problems = checkContent({
+      business: { ...content.business, google: { reviewUrl: 'g.page/x', profileUrl: '' } },
+      products: content.products,
+      categories: content.categories,
+      areas: content.areas,
+      faq: content.faq,
+      services: content.services,
+      breeds: [{ ...content.breeds[0], texture: { mr: 'x', hi: '', en: 'x' } }],
+      recipes: [
+        recipe,
+        {
+          ...recipe,
+          variant: 'whole-5kg',
+          minutes: 0,
+          steps: { ...recipe.steps, hi: recipe.steps.hi.slice(1) },
+        },
+        { ...recipe, id: 'Bad Id' },
+      ],
+      gallery: [{ file: 'yard.gif', alt: { mr: 'x', hi: 'x', en: 'x' } }],
+    }).join('\n');
+    for (const expected of [
+      'business.google.reviewUrl',
+      'breed gavran.texture: missing "hi"',
+      'recipe varhadi-rassa: duplicate id',
+      'minutes and serves must be above 0',
+      'with size "whole-5kg" not found',
+      'varhadi-rassa.steps: needs the same number of lines',
+      'recipe Bad Id: id may only use',
+      'gallery yard.gif: file must look like',
+    ]) {
+      expect(problems).toContain(expected);
+    }
+  });
+});

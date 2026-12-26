@@ -35,6 +35,10 @@ const PAGES = [
   '#/egg-plan',
   '#/events',
   '#/farmers',
+  '#/recipes',
+  '#/recipes/varhadi-rassa',
+  '#/breeds',
+  '#/gallery',
   '#/about',
   '#/help',
   '#/contact',
@@ -147,7 +151,16 @@ test('customer can send an event enquiry preview', async ({ page }) => {
 for (const lang of ['mr', 'hi', 'en']) {
   test(`key pages are accessible and fit the screen in ${lang}`, async ({ page }) => {
     await page.addInitScript((l) => localStorage.setItem('jf-lang', JSON.stringify(l)), lang);
-    for (const hash of ['#/', '#/shop', '#/egg-plan', '#/events', '#/farmers', '#/checkout']) {
+    for (const hash of [
+      '#/',
+      '#/shop',
+      '#/egg-plan',
+      '#/events',
+      '#/farmers',
+      '#/recipes/kadaknath-curry',
+      '#/breeds',
+      '#/checkout',
+    ]) {
       await page.goto(hash);
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       await expectAccessible(page);
@@ -165,7 +178,16 @@ test('header fits a 320px screen in every language', async ({ page }) => {
   for (const lang of ['mr', 'hi', 'en']) {
     await page.evaluate((l) => localStorage.setItem('jf-lang', JSON.stringify(l)), lang);
     await page.reload();
-    for (const hash of ['#/', '#/shop', '#/egg-plan', '#/events', '#/farmers', '#/contact']) {
+    for (const hash of [
+      '#/',
+      '#/shop',
+      '#/egg-plan',
+      '#/events',
+      '#/farmers',
+      '#/recipes',
+      '#/breeds',
+      '#/contact',
+    ]) {
       await page.goto(hash);
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       const overflow = await page.evaluate(
@@ -266,4 +288,37 @@ test('site keeps working offline after the first visit', async ({ page, context 
   await page.goto('#/about');
   await expect(page.locator('h1')).toBeVisible();
   await context.setOffline(false);
+});
+
+test('customer can read a recipe and buy what it needs', async ({ page }) => {
+  await page.goto('#/shop');
+  await page.getByRole('link', { name: /See the breed guide/ }).click();
+  await expect(page.locator('h1')).toHaveText('Gavran, Kadaknath or broiler?');
+  await page.goto('#/recipes');
+  await page.getByRole('link', { name: /Gavran egg curry/ }).click();
+  await expect(page.locator('h1')).toHaveText('Gavran egg curry');
+  await page.getByRole('button', { name: 'Buy for this recipe' }).click();
+  const drawer = page.getByRole('dialog', { name: 'Your basket' });
+  await expect(drawer).toContainText('Gavran desi eggs');
+  await expectAccessible(page);
+});
+
+test('header fits between the mobile menu and wide screens', async ({ page }) => {
+  await page.goto('#/');
+  for (const width of [1000, 1081, 1180]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const lang of ['mr', 'hi', 'en']) {
+      await page.evaluate((l) => localStorage.setItem('jf-lang', JSON.stringify(l)), lang);
+      await page.goto('#/');
+      await page.reload();
+      const overflow = await page.evaluate(() => {
+        const header = document.querySelector('.site-header__inner');
+        return Math.max(
+          document.documentElement.scrollWidth - window.innerWidth,
+          header.scrollWidth - header.clientWidth,
+        );
+      });
+      expect(overflow, `${lang} at ${width}px`).toBeLessThanOrEqual(0);
+    }
+  }
 });

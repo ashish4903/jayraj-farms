@@ -245,7 +245,7 @@
   color: var(--green-900);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .menu-btn {
     display: inline-grid;
   }

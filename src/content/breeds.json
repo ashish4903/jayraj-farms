@@ -1,0 +1,98 @@
+[
+  {
+    "id": "gavran",
+    "art": "hen",
+    "sold": true,
+    "name": { "mr": "गावरान (देशी)", "hi": "देसी (गावरान)", "en": "Gavran (desi)" },
+    "raising": {
+      "mr": "मोकळ्या अंगणात फिरतात, धान्य आणि हिरवा चारा खातात. हळूहळू वाढतात.",
+      "hi": "खुले आँगन में घूमती हैं, अनाज और हरा चारा खाती हैं। धीरे-धीरे बढ़ती हैं।",
+      "en": "Roam an open yard on grain and greens. Grow slowly."
+    },
+    "texture": {
+      "mr": "घट्ट, थोडे चिवट मांस",
+      "hi": "कसा हुआ, थोड़ा सख़्त मांस",
+      "en": "Firm, slightly chewy meat"
+    },
+    "cooking": {
+      "mr": "जास्त वेळ; कुकरला ५-६ शिट्ट्या किंवा मंद आचेवर सुमारे १ तास",
+      "hi": "ज़्यादा समय; कुकर में 5-6 सीटी या धीमी आँच पर लगभग 1 घंटा",
+      "en": "Longer; 5-6 pressure-cooker whistles or about an hour on a slow flame"
+    },
+    "flavour": {
+      "mr": "गडद, खमंग चव; रस्सा दाट होतो",
+      "hi": "गहरा, भरपूर स्वाद; रस्सा गाढ़ा बनता है",
+      "en": "Deep, rich taste; makes a thick gravy"
+    },
+    "price": { "mr": "₹₹", "hi": "₹₹", "en": "₹₹" },
+    "bestFor": {
+      "mr": "वऱ्हाडी रस्सा, सुकं, मंद आचेवरील पदार्थ",
+      "hi": "वऱ्हाडी रस्सा, सूखा मुर्ग़, धीमी आँच के व्यंजन",
+      "en": "Varhadi rassa, dry masala, slow-cooked dishes"
+    }
+  },
+  {
+    "id": "kadaknath",
+    "art": "kadaknath",
+    "sold": true,
+    "name": { "mr": "कडकनाथ", "hi": "कड़कनाथ", "en": "Kadaknath" },
+    "raising": {
+      "mr": "काळी पिसे, काळी त्वचा आणि गडद रंगाचे मांस असलेली देशी जात. मोकळ्या अंगणात वाढते.",
+      "hi": "काले पंख, काली त्वचा और गहरे रंग के मांस वाली देसी नस्ल। खुले आँगन में पलती है।",
+      "en": "A native breed with black feathers, black skin and dark meat. Raised in an open yard."
+    },
+    "texture": {
+      "mr": "घट्ट, दाट मांस",
+      "hi": "कसा हुआ, घना मांस",
+      "en": "Firm, dense meat"
+    },
+    "cooking": {
+      "mr": "जास्त वेळ; कुकरला ६-७ शिट्ट्या",
+      "hi": "ज़्यादा समय; कुकर में 6-7 सीटी",
+      "en": "Longer; 6-7 pressure-cooker whistles"
+    },
+    "flavour": {
+      "mr": "वेगळी, खास गडद चव",
+      "hi": "अलग, ख़ास गहरा स्वाद",
+      "en": "Distinctive, deep taste"
+    },
+    "price": { "mr": "₹₹₹", "hi": "₹₹₹", "en": "₹₹₹" },
+    "bestFor": {
+      "mr": "रस्सा, सूप, खास प्रसंग",
+      "hi": "रस्सा, सूप, ख़ास मौक़े",
+      "en": "Curry, soup, special occasions"
+    }
+  },
+  {
+    "id": "broiler",
+    "art": "cleaned",
+    "sold": false,
+    "name": { "mr": "ब्रॉयलर", "hi": "ब्रॉयलर", "en": "Broiler" },
+    "raising": {
+      "mr": "शेडमध्ये पाळले जाते, खाद्यावर लवकर वाढते (सुमारे ६ आठवडे).",
+      "hi": "शेड में पाला जाता है, दाने पर जल्दी बढ़ता है (लगभग 6 हफ़्ते)।",
+      "en": "Raised in sheds on feed; grows fast (about 6 weeks)."
+    },
+    "texture": {
+      "mr": "मऊ मांस",
+      "hi": "नरम मांस",
+      "en": "Soft, tender meat"
+    },
+    "cooking": {
+      "mr": "कमी वेळ; सुमारे २०-२५ मिनिटे",
+      "hi": "कम समय; लगभग 20-25 मिनट",
+      "en": "Quick; about 20-25 minutes"
+    },
+    "flavour": {
+      "mr": "सौम्य चव",
+      "hi": "हल्का स्वाद",
+      "en": "Mild taste"
+    },
+    "price": { "mr": "₹", "hi": "₹", "en": "₹" },
+    "bestFor": {
+      "mr": "तळलेले पदार्थ, बिर्याणी, झटपट पदार्थ",
+      "hi": "तले व्यंजन, बिरयानी, झटपट व्यंजन",
+      "en": "Fry, biryani, quick dishes"
+    }
+  }
+]

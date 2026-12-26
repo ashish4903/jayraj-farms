@@ -19,6 +19,9 @@ export default function ShopView({ params }) {
         <header className="page-head">
           <h1>{t('shopTitle')}</h1>
           <p>{t('shopIntro')}</p>
+          <a className="link-arrow" href="#/breeds">
+            {t('breedGuideLink')}
+          </a>
         </header>
         <OrderAgain />
         <nav className="filter-bar" aria-label={t('filterLabel')}>

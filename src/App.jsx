@@ -38,6 +38,12 @@ const ContactView = info('ContactView');
 const CreditsView = info('CreditsView');
 const HelpView = info('HelpView');
 const NotFoundView = info('NotFoundView');
+const GalleryView = lazy(() => import('./views/GalleryView.jsx'));
+const BreedsView = lazy(() => import('./views/BreedsView.jsx'));
+const RecipesView = lazy(() => import('./views/RecipesView.jsx'));
+const RecipeView = lazy(() =>
+  import('./views/RecipesView.jsx').then((m) => ({ default: m.RecipeView })),
+);
 
 const ROUTES = {
   '/': [HomeView, null],
@@ -51,6 +57,9 @@ const ROUTES = {
   '/help': [HelpView, 'navHelp'],
   '/contact': [ContactView, 'navContact'],
   '/credits': [CreditsView, 'creditsTitle'],
+  '/gallery': [GalleryView, 'navGallery'],
+  '/breeds': [BreedsView, 'navBreeds'],
+  '/recipes': [RecipesView, 'navRecipes'],
 };
 
 function initialLang() {
@@ -77,7 +86,11 @@ export default function App() {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const [View, titleKey] = ROUTES[route.path] || [NotFoundView, 'notFoundTitle'];
+  const recipeId = route.path.startsWith('/recipes/') ? route.path.slice('/recipes/'.length) : '';
+  const [View, titleKey] = recipeId
+    ? [RecipeView, 'navRecipes']
+    : ROUTES[route.path] || [NotFoundView, 'notFoundTitle'];
+  const params = recipeId ? { ...route.params, id: recipeId } : route.params;
 
   useEffect(() => {
     const brand = business.name[lang];
@@ -134,7 +147,7 @@ export default function App() {
         <main id="main" tabIndex={-1} ref={mainRef} className={onCheckout ? '' : 'has-sticky'}>
           <ErrorBoundary key={route.path}>
             <Suspense fallback={<PageLoading />}>
-              <View params={route.params} />
+              <View params={params} />
             </Suspense>
           </ErrorBoundary>
         </main>

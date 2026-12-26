@@ -48,6 +48,15 @@ export default function Footer() {
               <a href="#/farmers">{t('navFarmers')}</a>
             </li>
             <li>
+              <a href="#/recipes">{t('navRecipes')}</a>
+            </li>
+            <li>
+              <a href="#/breeds">{t('navBreeds')}</a>
+            </li>
+            <li>
+              <a href="#/gallery">{t('navGallery')}</a>
+            </li>
+            <li>
               <a href="#/about">{t('navAbout')}</a>
             </li>
             <li>

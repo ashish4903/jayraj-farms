@@ -3,6 +3,7 @@ import { useLang } from '../lib/i18n.js';
 import { business } from '../lib/content.js';
 import { readJSON } from '../lib/storage.js';
 import { LAST_ORDER_KEY } from '../lib/keys.js';
+import ReviewLinks from '../components/ReviewLinks.jsx';
 
 const KINDS = {
   order: { title: 'thanksTitle', ref: 'orderNo', text: 'thanksText', preview: 'thanksPreview' },
@@ -76,6 +77,7 @@ export default function OrderView() {
             {t('continueShopping')}
           </a>
         </div>
+        <ReviewLinks />
       </div>
     </section>
   );
