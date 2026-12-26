@@ -20,10 +20,12 @@ import {
   Truck,
 } from 'lucide-react';
 import { useLang } from '../lib/i18n.js';
-import { areas, business, categories, faq, festivals } from '../lib/content.js';
+import { areas, business, categories, faq, festivals, gallery } from '../lib/content.js';
 import { formatDate, formatPrice } from '../lib/format.js';
 import { upcomingFestivals } from '../lib/calendar.js';
 import OrderAgain from '../components/OrderAgain.jsx';
+import PhotoGrid from '../components/PhotoGrid.jsx';
+import ReviewLinks from '../components/ReviewLinks.jsx';
 import { writeSession } from '../lib/storage.js';
 import { PREBOOK_KEY } from '../lib/keys.js';
 import { CookingPot, FarmScene, ProductArt } from '../components/Art.jsx';
@@ -265,6 +267,20 @@ export default function HomeView({ now }) {
         </div>
       </section>
 
+      {gallery.length > 0 && (
+        <section className="section" aria-labelledby="home-gallery-title">
+          <div className="container">
+            <SectionHeading id="home-gallery-title" title={t('galleryTitle')} align="center" />
+            <PhotoGrid limit={3} />
+            <div className="center">
+              <a href="#/gallery" className="link-arrow">
+                {t('seeAllPhotos')} <ChevronRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="section" aria-labelledby="visit-title">
         <div className="container">
           <div className="visit-card">
@@ -296,6 +312,7 @@ export default function HomeView({ now }) {
               </a>
             </div>
           </div>
+          <ReviewLinks />
         </div>
       </section>
     </>

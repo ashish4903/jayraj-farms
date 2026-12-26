@@ -1,0 +1,224 @@
+[
+  {
+    "id": "varhadi-rassa",
+    "art": "cleaned",
+    "minutes": 75,
+    "serves": 4,
+    "product": "desi-chicken-cut",
+    "variant": "curry-1kg",
+    "name": {
+      "mr": "वऱ्हाडी गावरान चिकन रस्सा",
+      "hi": "वऱ्हाडी देसी चिकन रस्सा",
+      "en": "Varhadi gavran chicken rassa"
+    },
+    "intro": {
+      "mr": "भाजलेले कांदे-खोबरे आणि खडा मसाल्याचा झणझणीत, दाट विदर्भ पद्धतीचा रस्सा.",
+      "hi": "भुने प्याज़-नारियल और खड़े मसालों वाला तीखा, गाढ़ा विदर्भ शैली का रस्सा।",
+      "en": "A fiery, thick Vidarbha-style curry built on roasted onion, dry coconut and whole spices."
+    },
+    "ingredients": {
+      "mr": [
+        "गावरान चिकन, करी कट - १ किलो",
+        "कांदे - ३ मोठे, उभे चिरलेले",
+        "सुके खोबरे, किसलेले - अर्धी वाटी",
+        "आले-लसूण पेस्ट - २ मोठे चमचे",
+        "लाल तिखट - २ ते ३ चमचे, हळद - अर्धा चमचा",
+        "खडा मसाला: ४ लवंग, ६ मिरे, १ दालचिनी तुकडा, २ वेलदोडे, १ चक्रीफूल, १ तमालपत्र",
+        "धणे - १ मोठा चमचा, जिरे - १ चमचा",
+        "तेल - ५ मोठे चमचे, मीठ चवीनुसार, कोथिंबीर"
+      ],
+      "hi": [
+        "देसी चिकन, करी कट - 1 किलो",
+        "प्याज़ - 3 बड़े, लंबे कटे",
+        "सूखा नारियल, कसा हुआ - आधी कटोरी",
+        "अदरक-लहसुन पेस्ट - 2 बड़े चम्मच",
+        "लाल मिर्च पाउडर - 2 से 3 चम्मच, हल्दी - आधा चम्मच",
+        "खड़े मसाले: 4 लौंग, 6 काली मिर्च, 1 दालचीनी टुकड़ा, 2 इलायची, 1 चक्र फूल, 1 तेजपत्ता",
+        "धनिया बीज - 1 बड़ा चम्मच, जीरा - 1 चम्मच",
+        "तेल - 5 बड़े चम्मच, नमक स्वादानुसार, हरा धनिया"
+      ],
+      "en": [
+        "Gavran chicken, curry cut - 1 kg",
+        "Onions - 3 large, sliced",
+        "Dry coconut, grated - half a cup",
+        "Ginger-garlic paste - 2 tablespoons",
+        "Red chilli powder - 2 to 3 teaspoons, turmeric - half a teaspoon",
+        "Whole spices: 4 cloves, 6 peppercorns, 1 cinnamon stick, 2 cardamom, 1 star anise, 1 bay leaf",
+        "Coriander seeds - 1 tablespoon, cumin - 1 teaspoon",
+        "Oil - 5 tablespoons, salt to taste, fresh coriander"
+      ]
+    },
+    "steps": {
+      "mr": [
+        "चिकन धुवून हळद, मीठ आणि अर्धी आले-लसूण पेस्ट लावून ३० मिनिटे ठेवा.",
+        "कोरड्या कढईत खडा मसाला, धणे आणि जिरे खमंग भाजा. मग खोबरे तांबूस भाजा.",
+        "थोड्या तेलात दोन कांदे गडद तपकिरी होईपर्यंत परता. भाजलेले मसाले आणि खोबऱ्यासोबत थोडे पाणी घालून बारीक वाटा.",
+        "कुकरमध्ये उरलेले तेल गरम करून तिसरा कांदा आणि उरलेली आले-लसूण पेस्ट परता. तिखट घालून लगेच चिकन घाला.",
+        "चिकन ८-१० मिनिटे तेल सुटेपर्यंत परता. वाटण घालून आणखी ५ मिनिटे परता.",
+        "३ ते ४ वाट्या गरम पाणी आणि मीठ घाला. कुकरला ५-६ शिट्ट्या करा.",
+        "कुकर थंड झाल्यावर रस्सा उकळून हवा तसा दाट करा. कोथिंबीर घालून भाकरी किंवा भातासोबत वाढा."
+      ],
+      "hi": [
+        "चिकन धोकर हल्दी, नमक और आधा अदरक-लहसुन पेस्ट लगाकर 30 मिनट रखें।",
+        "सूखी कड़ाही में खड़े मसाले, धनिया और जीरा ख़ुशबू आने तक भूनें। फिर नारियल सुनहरा भूनें।",
+        "थोड़े तेल में दो प्याज़ गहरे भूरे होने तक भूनें। भुने मसालों और नारियल के साथ थोड़ा पानी डालकर बारीक पीसें।",
+        "कुकर में बचा तेल गरम करके तीसरा प्याज़ और बचा अदरक-लहसुन पेस्ट भूनें। मिर्च पाउडर डालकर तुरंत चिकन डालें।",
+        "चिकन 8-10 मिनट तेल छोड़ने तक भूनें। मसाला डालकर 5 मिनट और भूनें।",
+        "3 से 4 कटोरी गरम पानी और नमक डालें। कुकर में 5-6 सीटी लगाएँ।",
+        "कुकर ठंडा होने पर रस्सा उबालकर मनचाहा गाढ़ा करें। धनिया डालकर भाकरी या चावल के साथ परोसें।"
+      ],
+      "en": [
+        "Wash the chicken, rub in turmeric, salt and half the ginger-garlic paste, and rest for 30 minutes.",
+        "Dry-roast the whole spices, coriander and cumin until fragrant, then roast the coconut until golden.",
+        "Fry two onions in a little oil until deep brown. Grind them with the roasted spices, coconut and a splash of water to a fine paste.",
+        "Heat the rest of the oil in a pressure cooker, fry the third onion and the remaining ginger-garlic paste, add the chilli powder and then the chicken straight away.",
+        "Fry the chicken for 8-10 minutes until the oil separates. Add the ground paste and fry for 5 more minutes.",
+        "Add 3 to 4 cups of hot water and salt. Cook for 5-6 whistles.",
+        "Once the pressure drops, simmer the rassa to the thickness you like. Finish with coriander and serve with bhakri or rice."
+      ]
+    }
+  },
+  {
+    "id": "kadaknath-curry",
+    "art": "cleaned-dark",
+    "minutes": 90,
+    "serves": 4,
+    "product": "kadaknath-cut",
+    "variant": "curry-1kg",
+    "name": {
+      "mr": "कडकनाथ चिकन करी",
+      "hi": "कड़कनाथ चिकन करी",
+      "en": "Kadaknath chicken curry"
+    },
+    "intro": {
+      "mr": "कडकनाथच्या खास चवीसाठी साधा, घरगुती मसाला. मंद आचेवर शिजवा.",
+      "hi": "कड़कनाथ के ख़ास स्वाद के लिए सादा, घरेलू मसाला। धीमी आँच पर पकाएँ।",
+      "en": "A simple home-style masala that lets Kadaknath's distinctive taste come through. Cook it slowly."
+    },
+    "ingredients": {
+      "mr": [
+        "कडकनाथ चिकन, करी कट - १ किलो",
+        "कांदे - २ मोठे, बारीक चिरलेले",
+        "टोमॅटो - २, बारीक चिरलेले",
+        "आले-लसूण पेस्ट - २ मोठे चमचे",
+        "दही - अर्धी वाटी",
+        "लाल तिखट - २ चमचे, धणे पूड - २ चमचे, गरम मसाला - १ चमचा, हळद - अर्धा चमचा",
+        "तेल किंवा तूप - ४ मोठे चमचे, मीठ चवीनुसार, कोथिंबीर"
+      ],
+      "hi": [
+        "कड़कनाथ चिकन, करी कट - 1 किलो",
+        "प्याज़ - 2 बड़े, बारीक कटे",
+        "टमाटर - 2, बारीक कटे",
+        "अदरक-लहसुन पेस्ट - 2 बड़े चम्मच",
+        "दही - आधी कटोरी",
+        "लाल मिर्च पाउडर - 2 चम्मच, धनिया पाउडर - 2 चम्मच, गरम मसाला - 1 चम्मच, हल्दी - आधा चम्मच",
+        "तेल या घी - 4 बड़े चम्मच, नमक स्वादानुसार, हरा धनिया"
+      ],
+      "en": [
+        "Kadaknath chicken, curry cut - 1 kg",
+        "Onions - 2 large, finely chopped",
+        "Tomatoes - 2, finely chopped",
+        "Ginger-garlic paste - 2 tablespoons",
+        "Yoghurt - half a cup",
+        "Red chilli powder - 2 teaspoons, coriander powder - 2 teaspoons, garam masala - 1 teaspoon, turmeric - half a teaspoon",
+        "Oil or ghee - 4 tablespoons, salt to taste, fresh coriander"
+      ]
+    },
+    "steps": {
+      "mr": [
+        "चिकनला दही, हळद, मीठ आणि अर्धी आले-लसूण पेस्ट लावून किमान १ तास ठेवा.",
+        "कुकरमध्ये तेल गरम करून कांदा सोनेरी होईपर्यंत परता. उरलेली आले-लसूण पेस्ट घाला.",
+        "टोमॅटो आणि सर्व मसाले घालून तेल सुटेपर्यंत परता.",
+        "चिकन घालून १० मिनिटे परता, म्हणजे मसाला नीट लागेल.",
+        "२ ते ३ वाट्या गरम पाणी घालून कुकरला ६-७ शिट्ट्या करा.",
+        "कुकर थंड झाल्यावर मांस मऊ झाले का ते पाहा; गरज असल्यास आणखी १-२ शिट्ट्या करा. कोथिंबीर घालून वाढा."
+      ],
+      "hi": [
+        "चिकन पर दही, हल्दी, नमक और आधा अदरक-लहसुन पेस्ट लगाकर कम से कम 1 घंटा रखें।",
+        "कुकर में तेल गरम करके प्याज़ सुनहरा होने तक भूनें। बचा अदरक-लहसुन पेस्ट डालें।",
+        "टमाटर और सभी मसाले डालकर तेल छोड़ने तक भूनें।",
+        "चिकन डालकर 10 मिनट भूनें ताकि मसाला अच्छी तरह लग जाए।",
+        "2 से 3 कटोरी गरम पानी डालकर कुकर में 6-7 सीटी लगाएँ।",
+        "कुकर ठंडा होने पर देखें कि मांस नरम हुआ या नहीं; ज़रूरत हो तो 1-2 सीटी और लगाएँ। धनिया डालकर परोसें।"
+      ],
+      "en": [
+        "Coat the chicken with yoghurt, turmeric, salt and half the ginger-garlic paste, and rest for at least an hour.",
+        "Heat the oil in a pressure cooker and fry the onions until golden. Add the remaining ginger-garlic paste.",
+        "Add the tomatoes and all the spices and fry until the oil separates.",
+        "Add the chicken and fry for 10 minutes so the masala coats it well.",
+        "Add 2 to 3 cups of hot water and cook for 6-7 whistles.",
+        "Once the pressure drops, check the meat is tender; give it 1-2 more whistles if needed. Finish with coriander and serve."
+      ]
+    }
+  },
+  {
+    "id": "anda-curry",
+    "art": "eggs",
+    "minutes": 35,
+    "serves": 3,
+    "product": "desi-eggs",
+    "variant": "12",
+    "name": {
+      "mr": "गावरान अंडा करी",
+      "hi": "देसी अंडा करी",
+      "en": "Gavran egg curry"
+    },
+    "intro": {
+      "mr": "रोजच्या जेवणासाठी झटपट, चविष्ट अंडा करी.",
+      "hi": "रोज़ के खाने के लिए झटपट, स्वादिष्ट अंडा करी।",
+      "en": "A quick, tasty egg curry for any day of the week."
+    },
+    "ingredients": {
+      "mr": [
+        "गावरान अंडी - ६",
+        "कांदे - २, बारीक चिरलेले",
+        "टोमॅटो - २, बारीक चिरलेले",
+        "आले-लसूण पेस्ट - १ मोठा चमचा",
+        "लाल तिखट - १.५ चमचा, धणे पूड - १ चमचा, गोडा किंवा गरम मसाला - १ चमचा, हळद - पाव चमचा",
+        "तेल - ३ मोठे चमचे, मीठ चवीनुसार, कोथिंबीर"
+      ],
+      "hi": [
+        "देसी अंडे - 6",
+        "प्याज़ - 2, बारीक कटे",
+        "टमाटर - 2, बारीक कटे",
+        "अदरक-लहसुन पेस्ट - 1 बड़ा चम्मच",
+        "लाल मिर्च पाउडर - 1.5 चम्मच, धनिया पाउडर - 1 चम्मच, गरम मसाला - 1 चम्मच, हल्दी - पाव चम्मच",
+        "तेल - 3 बड़े चम्मच, नमक स्वादानुसार, हरा धनिया"
+      ],
+      "en": [
+        "Gavran eggs - 6",
+        "Onions - 2, finely chopped",
+        "Tomatoes - 2, finely chopped",
+        "Ginger-garlic paste - 1 tablespoon",
+        "Red chilli powder - 1.5 teaspoons, coriander powder - 1 teaspoon, goda or garam masala - 1 teaspoon, turmeric - a quarter teaspoon",
+        "Oil - 3 tablespoons, salt to taste, fresh coriander"
+      ]
+    },
+    "steps": {
+      "mr": [
+        "अंडी १० मिनिटे उकडून थंड पाण्यात ठेवा, सोलून त्यावर हलके काप द्या.",
+        "थोड्या तेलात हळद आणि चिमूटभर तिखट घालून अंडी २ मिनिटे परतून बाजूला ठेवा.",
+        "त्याच कढईत कांदा सोनेरी परता, आले-लसूण पेस्ट घाला.",
+        "टोमॅटो आणि मसाले घालून तेल सुटेपर्यंत परता.",
+        "दीड वाटी गरम पाणी आणि मीठ घालून उकळी आणा. अंडी घालून ५-७ मिनिटे मंद आचेवर शिजवा.",
+        "कोथिंबीर घालून चपाती किंवा भातासोबत वाढा."
+      ],
+      "hi": [
+        "अंडे 10 मिनट उबालकर ठंडे पानी में रखें, छीलकर हल्के चीरे लगाएँ।",
+        "थोड़े तेल में हल्दी और चुटकी भर मिर्च डालकर अंडे 2 मिनट भूनें और अलग रखें।",
+        "उसी कड़ाही में प्याज़ सुनहरा भूनें, अदरक-लहसुन पेस्ट डालें।",
+        "टमाटर और मसाले डालकर तेल छोड़ने तक भूनें।",
+        "डेढ़ कटोरी गरम पानी और नमक डालकर उबाल आने दें। अंडे डालकर 5-7 मिनट धीमी आँच पर पकाएँ।",
+        "धनिया डालकर रोटी या चावल के साथ परोसें।"
+      ],
+      "en": [
+        "Boil the eggs for 10 minutes, cool them in water, peel and make a few light cuts on each.",
+        "Fry the eggs for 2 minutes in a little oil with turmeric and a pinch of chilli, then set aside.",
+        "In the same pan, fry the onions until golden and add the ginger-garlic paste.",
+        "Add the tomatoes and spices and fry until the oil separates.",
+        "Add one and a half cups of hot water and salt and bring to a boil. Add the eggs and simmer for 5-7 minutes.",
+        "Finish with coriander and serve with chapati or rice."
+      ]
+    }
+  }
+]

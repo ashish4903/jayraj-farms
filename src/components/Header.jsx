@@ -10,6 +10,7 @@ const NAV = [
   ['/shop', 'navShop'],
   ['/egg-plan', 'navEggPlan'],
   ['/events', 'navEvents'],
+  ['/recipes', 'navRecipes'],
   ['/about', 'navAbout'],
   ['/contact', 'navContact'],
 ];

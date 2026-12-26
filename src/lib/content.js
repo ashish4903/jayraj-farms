@@ -7,8 +7,24 @@ import services from '../content/services.json';
 import festivals from '../content/festivals.json';
 import notices from '../content/notices.json';
 import chicks from '../content/chicks.json';
+import breeds from '../content/breeds.json';
+import recipes from '../content/recipes.json';
+import gallery from '../content/gallery.json';
 
-export { business, products, categories, areas, faq, services, festivals, notices, chicks };
+export {
+  business,
+  products,
+  categories,
+  areas,
+  faq,
+  services,
+  festivals,
+  notices,
+  chicks,
+  breeds,
+  recipes,
+  gallery,
+};
 
 const LANGS = ['mr', 'hi', 'en'];
 const STOCK = ['available', 'limited', 'soldout'];
@@ -26,7 +42,20 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const optionalDate = (v) => v === '' || v === undefined || ISO_DATE.test(v);
 
 export function checkContent(
-  data = { business, products, categories, areas, faq, services, festivals, notices, chicks },
+  data = {
+    business,
+    products,
+    categories,
+    areas,
+    faq,
+    services,
+    festivals,
+    notices,
+    chicks,
+    breeds,
+    recipes,
+    gallery,
+  },
 ) {
   const problems = [];
   const b = data.business;
@@ -43,6 +72,12 @@ export function checkContent(
   bilingual(b.owner, 'business.owner', problems);
   if (!/^https:\/\/[^/\s]+\/?$/.test(String(b.siteUrl || ''))) {
     problems.push('business.siteUrl: use the site address, e.g. https://example.com');
+  }
+  for (const key of ['reviewUrl', 'profileUrl']) {
+    const url = b.google?.[key] ?? '';
+    if (url && !/^https:\/\/\S+$/.test(url)) {
+      problems.push(`business.google.${key}: use a full https:// link or leave it empty`);
+    }
   }
   for (const network of ['facebook', 'instagram']) {
     const url = b.social?.[network] ?? '';
@@ -123,6 +158,39 @@ export function checkContent(
     chickIds.add(c.id);
     bilingual(c.name, `chick item ${c.id}.name`, problems);
     bilingual(c.desc, `chick item ${c.id}.desc`, problems);
+  }
+  for (const br of data.breeds || []) {
+    for (const field of ['name', 'raising', 'texture', 'cooking', 'flavour', 'price', 'bestFor']) {
+      bilingual(br[field], `breed ${br.id}.${field}`, problems);
+    }
+  }
+  const productById = new Map(data.products.map((p) => [p.id, p]));
+  const recipeIds = new Set();
+  for (const r of data.recipes || []) {
+    if (recipeIds.has(r.id)) problems.push(`recipe ${r.id}: duplicate id`);
+    recipeIds.add(r.id);
+    if (!/^[a-z0-9-]+$/.test(r.id)) problems.push(`recipe ${r.id}: id may only use a-z, 0-9 and -`);
+    bilingual(r.name, `recipe ${r.id}.name`, problems);
+    bilingual(r.intro, `recipe ${r.id}.intro`, problems);
+    if (!(r.minutes > 0) || !(r.serves > 0)) {
+      problems.push(`recipe ${r.id}: minutes and serves must be above 0`);
+    }
+    const product = productById.get(r.product);
+    if (!product?.variants.some((v) => v.id === r.variant)) {
+      problems.push(`recipe ${r.id}: product "${r.product}" with size "${r.variant}" not found`);
+    }
+    for (const list of ['ingredients', 'steps']) {
+      const lengths = LANGS.map((l) => (Array.isArray(r[list]?.[l]) ? r[list][l].length : 0));
+      if (lengths.some((n) => n === 0) || new Set(lengths).size > 1) {
+        problems.push(`recipe ${r.id}.${list}: needs the same number of lines in every language`);
+      }
+    }
+  }
+  for (const g of data.gallery || []) {
+    if (!/^photos\/[\w.-]+\.(jpe?g|png|webp)$/i.test(g.file || '')) {
+      problems.push(`gallery ${g.file}: file must look like photos/name.jpg`);
+    }
+    bilingual(g.alt, `gallery ${g.file}.alt`, problems);
   }
   data.faq.forEach((f) => {
     bilingual(f.q, `faq ${f.id}.q`, problems);

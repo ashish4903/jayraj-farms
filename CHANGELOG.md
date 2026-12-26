@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (trust and content)
+
+- Recipes page with Varhadi gavran rassa, Kadaknath curry and egg curry, each with a "Buy for
+  this recipe" button.
+- Breed guide comparing gavran, Kadaknath and broiler, as a table on wide screens and cards on phones.
+- Farm gallery with an accessible photo viewer, showing "coming soon" tiles until photos are added.
+- Google review links on Home, Contact and the order confirmation page, "coming soon" until set.
+
+### Changed
+
+- The menu button now appears below 1080 px so the seven-item menu always fits.
+
 ### Performance
 
 - Pages other than Home and Shop now load when first opened, so the first download is smaller.

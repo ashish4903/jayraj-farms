@@ -14,6 +14,8 @@ import { whatsappUrl } from '../lib/whatsapp.js';
 import { FarmScene, ProductArt } from '../components/Art.jsx';
 import { directionsUrl } from './HomeView.jsx';
 import SocialLinks from '../components/Social.jsx';
+import ReviewLinks from '../components/ReviewLinks.jsx';
+import PhotoGrid from '../components/PhotoGrid.jsx';
 
 function PageHead({ title, lead }) {
   return (
@@ -57,6 +59,18 @@ export function AboutView() {
             </article>
           ))}
         </div>
+        <section className="about-more" aria-labelledby="about-more-title">
+          <h2 id="about-more-title">{t('aboutMoreTitle')}</h2>
+          <PhotoGrid limit={3} />
+          <p className="about-more__links">
+            <a className="btn btn--ghost" href="#/gallery">
+              {t('seeAllPhotos')}
+            </a>
+            <a className="btn btn--ghost" href="#/breeds">
+              {t('navBreeds')}
+            </a>
+          </p>
+        </section>
       </div>
     </section>
   );
@@ -143,6 +157,7 @@ export function ContactView() {
         </div>
         <h2 className="sub-title">{t('followUs')}</h2>
         <SocialLinks />
+        <ReviewLinks />
       </div>
     </section>
   );

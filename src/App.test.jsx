@@ -2,7 +2,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App.jsx';
-import { business } from './lib/content.js';
+import { business, gallery } from './lib/content.js';
 import { isActive } from './components/Header.jsx';
 
 function go(hash) {
@@ -55,6 +55,10 @@ beforeAll(async () => {
     '#/help',
     '#/contact',
     '#/credits',
+    '#/gallery',
+    '#/breeds',
+    '#/recipes',
+    '#/recipes/anda-curry',
     '#/nope',
   ]) {
     window.location.hash = hash;
@@ -482,5 +486,72 @@ describe('App', () => {
     await addFirstHen(user);
     go('#/checkout');
     expect(screen.getByLabelText('Day')).toHaveValue('2026-12-31');
+  });
+
+  it('lists recipes and adds the linked product from a recipe', async () => {
+    const user = setup('#/recipes');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Recipes from our kitchen');
+    await user.click(screen.getByRole('link', { name: /Varhadi gavran chicken rassa/ }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Varhadi gavran chicken rassa',
+    );
+    expect(screen.getByRole('heading', { name: 'Ingredients' })).toBeInTheDocument();
+    expect(screen.getByText(/Cook for 5-6 whistles/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Buy for this recipe' }));
+    expect(screen.getByRole('dialog', { name: 'Your basket' })).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem('jf-cart'))).toEqual([
+      { productId: 'desi-chicken-cut', variantId: 'curry-1kg', qty: 1 },
+    ]);
+    go('#/recipes/unknown');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('could not find');
+  });
+
+  it('compares breeds and marks broiler as not sold', () => {
+    setup('#/breeds');
+    const table = screen.getByRole('table');
+    expect(within(table).getByRole('columnheader', { name: /Kadaknath/ })).toBeInTheDocument();
+    expect(within(table).getByRole('rowheader', { name: 'Cooking time' })).toBeInTheDocument();
+    expect(
+      within(table).getByText('We do not sell this; shown for comparison'),
+    ).toBeInTheDocument();
+    expect(within(table).getByRole('link', { name: 'Shop Kadaknath' })).toHaveAttribute(
+      'href',
+      '#/shop?cat=kadaknath',
+    );
+  });
+
+  it('shows photo placeholders, then opens photos in a lightbox', async () => {
+    setup('#/gallery');
+    expect(screen.getAllByText('Photos coming soon')).toHaveLength(3);
+    cleanup();
+    gallery.push(
+      { file: 'photos/yard.jpg', alt: { mr: 'अंगण', hi: 'आँगन', en: 'The yard' } },
+      { file: 'photos/eggs.jpg', alt: { mr: 'अंडी', hi: 'अंडे', en: 'Fresh eggs' } },
+    );
+    const user = setup('#/gallery');
+    await user.click(screen.getByRole('button', { name: 'View larger: The yard' }));
+    const dialog = screen.getByRole('dialog', { name: 'The yard' });
+    expect(within(dialog).getByText('1 of 2')).toBeInTheDocument();
+    await user.click(within(dialog).getByRole('button', { name: 'Next photo' }));
+    expect(screen.getByRole('dialog', { name: 'Fresh eggs' })).toBeInTheDocument();
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('dialog', { name: 'The yard' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Close photo' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    gallery.length = 0;
+  });
+
+  it('shows Google review links once they are set', () => {
+    setup('#/contact');
+    expect(screen.getByText('Google reviews coming soon')).toBeInTheDocument();
+    cleanup();
+    business.google.reviewUrl = 'https://g.page/r/example/review';
+    setup('#/contact');
+    expect(screen.getByRole('link', { name: /Review us on Google/ })).toHaveAttribute(
+      'href',
+      'https://g.page/r/example/review',
+    );
+    expect(screen.queryByRole('link', { name: /See our reviews/ })).not.toBeInTheDocument();
+    business.google.reviewUrl = '';
   });
 });
