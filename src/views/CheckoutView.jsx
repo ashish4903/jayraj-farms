@@ -10,16 +10,18 @@ import { upcomingFestivals } from '../lib/calendar.js';
 import { saveReorder } from '../lib/reorder.js';
 import { validateCustomer } from '../lib/validate.js';
 import { buildOrderMessage, makeOrderId, whatsappUrl } from '../lib/whatsapp.js';
-import { readJSON, remove, writeJSON } from '../lib/storage.js';
+import { readJSON, readSession, remove, writeJSON } from '../lib/storage.js';
 import { navigate } from '../lib/router.js';
 import { CartLines } from '../components/CartDrawer.jsx';
 
 export const CUSTOMER_KEY = 'jf-customer';
 export const LAST_ORDER_KEY = 'jf-last-order';
+/** Festival chosen with "Pre-book now" on Home, kept for the open tab. */
+export const PREBOOK_KEY = 'jf-prebook';
 
 const FIELD_ORDER = ['name', 'phone', 'address', 'area', 'date', 'slot', 'payment'];
 
-function initialForm(dates) {
+function initialForm(dates, chosenDate) {
   const saved = readJSON(CUSTOMER_KEY, null);
   return {
     name: saved?.name || '',
@@ -27,7 +29,7 @@ function initialForm(dates) {
     address: saved?.address || '',
     landmark: saved?.landmark || '',
     area: areas.some((a) => a.id === saved?.area) ? saved.area : '',
-    date: dates[0],
+    date: chosenDate || dates[0],
     slot: '',
     payment: 'cash',
     notes: '',
@@ -63,13 +65,14 @@ export default function CheckoutView({ now: nowProp }) {
     () => bookableDates(now, business.slots, business.leadHours, business.bookingDays),
     [now],
   );
+  const upcoming = useMemo(() => upcomingFestivals(festivals, now), [now]);
   // Festival dates beyond the normal booking window can be pre-booked.
-  const prebook = useMemo(
-    () => upcomingFestivals(festivals, now).filter((f) => !dates.includes(f.date)),
-    [now, dates],
-  );
+  const prebook = useMemo(() => upcoming.filter((f) => !dates.includes(f.date)), [upcoming, dates]);
   const allDates = useMemo(() => [...dates, ...prebook.map((f) => f.date)], [dates, prebook]);
-  const [form, setForm] = useState(() => initialForm(dates));
+  const [form, setForm] = useState(() => {
+    const chosen = upcoming.find((f) => f.id === readSession(PREBOOK_KEY));
+    return initialForm(dates, chosen && allDates.includes(chosen.date) ? chosen.date : '');
+  });
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const formRef = useRef(null);
@@ -130,7 +133,7 @@ export default function CheckoutView({ now: nowProp }) {
     if (summary.belowMin || hasSoldOut) return;
 
     const slot = slots.find((s) => s.id === form.slot);
-    const festival = prebook.find((f) => f.date === form.date);
+    const festival = upcoming.find((f) => f.date === form.date);
     const orderId = makeOrderId(now);
     const message = buildOrderMessage({
       lang,

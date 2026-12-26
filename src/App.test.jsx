@@ -439,4 +439,24 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Your enquiry is ready');
     open.mockRestore();
   });
+
+  it('asks for a bigger egg plan when it is below the area minimum', async () => {
+    const user = setup('#/egg-plan');
+    await user.selectOptions(screen.getByLabelText('Which eggs'), 'kadaknath-eggs');
+    await user.selectOptions(screen.getByLabelText('Area'), 'ghatanji');
+    expect(screen.getByRole('status')).toHaveTextContent('Minimum order for this area is ₹500');
+    expect(screen.getByRole('button', { name: 'Preview plan' })).toBeDisabled();
+    await user.clear(screen.getByLabelText('Packs per delivery'));
+    await user.type(screen.getByLabelText('Packs per delivery'), '4');
+    expect(screen.queryByText(/Minimum order for this area/)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Preview plan' })).toBeEnabled();
+  });
+
+  it('preselects the festival date after Pre-book now', async () => {
+    const user = setup();
+    await user.click(screen.getByRole('link', { name: 'Pre-book now' }));
+    await addFirstHen(user);
+    go('#/checkout');
+    expect(screen.getByLabelText('Day')).toHaveValue('2026-12-31');
+  });
 });

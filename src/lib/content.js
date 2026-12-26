@@ -41,6 +41,9 @@ export function checkContent(
     problems.push('business.leadHours: must be between 0 and 24 hours');
   }
   bilingual(b.owner, 'business.owner', problems);
+  if (!/^https:\/\/[^/\s]+\/?$/.test(String(b.siteUrl || ''))) {
+    problems.push('business.siteUrl: use the site address, e.g. https://example.com');
+  }
   for (const network of ['facebook', 'instagram']) {
     const url = b.social?.[network] ?? '';
     if (url && !/^https:\/\/\S+$/.test(url)) {

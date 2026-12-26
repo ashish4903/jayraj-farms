@@ -1,37 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { headTags } from './src/lib/seo.js';
 
 const business = JSON.parse(readFileSync(new URL('./src/content/business.json', import.meta.url)));
 
-/** Adds search-engine metadata from business.json. Preview builds are kept out of search results. */
+/** Adds share-preview and search-engine tags from business.json. */
 function businessMeta() {
   return {
     name: 'business-meta',
     transformIndexHtml(html) {
-      if (business.placeholder) {
-        return html.replace('<!--seo-->', '<meta name="robots" content="noindex" />');
-      }
-      const data = {
-        '@context': 'https://schema.org',
-        '@type': 'LocalBusiness',
-        name: business.name.en,
-        alternateName: business.name.mr,
-        description: business.tagline.en,
-        telephone: business.phone,
-        founder: business.owner?.en,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: business.address.en,
-          addressLocality: business.locality,
-          addressRegion: business.region,
-          postalCode: business.postalCode,
-          addressCountry: 'IN',
-        },
-        openingHours: business.hours.en,
-      };
-      const json = JSON.stringify(data).replace(/</g, '\\u003c');
-      return html.replace('<!--seo-->', `<script type="application/ld+json">${json}</script>`);
+      return html.replace('<!--seo-->', headTags(business));
     },
   };
 }

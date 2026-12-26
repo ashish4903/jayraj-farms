@@ -292,5 +292,8 @@
   "orderAgainCta": "बास्केटमध्ये टाका",
   "orderAgainSkipped": "सध्या उपलब्ध नाही: {names}",
   "noticeLabel": "सूचना",
-  "noticeMore": "पाहा"
+  "noticeMore": "पाहा",
+  "errorTitle": "काहीतरी चुकले",
+  "errorText": "हे पान उघडता आले नाही. पान पुन्हा लोड करा किंवा आम्हाला फोन करा.",
+  "reload": "पुन्हा लोड करा"
 }

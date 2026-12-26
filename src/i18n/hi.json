@@ -292,5 +292,8 @@
   "orderAgainCta": "टोकरी में डालें",
   "orderAgainSkipped": "अभी उपलब्ध नहीं: {names}",
   "noticeLabel": "सूचना",
-  "noticeMore": "देखें"
+  "noticeMore": "देखें",
+  "errorTitle": "कुछ गड़बड़ हो गई",
+  "errorText": "यह पेज नहीं खुल सका। पेज दोबारा लोड करें या हमें फ़ोन करें।",
+  "reload": "दोबारा लोड करें"
 }
