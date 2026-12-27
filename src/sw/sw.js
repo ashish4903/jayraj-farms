@@ -68,6 +68,8 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  // Visitor-count script and requests always go to the network.
+  if (url.pathname.startsWith('/_vercel/')) return;
   if (request.mode === 'navigate') {
     event.respondWith(networkFirst(request));
   } else if (url.pathname.startsWith('/assets/')) {

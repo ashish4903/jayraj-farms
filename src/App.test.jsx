@@ -79,6 +79,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   business.placeholder = true;
+  business.upi = { id: '', payeeName: '' };
 });
 
 describe('App', () => {
@@ -553,5 +554,76 @@ describe('App', () => {
     );
     expect(screen.queryByRole('link', { name: /See our reviews/ })).not.toBeInTheDocument();
     business.google.reviewUrl = '';
+  });
+
+  it('checks a village on Home and picks the area at checkout', async () => {
+    const user = setup();
+    const home = screen.getByLabelText('Village name or PIN code');
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    expect(screen.getByText('Type your village name or PIN code.')).toBeInTheDocument();
+    await user.type(home, 'Kurlee{Enter}');
+    expect(
+      screen.getByText(/Yes, we deliver to Kurli: Kurli and nearby villages\. Delivery: Free/),
+    ).toBeInTheDocument();
+    await user.clear(home);
+    await user.type(home, 'Wardha{Enter}');
+    expect(screen.getByText(/Wardha is not on our list yet/)).toBeInTheDocument();
+    expect(
+      within(home.closest('.village')).getByRole('link', { name: '+91 96899 61968' }),
+    ).toHaveAttribute('href', 'tel:+919689961968');
+
+    await addFirstHen(user);
+    go('#/checkout');
+    expect(screen.getByLabelText('Area')).toHaveValue('');
+    await user.type(screen.getByLabelText('Village name or PIN code'), '४४५३०६');
+    await user.click(screen.getByRole('button', { name: 'Check' }));
+    expect(screen.getByText(/We have chosen this area for you\./)).toBeInTheDocument();
+    expect(screen.getByLabelText('Area')).toHaveValue('kurli');
+  });
+
+  it('shows UPI details on the order page once they are set', async () => {
+    const user = setup();
+    await addFirstHen(user);
+    go('#/checkout');
+    await fillCheckout(user);
+    await user.click(screen.getByRole('button', { name: 'Preview order' }));
+    expect(
+      screen.getByText(
+        'UPI details coming soon. You can pay by cash or UPI when your order arrives.',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: /UPI QR code/ })).not.toBeInTheDocument();
+    cleanup();
+
+    business.upi = { id: 'farm.test@upi', payeeName: 'Test Farm' };
+    const user2 = setup('#/order');
+    const { id } = JSON.parse(localStorage.getItem('jf-last-order'));
+    expect(
+      screen.getByRole('img', { name: `UPI QR code to pay ₹1,500 for order ${id}` }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('farm.test@upi')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Pay with UPI app' })).toHaveAttribute(
+      'href',
+      `upi://pay?pa=farm.test%40upi&pn=Test%20Farm&am=1500.00&cu=INR&tn=${id}`,
+    );
+    await user2.click(screen.getByRole('button', { name: 'Copy UPI ID' }));
+    await expect(navigator.clipboard.readText()).resolves.toBe('farm.test@upi');
+    expect(screen.getByRole('button', { name: 'UPI ID copied' })).toBeInTheDocument();
+    business.upi = { id: '', payeeName: '' };
+  });
+
+  it('leaves UPI off enquiry confirmations', () => {
+    localStorage.setItem(
+      'jf-last-order',
+      JSON.stringify({ id: 'JF-EV-1', kind: 'enquiry', message: 'Hello', url: '' }),
+    );
+    setup('#/order');
+    expect(screen.queryByRole('heading', { name: 'Pay by UPI' })).not.toBeInTheDocument();
+  });
+
+  it('explains privacy and visitor counts on Help', () => {
+    setup('#/help');
+    expect(screen.getByRole('heading', { name: 'Privacy' })).toBeInTheDocument();
+    expect(screen.getByText(/Vercel Web Analytics/)).toBeInTheDocument();
   });
 });

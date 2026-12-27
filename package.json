@@ -24,7 +24,9 @@
   "dependencies": {
     "@fontsource/baloo-2": "^5.3.1",
     "@fontsource/mukta": "^5.3.1",
+    "@vercel/analytics": "^2.0.1",
     "lucide-react": "^1.94.0",
+    "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

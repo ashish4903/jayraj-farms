@@ -98,6 +98,11 @@ export function HelpView() {
           <li>{t('policyPayment')}</li>
           {business.fssai && <li>{t('fssai', { number: business.fssai })}</li>}
         </ul>
+        <h2 className="sub-title">{t('privacyTitle')}</h2>
+        <ul className="policy-list">
+          <li>{t('privacyData')}</li>
+          <li>{t('privacyStats')}</li>
+        </ul>
       </div>
     </section>
   );

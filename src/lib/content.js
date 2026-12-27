@@ -10,6 +10,8 @@ import chicks from '../content/chicks.json';
 import breeds from '../content/breeds.json';
 import recipes from '../content/recipes.json';
 import gallery from '../content/gallery.json';
+import { UPI_ID } from './upi.js';
+import { placeKey } from './places.js';
 
 export {
   business,
@@ -79,6 +81,13 @@ export function checkContent(
       problems.push(`business.google.${key}: use a full https:// link or leave it empty`);
     }
   }
+  const upi = b.upi || {};
+  if (upi.id && !UPI_ID.test(upi.id)) {
+    problems.push('business.upi.id: use a UPI ID like name@bank, or leave it empty');
+  }
+  if (upi.id && !upi.payeeName?.trim()) {
+    problems.push('business.upi.payeeName: add the name shown in the UPI app');
+  }
   for (const network of ['facebook', 'instagram']) {
     const url = b.social?.[network] ?? '';
     if (url && !/^https:\/\/\S+$/.test(url)) {
@@ -122,12 +131,26 @@ export function checkContent(
   }
 
   const areaIds = new Set();
+  const seenPlaces = new Set();
+  const seenPins = new Set();
   for (const a of data.areas) {
     if (areaIds.has(a.id)) problems.push(`area ${a.id}: duplicate id`);
     areaIds.add(a.id);
     bilingual(a.name, `area ${a.id}.name`, problems);
     if (!(a.fee >= 0)) problems.push(`area ${a.id}: fee must be 0 or more`);
     if (!(a.minOrder >= 0)) problems.push(`area ${a.id}: minOrder must be 0 or more`);
+    for (const place of a.places || []) {
+      const key = typeof place === 'string' ? placeKey(place) : '';
+      if (!key) problems.push(`area ${a.id}: places must be village names`);
+      else if (seenPlaces.has(key)) problems.push(`area ${a.id}: "${place}" is listed twice`);
+      seenPlaces.add(key);
+    }
+    for (const pin of a.pins || []) {
+      if (!/^\d{6}$/.test(String(pin)))
+        problems.push(`area ${a.id}: PIN "${pin}" must be 6 digits`);
+      else if (seenPins.has(pin)) problems.push(`area ${a.id}: PIN ${pin} is listed twice`);
+      seenPins.add(pin);
+    }
   }
   const serviceIds = new Set();
   for (const sv of data.services || []) {

@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added (convenience)
+
+- "Do we deliver to you?" checker on Home and at checkout: type a village name or PIN code, in
+  Marathi, Hindi or English; at checkout it chooses the delivery area.
+- UPI details on the order confirmation page: QR code for the order total, the UPI ID with a copy
+  button and a "Pay with UPI app" button on phones. Shows "coming soon" until the UPI ID is set.
+- Anonymous visitor counts with Vercel Web Analytics on the live site, and a privacy note on Help.
+
 ### Added (trust and content)
 
 - Recipes page with Varhadi gavran rassa, Kadaknath curry and egg curry, each with a "Buy for

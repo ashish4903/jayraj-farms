@@ -98,10 +98,10 @@ test('customer can order from shop to WhatsApp preview', async ({ page, isMobile
   await expect(page.getByRole('heading', { level: 1, name: 'Order details' })).toBeVisible();
   await page.getByRole('button', { name: 'Preview order' }).click();
   await expect(page.getByRole('alert')).toBeVisible();
-  await expect(page.getByLabel('Name')).toBeFocused();
+  await expect(page.getByLabel('Name', { exact: true })).toBeFocused();
   await expectAccessible(page);
 
-  await page.getByLabel('Name').fill('Asha Patil');
+  await page.getByLabel('Name', { exact: true }).fill('Asha Patil');
   await page.getByLabel('Mobile number').fill('98765 43210');
   await page.getByLabel('Full address').fill('House 4, Main road, Village');
   await page.getByLabel('Area').selectOption('ghatanji');
@@ -115,6 +115,7 @@ test('customer can order from shop to WhatsApp preview', async ({ page, isMobile
   await expect(message).toContainText('Gavran desi eggs (1 tray (30 eggs)) × 2 = ₹720');
   await expect(message).toContainText('Delivery fee: ₹40');
   await expect(message).toContainText('Total to pay: ₹1,510');
+  await expect(page.getByText('UPI details coming soon.', { exact: false })).toBeVisible();
   await expectAccessible(page);
 });
 
@@ -130,7 +131,7 @@ test('customer can send an event enquiry preview', async ({ page }) => {
   await page.goto('#/');
   await page.getByRole('link', { name: 'Enquire for your event' }).click();
   await expect(page.locator('h1')).toContainText('cooked and delivered');
-  await page.getByLabel('Name').fill('Asha Patil');
+  await page.getByLabel('Name', { exact: true }).fill('Asha Patil');
   await page.getByLabel('Mobile number').fill('9876543210');
   await page.getByLabel('Type of event').selectOption('birthday');
   await page.getByLabel('Number of guests').fill('80');
@@ -207,7 +208,7 @@ test("customer can pre-book New Year's Eve and order the same basket again", asy
   });
   await hen.getByRole('button', { name: 'Add to basket' }).click();
   await page.goto('#/checkout');
-  await page.getByLabel('Name').fill('Asha Patil');
+  await page.getByLabel('Name', { exact: true }).fill('Asha Patil');
   await page.getByLabel('Mobile number').fill('9876543210');
   await page.getByLabel('Full address').fill('House 4, Main road, Village');
   await page.getByLabel('Area').selectOption('kurli');
@@ -240,7 +241,7 @@ test('customer can preview a weekly egg plan', async ({ page }) => {
   const min = await page.getByLabel('Start from').getAttribute('min');
   await page.getByLabel('Start from').fill(min);
   await page.getByLabel('Area').selectOption('kurli');
-  await page.getByLabel('Name').fill('Asha Patil');
+  await page.getByLabel('Name', { exact: true }).fill('Asha Patil');
   await page.getByLabel('Mobile number').fill('9876543210');
   await page.getByLabel('Full address').fill('House 4, Main road, Kurli');
   await expect(page.locator('.plan-estimate strong')).toHaveText('₹360');
@@ -256,7 +257,7 @@ test('farmer can preview a chicks enquiry', async ({ page }) => {
   await page.goto('#/');
   await page.getByRole('link', { name: 'See chicks and eggs' }).click();
   await expect(page.locator('h1')).toHaveText('Start your own poultry flock');
-  await page.getByLabel('Name').fill('Ravi');
+  await page.getByLabel('Name', { exact: true }).fill('Ravi');
   await page.getByLabel('Mobile number').fill('9876543210');
   await page.getByLabel('What you need').selectOption('gavran-chicks');
   await page.getByLabel('Quantity').fill('25');
@@ -321,4 +322,29 @@ test('header fits between the mobile menu and wide screens', async ({ page }) =>
       expect(overflow, `${lang} at ${width}px`).toBeLessThanOrEqual(0);
     }
   }
+});
+
+test('customer can check a village in Marathi and checkout picks the area', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('jf-lang', '"mr"'));
+  await page.goto('#/');
+  const checker = page.locator('.village').first();
+  await checker.getByLabel('गावाचे नाव किंवा पिन कोड').fill('कुर्ली');
+  await checker.getByRole('button', { name: 'तपासा' }).click();
+  await expect(checker).toContainText('हो, आम्ही कुर्ली येथे डिलिव्हरी करतो');
+  await expectAccessible(page);
+
+  await checker.getByLabel('गावाचे नाव किंवा पिन कोड').fill('Wardha');
+  await checker.getByLabel('गावाचे नाव किंवा पिन कोड').press('Enter');
+  await expect(checker).toContainText('Wardha अजून आमच्या यादीत नाही');
+
+  await page.goto('#/shop');
+  const eggs = page.locator('article', {
+    has: page.getByRole('heading', { name: 'गावरान अंडी' }),
+  });
+  await eggs.getByRole('button', { name: 'बास्केटमध्ये टाका' }).click();
+  await page.goto('#/checkout');
+  await page.getByLabel('गावाचे नाव किंवा पिन कोड').fill('४४५३०६');
+  await page.getByLabel('गावाचे नाव किंवा पिन कोड').press('Enter');
+  await expect(page.getByLabel('परिसर', { exact: true })).toHaveValue('kurli');
+  await expectAccessible(page);
 });

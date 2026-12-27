@@ -81,5 +81,12 @@
     "instagram": "",
     "facebook": ""
   },
-  "google": { "reviewUrl": "", "profileUrl": "" }
+  "google": {
+    "reviewUrl": "",
+    "profileUrl": ""
+  },
+  "upi": {
+    "id": "",
+    "payeeName": ""
+  }
 }
