@@ -14,6 +14,7 @@ import { readJSON, readSession, remove, writeJSON } from '../lib/storage.js';
 import { navigate } from '../lib/router.js';
 import { CartLines } from '../components/CartDrawer.jsx';
 import Field from '../components/Field.jsx';
+import VillageChecker from '../components/VillageChecker.jsx';
 import { CUSTOMER_KEY, LAST_ORDER_KEY, PREBOOK_KEY } from '../lib/keys.js';
 
 const FIELD_ORDER = ['name', 'phone', 'address', 'area', 'date', 'slot', 'payment'];
@@ -88,6 +89,11 @@ export default function CheckoutView({ now: nowProp }) {
       return next;
     });
     if (errors[key]) setErrors((errs) => ({ ...errs, [key]: undefined }));
+  };
+
+  const chooseArea = (found) => {
+    setForm((f) => ({ ...f, area: found.id }));
+    setErrors((errs) => ({ ...errs, area: undefined }));
   };
 
   const describedBy = (id, hint) => (errors[id] ? `${id}-error` : hint ? `${id}-hint` : undefined);
@@ -204,6 +210,7 @@ export default function CheckoutView({ now: nowProp }) {
 
             <fieldset className="panel">
               <legend className="panel__title">{t('deliveryTitle')}</legend>
+              <VillageChecker id="checkout-village" title={false} onFound={chooseArea} />
               <Field id="area" label={t('area')} error={errors.area}>
                 <select
                   id="area"

@@ -7,7 +7,9 @@
       "hi": "कुर्ली और आस-पास के गाँव"
     },
     "fee": 0,
-    "minOrder": 300
+    "minOrder": 300,
+    "places": ["Kurli", "कुर्ली"],
+    "pins": ["445306"]
   },
   {
     "id": "ghatanji",
@@ -17,6 +19,8 @@
       "hi": "घाटंजी शहर"
     },
     "fee": 40,
-    "minOrder": 500
+    "minOrder": 500,
+    "places": ["Ghatanji", "घाटंजी"],
+    "pins": []
   }
 ]

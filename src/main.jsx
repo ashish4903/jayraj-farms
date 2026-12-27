@@ -11,6 +11,20 @@ import './styles/base.css';
 import './styles/components.css';
 import './styles/pages.css';
 import App from './App.jsx';
+import { business } from './lib/content.js';
+import { shouldTrack, startAnalytics } from './lib/analytics.js';
+
+if (
+  shouldTrack({
+    prod: import.meta.env.PROD,
+    hostname: window.location.hostname,
+    siteUrl: business.siteUrl,
+  })
+) {
+  startAnalytics().catch(() => {
+    // Visitor counts are optional; the site works without them.
+  });
+}
 
 // Offline support in production builds only (the dev server serves files differently).
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {

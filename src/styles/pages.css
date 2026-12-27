@@ -1680,3 +1680,165 @@ a.contact-card:hover {
     order: -1;
   }
 }
+
+/* ---------- Village checker ---------- */
+.village {
+  margin-top: 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+
+.panel .village {
+  margin: 0 0 1rem;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.village__title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.village__title svg {
+  color: var(--terracotta);
+}
+
+.village__label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+}
+
+.village__row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.village__row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.6rem 0.85rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.village__row input:focus {
+  outline: 3px solid var(--yolk);
+  outline-offset: 1px;
+  border-color: var(--green-700);
+}
+
+.village__result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0;
+  color: var(--ink-2);
+}
+
+.village__result--yes {
+  flex-wrap: nowrap;
+  color: var(--green-900);
+  font-weight: 700;
+}
+
+.village__result--yes svg {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--green-700);
+}
+
+.village__call {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+  color: var(--terracotta-dark);
+}
+
+/* ---------- UPI ---------- */
+.upi {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.upi__title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+}
+
+.upi__title svg {
+  color: var(--green-700);
+}
+
+.upi__soon {
+  display: inline-block;
+  margin: 0;
+  padding: 0.35rem 0.9rem;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+  font-weight: 700;
+}
+
+.upi__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 1rem 0;
+}
+
+.upi__qr {
+  width: 200px;
+  height: 200px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.upi__details {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.upi__details dt {
+  color: var(--ink-2);
+}
+
+.upi__details dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.upi__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* A upi:// link only opens an app on phones and tablets. */
+@media (hover: hover) and (pointer: fine) {
+  .upi__open {
+    display: none;
+  }
+}

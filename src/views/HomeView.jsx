@@ -26,6 +26,7 @@ import { upcomingFestivals } from '../lib/calendar.js';
 import OrderAgain from '../components/OrderAgain.jsx';
 import PhotoGrid from '../components/PhotoGrid.jsx';
 import ReviewLinks from '../components/ReviewLinks.jsx';
+import VillageChecker from '../components/VillageChecker.jsx';
 import { writeSession } from '../lib/storage.js';
 import { PREBOOK_KEY } from '../lib/keys.js';
 import { CookingPot, FarmScene, ProductArt } from '../components/Art.jsx';
@@ -249,6 +250,7 @@ export default function HomeView({ now }) {
                 </li>
               ))}
             </ul>
+            <VillageChecker id="home-village" />
           </div>
           <div>
             <SectionHeading id="faq-title" title={t('faqTitle')} />

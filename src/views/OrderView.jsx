@@ -4,6 +4,7 @@ import { business } from '../lib/content.js';
 import { readJSON } from '../lib/storage.js';
 import { LAST_ORDER_KEY } from '../lib/keys.js';
 import ReviewLinks from '../components/ReviewLinks.jsx';
+import UpiPay from '../components/UpiPay.jsx';
 
 const KINDS = {
   order: { title: 'thanksTitle', ref: 'orderNo', text: 'thanksText', preview: 'thanksPreview' },
@@ -77,6 +78,9 @@ export default function OrderView() {
             {t('continueShopping')}
           </a>
         </div>
+        {(order.kind || 'order') === 'order' && order.total > 0 && (
+          <UpiPay orderId={order.id} total={order.total} />
+        )}
         <ReviewLinks />
       </div>
     </section>
